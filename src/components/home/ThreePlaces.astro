@@ -1,0 +1,252 @@
+---
+// The problem, on the homepage after the systems it works with (29 Nov 2026, the owner: "on the front page only the
+// problem and a small part of how we fix it, nothing to do with the demo ... nice and simple and professional"; the
+// earlier versions, with drawings, tabs and demo films, and product cards, are in review/backup-2026-11-29-homepage/).
+// On white: the heading and its line, then three columns under one hairline each, one per place Tyll looks (the
+// Solutions page's three sections, each with its icon in its product colour): the problem in one sentence in the serif,
+// then "With Tyll" and one line of how Tyll fixes it (the film's own words, `home.tour.steps`), and the way to that part
+// of the Solutions page. No demo screens or figures. The columns rise in once as they arrive; not under reduced motion.
+import SolutionIcon from '../SolutionIcon.astro';
+import { sections, solutions } from '../../content/solutions';
+import { href } from '../../i18n/routes';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const d = t(lang);
+const tour = d.home.tour;
+const tones = ['teal', 'blue', 'violet'] as const;
+const icons = [solutions.stock.icon, solutions.auto.icon, solutions.finance.icon];
+const arrow = '→';
+---
+
+<section class="places" data-places aria-labelledby="places-title">
+  <div class="wrap">
+    <div class="places__head">
+      <h2 id="places-title" class="display">{tour.title}</h2>
+      <p>{tour.text}</p>
+    </div>
+
+    <ol class="places__grid" role="list">
+      {
+        sections.map((s, i) => (
+          <li class="place" data-accent={tones[i]} style={`--i:${i}`}>
+            <p class="place__name">
+              <span class="place__chip" aria-hidden="true">
+                <SolutionIcon name={icons[i]} />
+              </span>
+              {s.name[lang]}
+            </p>
+            <h3 class="place__problem">{tour.steps[i].problem}</h3>
+            <div class="place__fix">
+              <p class="place__with">{tour.after}</p>
+              <p class="place__says">{tour.steps[i].bullets[0]}</p>
+            </div>
+            <a class="place__link" href={href('solutions', lang, `#${s.id}`)}>
+              {tour.see[i]} <span class="flip-rtl" aria-hidden="true">{arrow}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-places]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        root.classList.add('is-in');
+        io.disconnect();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(root.querySelector('.places__grid') ?? root);
+  }
+</script>
+
+<style>
+  .places {
+    padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) var(--section-y);
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  /* the heading on the start side, its line on the end side */
+  .places__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+
+  .places__head h2 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: var(--fs-h2);
+  }
+
+  .places__head p {
+    max-width: 26rem;
+    margin: 0;
+    color: var(--steel);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  /* three columns, each under its hairline; name, problem, fix and link line up across them */
+  .places__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .place {
+    position: relative;
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* a short rule in the place's colour over its hairline */
+  .place::before {
+    position: absolute;
+    top: -1px;
+    inset-inline-start: 0;
+    width: 2.5rem;
+    height: 2px;
+    background: var(--acc);
+    content: '';
+  }
+
+  .place__name {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .place__chip {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9px;
+    background: rgb(var(--acc-rgb) / 0.1);
+    color: var(--acc);
+  }
+
+  .place__chip :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .place__problem {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.25;
+  }
+
+  .place__fix {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--hair-light);
+  }
+
+  .place__with {
+    margin: 0;
+    color: var(--acc);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .place__says {
+    margin: 0.35rem 0 0;
+    color: var(--graphite);
+    line-height: 1.55;
+  }
+
+  .place__link {
+    align-self: start;
+    justify-self: start;
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 1rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--hair-strong);
+    text-underline-offset: 5px;
+  }
+
+  .place__link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Once, as the columns arrive: their colour rules draw and the words rise in, one column after another */
+  @media (prefers-reduced-motion: no-preference) {
+    .place::before {
+      transform-origin: left center;
+    }
+
+    :global([dir='rtl']) .place::before {
+      transform-origin: right center;
+    }
+
+    :global(.places.is-armed:not(.is-in)) .place {
+      opacity: 0;
+      translate: 0 14px;
+    }
+
+    :global(.places.is-armed:not(.is-in)) .place::before {
+      transform: scaleX(0);
+    }
+
+    :global(.places.is-armed.is-in) .place {
+      transition:
+        opacity 0.6s ease calc(var(--i) * 0.12s),
+        translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.12s);
+    }
+
+    :global(.places.is-armed.is-in) .place::before {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(0.15s + var(--i) * 0.12s);
+    }
+  }
+
+  /* Tablets and phones: one place under another */
+  @media (max-width: 860px) {
+    .places__grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: 2.5rem;
+    }
+
+    .place {
+      grid-row: auto;
+      grid-template-rows: none;
+    }
+  }
+</style>

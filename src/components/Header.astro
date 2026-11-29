@@ -48,6 +48,7 @@ const groups = sections.map((sec) => ({
       </button>
       <a class="header__link" href={href('how', lang)} aria-current={page === 'how' ? 'page' : undefined}>{d.nav.how}</a>
       <a class="header__link" href={href('sustainability', lang)} aria-current={page === 'sustainability' ? 'page' : undefined}>{d.nav.sustainability}</a>
+      <a class="header__link" href={href('security', lang)} aria-current={page === 'security' ? 'page' : undefined}>{d.nav.security}</a>
       <a class="header__link" href={href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{d.nav.about}</a>
     </nav>
 
@@ -149,6 +150,7 @@ const groups = sections.map((sec) => ({
       </details>
       <a class="mobile-menu__how" href={href('how', lang)} aria-current={page === 'how' ? 'page' : undefined}>{d.nav.how}</a>
       <a class="mobile-menu__how" href={href('sustainability', lang)} aria-current={page === 'sustainability' ? 'page' : undefined}>{d.nav.sustainability}</a>
+      <a class="mobile-menu__how" href={href('security', lang)} aria-current={page === 'security' ? 'page' : undefined}>{d.nav.security}</a>
       <a class="mobile-menu__how" href={href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{d.nav.about}</a>
       <div class="lang mobile-menu__lang" role="group" aria-label={d.nav.language}>
         {

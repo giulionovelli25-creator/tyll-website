@@ -6,25 +6,41 @@
 // Each card: the number, its drawing, the statement in the serif, one muted sentence and the source.
 // Each card has its own character (10 Nov 2026, the owner's brief, in black, white and grey only, never beige):
 // - 18% on white: the words at the start, the number and the drawing at the end;
-// - 7× on silver grey, mirrored: the number and the drawing at the start, the words at the end;
+// - 7× mirrored: the number and the drawing at the start, the words at the end (on silver grey until 28 Nov 2026);
 // - €1,150 on white (it was black until the owner asked for white, grey, white): the number beside the "Tyll pilot"
 //   label, the drawing beside the words, and Book a demo closing the card.
-// On phones a card is one column: the number and drawing share the top row (mirrored on the grey card).
+// On phones a card is one column: the number and drawing share the top row (mirrored on the middle card).
 // The drawings are one static set: inline SVG on one 240 x 160 canvas, 1.5 px lines, white, light grey and mid grey
 // fills, coloured through the card's --art-* variables so they sit on any ground; the receipt's lines are grey so the
 // one struck through in black stands out.
+// 28 Nov 2026 (the owner rated it 6.5, "good but not amazing", and chose the small fixes): the 7× card is white like the
+// others (its mirrored layout stays; grey again the same day at the owner's wish), the two "not a Tyll result" hedges are one footnote under the cards (`why.note`),
+// the numbers are larger and count up once as their card first shows, the pin is shorter (80svh of scroll, was 140svh),
+// and the cards are as wide as the column less 5rem and clipped to the column, so a neighbour shows only a clean edge,
+// never cut words.
+// 29 Nov 2026 (the owner: under the film the page "looks blank", "no separation"): its own chapter on a deep colour
+// with the moving wave, the heading, count, dots and footnote in white; the cards keep their own white, silver grey
+// and white grounds. First the indigo of About us, then (the owner: "the blue color is not my favorite") a deep teal,
+// the product's Stock and waste colour, with sage lines. Later the same day the homepage went back to its live version
+// and its white Why it matters; the fixes above came back with it (`tone`, default 'white'; 'teal' and 'night' stay).
 // How it moves: on a laptop or larger (at least 900 x 640) the section pins and each step of vertical scroll brings the
 // next card in from the side; on phones the cards are a native swipe with snap points. A "1 / 3" count and three dots
 // show where you are and jump to a card. Keyboard: Tab into a card's link brings that card in. Reduced motion or no
 // JavaScript on a large screen: the cards are simply stacked.
+import SilverWave from '../SilverWave.astro';
 import { href } from '../../i18n/routes';
 import { t, type Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
+  /** the ground: white (the homepage), the deep teal with sage lines, or the night with the silver wave */
+  tone?: 'white' | 'teal' | 'night';
+  /** how much scroll the pinned cards take, in screens' hundredths */
+  run?: number;
 }
 
-const { lang } = Astro.props;
+const { lang, tone = 'white', run = 140 } = Astro.props;
+const dark = tone !== 'white';
 const d = t(lang);
 const w = d.home.why;
 
@@ -33,13 +49,16 @@ const teeth = 12;
 const zig = Array.from({ length: teeth }, (_, i) => `L${(126 - ((i + 0.5) * 82) / teeth).toFixed(1)} 142 L${(126 - ((i + 1) * 82) / teeth).toFixed(1)} 136`).join(' ');
 // Seven coins in a stack, bottom first
 const stack = Array.from({ length: 7 }, (_, i) => 94 - i * 3.2);
-// One ground per card: white, silver grey, white again (the owner, 10 Nov 2026: the third card was black). Each card
-// keeps its own layout.
-const grounds = ['white', 'grey', 'last'];
+// One layout per card: white, mirrored, and the last with Book a demo. The middle one is on silver grey (white for a
+// few hours on 28 Nov 2026, then grey again at the owner's wish, now with the others' hairline, shadow and ink text, so
+// it no longer reads as switched off).
+const grounds = ['white', 'mirror', 'last'];
 ---
 
-<section class="why" aria-labelledby="why-title" data-why>
+<section class:list={['why', dark && 'on-dark', `why--${tone}`]} style={`--why-run: ${run}svh`} data-dark={dark ? '' : undefined} aria-labelledby="why-title" data-why>
   <div class="why__stage">
+    {tone === 'night' && <SilverWave phase={0.62} move tone="dark" />}
+    {tone === 'teal' && <SilverWave phase={0.62} move tone="sage" opacity={0.5} />}
     <div class="wrap why__head">
       <h2 id="why-title" class="display">{w.heading}</h2>
       <div class="why__progress">
@@ -60,7 +79,7 @@ const grounds = ['white', 'grey', 'last'];
       <ol class="why__track" data-why-track>
         {
           w.cards.map((c, i) => (
-            <li class:list={['why__card', `why__card--${grounds[i % grounds.length]}`, i === 0 && 'is-on']} data-why-card>
+            <li class:list={['why__card', `why__card--${grounds[i % grounds.length]}`, i === 1 && 'why__card--grey', i === 0 && 'is-on']} data-why-card>
               <div class="why__fig">
                 <p class="why__figure" aria-hidden="true">
                   <span dir="ltr">{c.figure}</span>
@@ -166,6 +185,7 @@ const grounds = ['white', 'grey', 'last'];
         }
       </ol>
     </div>
+    <p class="wrap why__note">{w.note}</p>
   </div>
 </section>
 
@@ -195,8 +215,45 @@ const grounds = ['white', 'grey', 'last'];
       return dir * Math.min(i * Math.abs(s), Math.max(0, end));
     };
 
+    // Each number counts up once, the first time its card shows with the strip on screen (never under reduced motion;
+    // without JavaScript the numbers are simply there). The real figure is in the card's heading for screen readers.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counted = new Set<number>();
+    let seen = false;
+    const count = (i: number) => {
+      if (still || !seen || counted.has(i)) return;
+      counted.add(i);
+      const el = cards[i].querySelector<HTMLElement>('.why__figure span');
+      const full = el?.textContent ?? '';
+      const m = full.match(/^(\D*?)(\d[\d.,]*)(\D*)$/);
+      if (!el || !m) return;
+      const [, pre, num, post] = m;
+      const sep = /[.,]/.exec(num)?.[0] ?? '';
+      const target = Number(num.replace(/[.,]/g, ''));
+      const fmt = (v: number) => (sep ? String(v).replace(/\B(?=(\d{3})+(?!\d))/g, sep) : String(v));
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / 900);
+        el.textContent = p < 1 ? pre + fmt(Math.round(target * (1 - (1 - p) ** 3))) + post : full;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            seen = true;
+            count(index);
+          }
+        },
+        { threshold: 0.35 },
+      ).observe(viewport);
+    }
+
     const show = (i: number) => {
       index = i;
+      count(i);
       dots.forEach((dot, k) => dot.setAttribute('aria-current', String(k === i)));
       now.textContent = String(i + 1);
       cards.forEach((c, k) => c.classList.toggle('is-on', k === i));
@@ -270,9 +327,29 @@ const grounds = ['white', 'grey', 'last'];
 
 <style>
   .why {
+    position: relative;
     padding-block: var(--section-y);
-    background: var(--page); /* white, never a tint (26 Nov 2026, the owner); the cards keep their hairline and shadow */
-    color: var(--ink);
+    background: var(--teal-night);
+    color: var(--on-dark);
+  }
+
+  .why--night {
+    background: var(--night-1);
+  }
+
+  .why--teal {
+    background: var(--teal-night);
+  }
+
+  /* the wave sits behind everything in the stage, which holds still while the cards move */
+  .why__stage {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why__stage > :global(*:not(.wave)) {
+    position: relative;
+    z-index: 1;
   }
 
   .why__head {
@@ -285,7 +362,7 @@ const grounds = ['white', 'grey', 'last'];
 
   .why h2 {
     margin: 0;
-    color: var(--ink);
+    color: var(--on-dark);
     font-size: var(--fs-h2);
   }
 
@@ -294,12 +371,12 @@ const grounds = ['white', 'grey', 'last'];
     display: none;
     gap: 1rem;
     align-items: center;
-    color: var(--steel);
+    color: rgb(var(--on-dark-rgb) / 0.7);
     font: 500 0.875rem/1 var(--mono);
   }
 
   .why__count b {
-    color: var(--ink);
+    color: var(--on-dark);
     font-weight: 500;
   }
 
@@ -321,16 +398,16 @@ const grounds = ['white', 'grey', 'last'];
   .why__dot span {
     width: 0.5rem;
     height: 0.5rem;
-    border: 1px solid var(--steel);
+    border: 1px solid rgb(var(--on-dark-rgb) / 0.6);
     border-radius: 50%;
     transition: background-color 0.3s ease, width 0.3s ease;
   }
 
   .why__dot[aria-current='true'] span {
     width: 1.25rem;
-    border-color: var(--ink);
+    border-color: var(--on-dark);
     border-radius: 999px;
-    background: var(--ink);
+    background: var(--on-dark);
   }
 
   /* Stacked: no JavaScript on a large screen, or reduced motion anywhere */
@@ -382,18 +459,6 @@ const grounds = ['white', 'grey', 'last'];
       0 30px 60px -38px rgb(var(--ink-rgb) / 0.35);
   }
 
-  /* Silver grey: flat, with the drawing's light parts a step lighter and darker than the ground */
-  .why__card--grey {
-    --card-bg: var(--sand-500);
-    --card-text: var(--graphite);
-    --card-soft: var(--graphite);
-    --card-link: var(--ink);
-    --card-rule: rgb(var(--ink-rgb) / 0.16);
-    --card-edge: transparent;
-    --art-light: var(--silver);
-    --art-mid: var(--fog);
-  }
-
   .why__fig {
     display: flex;
     flex-wrap: wrap;
@@ -408,6 +473,7 @@ const grounds = ['white', 'grey', 'last'];
     font-family: var(--font-display);
     font-size: clamp(3.5rem, 2.2rem + 4vw, 6rem);
     font-weight: 300;
+    font-variant-numeric: tabular-nums;
     line-height: 0.95;
     letter-spacing: -0.01em;
     white-space: nowrap;
@@ -542,8 +608,29 @@ const grounds = ['white', 'grey', 'last'];
     outline-color: var(--card-ink);
   }
 
-  /* One column: the grey card is the mirror of the white one, its drawing first and its number at the end */
+  /* the one footnote: which numbers are research and which is Tyll's own */
+  .why__note {
+    margin: var(--s-3) auto 0;
+    color: rgb(var(--on-dark-rgb) / 0.72);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+  }
+
+  /* Silver grey, the middle card: the same hairline, lift and ink as the white ones, so it reads as a card of its own
+     rather than a disabled one; the drawing's light parts a step lighter and darker than the ground */
   .why__card--grey {
+    --card-bg: var(--sand-500);
+    --card-text: var(--graphite);
+    --card-soft: var(--graphite);
+    --card-link: var(--ink);
+    --card-rule: rgb(var(--ink-rgb) / 0.16);
+    --card-edge: rgb(var(--ink-rgb) / 0.08);
+    --art-light: var(--silver);
+    --art-mid: var(--fog);
+  }
+
+  /* One column: the middle card is the mirror of the first, its drawing first and its number at the end */
+  .why__card--mirror {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       'art fig'
@@ -553,7 +640,7 @@ const grounds = ['white', 'grey', 'last'];
       'book book';
   }
 
-  .why__card--grey .why__fig {
+  .why__card--mirror .why__fig {
     justify-self: end;
   }
 
@@ -606,7 +693,7 @@ const grounds = ['white', 'grey', 'last'];
       justify-self: end;
     }
 
-    .why__card--grey {
+    .why__card--mirror {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
       grid-template-areas:
         'fig title'
@@ -614,8 +701,8 @@ const grounds = ['white', 'grey', 'last'];
         'art source';
     }
 
-    .why__card--grey .why__fig,
-    .why__card--grey .why__art {
+    .why__card--mirror .why__fig,
+    .why__card--mirror .why__art {
       justify-self: start;
     }
 
@@ -690,7 +777,7 @@ const grounds = ['white', 'grey', 'last'];
 
   /* Laptops and larger: pinned; vertical scroll steps the cards sideways */
   .why.is-pin {
-    height: calc(100svh + 140svh);
+    height: calc(100svh + var(--why-run, 80svh));
     padding: 0;
   }
 
@@ -709,9 +796,14 @@ const grounds = ['white', 'grey', 'last'];
     display: flex;
   }
 
+  /* only the column shows (and room for the cards' shadow above and below): a neighbour is a clean edge, never words */
+  .is-pin .why__viewport {
+    clip-path: inset(-4rem max(var(--gut), calc((100% - var(--wrap)) / 2)) -4rem);
+  }
+
   .is-pin .why__track {
     display: flex;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    gap: 1.5rem;
     max-width: calc(var(--wrap) + var(--gut) * 2);
     padding-block: 1rem 2.5rem;
     transition: transform 0.75s cubic-bezier(0.22, 0.7, 0.2, 1);
@@ -720,12 +812,17 @@ const grounds = ['white', 'grey', 'last'];
   /* The cards beside the current one step back a little (smaller, no lift), but stay fully legible */
   .is-pin .why__card {
     flex: none;
-    width: min(52rem, 76vw);
+    width: calc(100% - 5rem);
     box-shadow: none;
     transform: scale(0.94);
     transition:
       transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1),
       box-shadow 0.6s ease;
+  }
+
+  /* the number leads: larger where the cards are wide */
+  .is-pin .why__figure {
+    font-size: clamp(4.5rem, 2.5rem + 5vw, 7.5rem);
   }
 
   .is-pin .why__card.is-on {
@@ -735,6 +832,21 @@ const grounds = ['white', 'grey', 'last'];
     transform: none;
   }
 
+  /* The pinned cards are wide: the statement, its sentence and the drawing grow with them, so no card looks empty
+     (29 Nov 2026); short screens keep the tighter sizes below */
+  .is-pin .why__title {
+    font-size: clamp(2rem, 1.1rem + 1.5vw, 2.75rem);
+  }
+
+  .is-pin .why__text {
+    max-width: 44ch;
+    font-size: 1.125rem;
+  }
+
+  .is-pin .why__art {
+    max-width: 21rem;
+  }
+
   /* Short laptop screens: a tighter card, so the heading and the whole card fit under the header */
   @media (max-height: 780px) {
     .is-pin .why__card {
@@ -742,7 +854,7 @@ const grounds = ['white', 'grey', 'last'];
     }
 
     .is-pin .why__figure {
-      font-size: clamp(3rem, 2rem + 3vw, 4.5rem);
+      font-size: clamp(3.75rem, 2rem + 4vw, 5.75rem);
     }
 
     .is-pin .why__art {
@@ -781,5 +893,30 @@ const grounds = ['white', 'grey', 'last'];
       margin-top: 0.9rem;
       padding-top: 0.75rem;
     }
+  }
+
+  /* White (the homepage): the heading, count, dots and footnote in ink */
+  .why--white {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .why--white h2,
+  .why--white .why__count b {
+    color: var(--ink);
+  }
+
+  .why--white .why__progress,
+  .why--white .why__note {
+    color: var(--steel);
+  }
+
+  .why--white .why__dot span {
+    border-color: var(--steel);
+  }
+
+  .why--white .why__dot[aria-current='true'] span {
+    border-color: var(--ink);
+    background: var(--ink);
   }
 </style>

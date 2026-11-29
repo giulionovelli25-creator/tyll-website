@@ -23,14 +23,22 @@ export type Solution = {
   /** The photograph beside the question, and where its subject sits */
   pagePhoto: ImageMetadata;
   pagePhotoFocus: string;
-  /** The number or statement shown after the film, always text the site already has: one of the homepage's three
-      numbers (`home.why.cards`), one of the hotel story's problems (`home.tour.steps`) or a FAQ answer (`faq`). */
-  proof?: { kind: 'number'; card: 0 | 2 } | { kind: 'story'; step: 0 | 1 | 2 } | { kind: 'faq'; id: string };
+  /** A sourced number shown after "Also in", always one the site already has: one of the homepage's three numbers
+      (`home.why.cards`). Until 28 Nov 2026 it could also be a line of the hotel story or a FAQ answer; those only
+      repeated the problem, and `compare` now says it better. */
+  proof?: { kind: 'number'; card: 0 | 2 };
   name: Text;
   /** The page's one line: under its name in the Solutions menu and on the Solutions page's card */
   menu: Text;
   headline: Text;
   intro: Text;
+  /** "Without Tyll / With Tyll" under the film (28 Nov 2026, the owner's rating of the pages): three short lines each,
+      the way it is today and the way it is with Tyll, in plain words and only from what the page already says */
+  compare: { without: Text[]; with: Text[] };
+  /** One figure card beside "What changes with Tyll" (28 Nov 2026, the owner: a money line and a visual on every page):
+      the demo hotel's own figure as its screen shows it, what it is, and two or three of the screen's other figures.
+      Never a new claim: every number is on the demo's screen in the page's film, labelled as an example. */
+  detail: { figure: Text; label: Text; rows: { k: Text; v: Text }[] };
   /** "What you are about to see": three steps, in the film's order; their titles are the film's chapters */
   see: { title: Text; text: Text }[];
   /** "Also in …" under the film: usually one list of three to six points */

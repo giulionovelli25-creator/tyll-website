@@ -47,6 +47,14 @@ const frame = ribbon(0);
       <a class="btn btn--solid btn--lg invite__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="closing">
         {d.cta.book}
       </a>
+      <!-- the free pilot under Book a demo, as in the opening (29 Nov 2026) -->
+      <p class="invite__pilot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{d.home.tour.offer}
+      </p>
+      <!-- for the visitor not ready to book: how it works (29 Nov 2026) -->
+      <a class="invite__next" href={href('how', lang)}>
+        {d.teaser.link.replace(/\s*[→←]\s*$/, '')} <span class="flip-rtl" aria-hidden="true">→</span>
+      </a>
       <!-- The second offer, for visitors not ready to talk: what they send, what they get, how soon -->
       <div class="offer">
         <p class="offer__ask">{v.ask}</p>
@@ -63,6 +71,45 @@ const frame = ribbon(0);
 </section>
 
 <style>
+  .invite__next {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--s-2);
+    color: var(--on-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--on-dark-rgb) / 0.4);
+    text-underline-offset: 5px;
+  }
+
+  .invite__next:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .invite__pilot {
+    max-width: 34rem;
+    margin: var(--s-2) auto 0;
+    color: rgb(var(--on-dark-rgb) / 0.8);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  .invite__pilot svg {
+    display: inline-block;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-inline-end: 0.4rem;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: var(--on-dark);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   .invite__book {
     min-height: 64px;
     margin-top: var(--s-4);

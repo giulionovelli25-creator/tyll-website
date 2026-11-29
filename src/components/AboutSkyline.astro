@@ -10,7 +10,7 @@
 // Singapore: the Esplanade's two domes, two Supertrees, Marina Bay Sands (three towers, the SkyPark), the ArtScience
 //   lotus;
 // Dubai: the Burj Al Arab (sail, helipad), the Dubai Frame, the Burj Khalifa (setbacks, spire), the Emirates Towers.
-// Decorative. In the indigo accent; it draws itself once on load, city by city (--c), and simply shows under reduced
+// Decorative. In the site accent (indigo until 29 Nov 2026, now teal); it draws itself once on load, city by city (--c), and simply shows under reduced
 // motion. It has no ground line of its own: the box ends exactly at the buildings' feet (y 392), so the page stands it
 // on a rule (the About hero's credentials line).
 const gateCols = [264, 286, 308, 330, 352, 374];
@@ -150,7 +150,7 @@ const mbs = [658, 694, 730];
     vector-effect: non-scaling-stroke;
   }
 
-  /* solid, so the hero's wave passes behind the buildings and each one reads as one shape: a pale indigo tint of the
+  /* solid, so the hero's wave passes behind the buildings and each one reads as one shape: a pale tint of the accent, of the
      ground it stands on (--sky-ground, the About hero's white by default) */
   .b {
     fill: color-mix(in srgb, var(--accent) 6%, var(--sky-ground, var(--page)));

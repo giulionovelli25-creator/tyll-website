@@ -10,16 +10,18 @@ interface Props {
   lang: Locale;
   float?: boolean;
   link?: boolean;
+  /** a title in place of the card's own (the homepage leaves the hotel's name out: Tyll is for all of hospitality) */
+  title?: string;
 }
 
-const { lang, float = false, link = true } = Astro.props;
+const { lang, float = false, link = true, title } = Astro.props;
 const h = t(lang).hero;
 const cta = h.card.cta.replace(/\s*[→←]\s*$/, '');
 const arrow = lang === 'ar' ? '←' : '→';
 ---
 
 <figure class:list={['morning', float && 'is-float']}>
-  <figcaption class="morning__title">{h.card.title}</figcaption>
+  <figcaption class="morning__title">{title ?? h.card.title}</figcaption>
   <p class="morning__sum">
     <span>{h.card.lost}</span>
     <b dir="ltr">{h.card.total}</b>

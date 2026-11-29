@@ -101,7 +101,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       source: { name: 'Source: WRI and WRAP for Champions 12.3, 2018', url: WRI },
     },
     close: {
-      title: 'See what your hotel throws away.',
+      title: 'See what you throw away.',
       text: 'Free 30 day pilot on your own data. No savings found, nothing to pay.',
       waste: 'See what waste costs you →',
     },
@@ -155,7 +155,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       source: { name: 'Quelle: WRI und WRAP für Champions 12.3, 2018', url: WRI },
     },
     close: {
-      title: 'Sehen Sie, was Ihr Hotel wegwirft.',
+      title: 'Sehen Sie, was Sie wegwerfen.',
       text: 'Kostenloser Pilot über 30 Tage mit Ihren eigenen Daten. Findet er keine Einsparung, zahlen Sie nichts.',
       waste: 'Sehen, was Abfall Sie kostet →',
     },
@@ -209,7 +209,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       source: { name: 'Fonte: WRI e WRAP per Champions 12.3, 2018', url: WRI },
     },
     close: {
-      title: 'Scopri cosa butta via il tuo hotel.',
+      title: 'Scopri cosa butti via.',
       text: 'Pilota gratuito di 30 giorni sui tuoi dati. Nessun risparmio trovato, niente da pagare.',
       waste: 'Scopri quanto ti costa lo spreco →',
     },
@@ -263,7 +263,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       source: { name: 'المصدر: WRI وWRAP لصالح Champions 12.3، 2018', url: WRI },
     },
     close: {
-      title: 'اعرف ما يرميه فندقك.',
+      title: 'اعرف ما ترميه.',
       text: 'تجربة مجانية لمدة 30 يومًا على بياناتك أنت. إن لم نجد توفيرًا، فلا تدفع شيئًا.',
       waste: 'اعرف كم يكلفك الهدر ←',
     },

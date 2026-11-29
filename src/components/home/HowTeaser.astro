@@ -1,6 +1,9 @@
 ---
 // How it works, in one row (9 Nov 2026, in place of Getting set up): the 30-day promise, the four steps joined by a line,
-// and a link to the How it works page. Copy: `teaser` and `howPage.title`.
+// and a link to the How it works page. Copy: `teaser` and `howPage.title`. Since 29 Nov 2026 (the owner's brutal rating
+// of the homepage: this row was thin) each step says when it happens (`howPage.when`: 15 minutes, within 48 hours, read
+// only every night, every morning at 7 AM) and its name is in the serif; the last, the morning brief, is filled. The line
+// draws once as the row comes into view (not under reduced motion).
 import { href } from '../../i18n/routes';
 import { t, type Locale } from '../../i18n';
 
@@ -12,15 +15,18 @@ const { lang } = Astro.props;
 const d = t(lang);
 ---
 
-<section class="teaser" aria-labelledby="teaser-title">
+<section class="teaser" data-teaser aria-labelledby="teaser-title">
   <div class="wrap teaser__grid">
     <h2 id="teaser-title" class="display">{d.howPage.title}</h2>
     <ol class="teaser__steps">
       {
         d.teaser.steps.map((step, i) => (
-          <li>
+          <li style={`--i:${i}`}>
             <span class="teaser__num" aria-hidden="true">{i + 1}</span>
-            <span class="teaser__name">{step}</span>
+            <span class="teaser__text">
+              <span class="teaser__name">{step}</span>
+              <span class="teaser__when">{d.howPage.when[i]}</span>
+            </span>
           </li>
         ))
       }
@@ -118,9 +124,57 @@ const d = t(lang);
     line-height: 1;
   }
 
+  .teaser__steps li:last-child .teaser__num {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .teaser__text {
+    display: grid;
+    gap: 0.3rem;
+  }
+
   .teaser__name {
-    font-size: 1.0625rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.45vw, 1.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .teaser__when {
+    color: var(--steel);
+    font-size: var(--fs-small);
+  }
+
+  /* Once, as the row comes into view: the line draws, the steps arrive one after another */
+  @media (prefers-reduced-motion: no-preference) {
+    .teaser__steps::before {
+      transform-origin: left center;
+    }
+
+    :global([dir='rtl']) .teaser__steps::before {
+      transform-origin: right center;
+    }
+
+    :global(.teaser.is-armed) .teaser__steps:not(.is-in)::before {
+      transform: scaleX(0);
+    }
+
+    :global(.teaser.is-armed) .teaser__steps.is-in::before {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :global(.teaser.is-armed) .teaser__steps:not(.is-in) li {
+      opacity: 0;
+      translate: 0 10px;
+    }
+
+    :global(.teaser.is-armed) .teaser__steps.is-in li {
+      transition:
+        opacity 0.5s ease calc(0.1s + var(--i) * 0.14s),
+        translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.1s + var(--i) * 0.14s);
+    }
   }
 
   /* Phones: the steps stack, joined by a line down the side */
@@ -156,5 +210,31 @@ const d = t(lang);
       align-items: center;
       gap: 1rem;
     }
+
+    :global(.teaser.is-armed) .teaser__steps:not(.is-in)::before {
+      transform: scaleY(0);
+    }
+
+    .teaser__steps::before,
+    :global([dir='rtl']) .teaser__steps::before {
+      transform-origin: center top;
+    }
   }
 </style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-teaser]');
+  const steps = root?.querySelector('.teaser__steps');
+  if (root && steps && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        steps.classList.add('is-in');
+        io.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(steps);
+  }
+</script>

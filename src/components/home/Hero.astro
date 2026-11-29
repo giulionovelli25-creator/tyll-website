@@ -1,14 +1,14 @@
 ---
-// The first screen (10 Nov 2026, the owner: a picture behind the words instead of the receipt field, "it looks nicer";
-// then this one, the owner's pick): the sunny "after" still from the hotel film's first outdoor version (a hotel with
-// green awnings on a cobbled tram square, a terrace full, cyclists passing; source assets/video/city/H4-1920.jpg, copies
-// in public/media/hero/ made with sharp: 1920 and 1280 wide, and an upright 9:16 crop around the hotel's entrance for
-// screens narrower than 9:10) behind a centred headline, one line, Book a demo and Watch it work, in white. A dark
-// shade over the photograph, deepest behind the words, keeps them readable; the header sits on it in white. No motion,
-// so nothing changes under reduced motion. The receipt-field version is kept outside the repo.
+// The first screen. The photograph stays the owner's pick of 29 Nov 2026 (a restaurant kitchen at night, cooks at the
+// pass under the heat lamps; Pexels, Willian Justen de Vasconcellos, see src/assets/photos/CREDITS.md; copies in
+// public/media/hero/kitchen-*.webp: 1920 and 1280 wide at 16:9, an upright 9:16 crop for screens narrower than 9:10)
+// under the same dark shade. Since 29 Nov 2026, last (the owner: "keep the title page with the kitchen simple with text
+// and it covering the whole screen"): the photograph fills the whole first screen and holds only the headline
+// (`hero.title`), one line (`hero.sub`) and one white Book a demo; nothing overlaps it. On load (the owner: "spice it
+// up a tiny bit") the photograph settles from a slight zoom while the three rise in one after another, once, and a thin
+// line at the foot carries a dot downwards, so it is clear the page goes on; none of it under reduced motion.
 import { href } from '../../i18n/routes';
 import { t, type Locale } from '../../i18n';
-import { demoHref } from '../../config/demo';
 
 interface Props {
   lang: Locale;
@@ -16,44 +16,22 @@ interface Props {
 
 const { lang } = Astro.props;
 const d = t(lang);
-// Watch it work opens the live demo in the visitor's language: the one way into the demo on the site (20 Nov 2026)
-const demo = demoHref(lang);
 ---
 
 <section class="hero on-dark" data-hero data-dark aria-labelledby="hero-title">
   <picture class="hero__photo">
-    <source media="(max-aspect-ratio: 9/10)" srcset="/media/hero/square-portrait-456.webp 456w, /media/hero/square-portrait.webp 608w" sizes="100vw" width="608" height="1080" />
-    <img src="/media/hero/square-1920.webp" srcset="/media/hero/square-1280.webp 1280w, /media/hero/square-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" />
+    <source media="(max-aspect-ratio: 9/10)" srcset="/media/hero/kitchen-portrait-456.webp 456w, /media/hero/kitchen-portrait.webp 608w" sizes="100vw" width="608" height="1080" />
+    <img src="/media/hero/kitchen-1920.webp" srcset="/media/hero/kitchen-1280.webp 1280w, /media/hero/kitchen-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" />
   </picture>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="wrap hero__inner">
-    <div class="hero__text" data-hero-text>
-      <h1 id="hero-title" class="display">
-        {
-          d.hero.title.split(/(?<=\.)\s+/).map((line) => (
-            <span class="hero__line">
-              {line}{' '}
-            </span>
-          ))
-        }
-      </h1>
-      <p class="hero__sub">{d.hero.sub}</p>
-      <div class="hero__actions">
-        <a class="btn btn--solid btn--lg hero__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="hero">
-          {d.cta.book}
-        </a>
-        {
-          demo && (
-            <a class="btn btn--line btn--lg hero__watch" href={demo} target="_blank" rel="noopener" data-track="explore_demo_click" data-track-from="hero">
-              {d.hero.watch}
-              <span class="visually-hidden"> {d.cta.newTab}</span>
-            </a>
-          )
-        }
-      </div>
-      {demo && <p class="hero__device">{d.hero.device}</p>}
-    </div>
+    <h1 id="hero-title" class="hero__title rise" style="--d:0s">{d.hero.title}</h1>
+    <p class="hero__sub rise" style="--d:0.15s">{d.hero.sub}</p>
+    <a class="hero__book rise" style="--d:0.3s" href={href('book', lang)} data-track="book_demo_click" data-track-from="hero">
+      {d.cta.book}
+    </a>
   </div>
+  <span class="hero__cue" aria-hidden="true"><i></i></span>
 </section>
 
 <style>
@@ -63,9 +41,9 @@ const demo = demoHref(lang);
     align-items: center;
     min-height: 100vh;
     min-height: 100svh;
-    padding-block: calc(var(--header-h) + var(--s-4)) var(--s-5);
+    padding-block: calc(var(--header-h) + 2rem) 4rem;
     overflow: hidden;
-    background: var(--ink);
+    background: var(--night-1);
     color: var(--on-dark);
     isolation: isolate;
   }
@@ -83,15 +61,15 @@ const demo = demoHref(lang);
     object-fit: cover;
   }
 
-  /* An even shade over the whole photograph, deeper behind the words and at the top under the header */
+  /* even, deeper behind the words, under the header and at the foot */
   .hero__shade {
     background:
-      radial-gradient(ellipse 62% 48% at 50% 50%, rgb(var(--night-rgb) / 0.42), transparent 75%),
+      radial-gradient(ellipse 62% 48% at 50% 48%, rgb(var(--night-rgb) / 0.45), transparent 75%),
       linear-gradient(to bottom, rgb(var(--night-rgb) / 0.35), transparent 30%),
-      rgb(var(--night-rgb) / 0.48);
+      linear-gradient(to top, rgb(var(--night-rgb) / 0.45), transparent 35%),
+      rgb(var(--night-rgb) / 0.36);
   }
 
-  /* Upright screens: the sunlit stone sits right behind the words, so the shade is a little deeper there */
   @media (max-aspect-ratio: 9/10) {
     .hero__shade {
       background:
@@ -107,58 +85,144 @@ const demo = demoHref(lang);
     text-align: center;
   }
 
-  .hero h1 {
+  .hero__title {
+    max-width: 20ch;
     margin: 0;
-    color: var(--on-dark);
-    font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(2.875rem, 1.2rem + 4.6vw, 5.5rem);
     font-weight: 300;
-    line-height: 1.08;
-    letter-spacing: -0.005em;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     text-shadow: 0 2px 24px rgb(var(--night-rgb) / 0.35);
   }
 
-  .hero__line {
-    display: block;
+  :global(html[lang='de']) .hero__title,
+  :global(html[lang='it']) .hero__title {
+    max-width: 27ch;
+    font-size: clamp(2.5rem, 1.1rem + 3.8vw, 4.75rem);
+  }
+
+  :global([dir='rtl']) .hero__title {
+    letter-spacing: 0;
+    line-height: 1.25;
   }
 
   .hero__sub {
     max-width: 40rem;
-    margin: var(--s-4) auto 0;
-    color: rgb(var(--on-dark-rgb) / 0.9);
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    margin: 1.5rem 0 0;
+    text-wrap: balance;
+    color: var(--hero-muted);
+    font-size: 1.25rem;
     line-height: 1.55;
-    text-shadow: 0 1px 16px rgb(var(--night-rgb) / 0.45);
+    text-shadow: 0 1px 12px rgb(var(--night-rgb) / 0.6);
   }
 
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
+  .hero__book {
+    display: inline-flex;
+    gap: 0.5rem;
     align-items: center;
     justify-content: center;
-    margin-top: var(--s-5);
+    min-height: 54px;
+    margin-top: 2.25rem;
+    padding: 0 1.75rem;
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 12px 30px -12px rgb(var(--black-rgb) / 0.6);
+    transition: background-color 0.2s ease;
   }
 
-  /* the outline twin of Book a demo, the same height */
-  .hero__watch {
-    text-shadow: none;
+  .hero__book:hover {
+    background: var(--mist);
   }
 
-  /* Tyll is desktop only for now: phones are told, under the button that opens the demo */
-  .hero__device {
-    display: none;
-    max-width: 30ch;
-    margin: var(--s-2) auto 0;
-    color: var(--on-dark-muted);
-    font-size: var(--fs-small);
-    line-height: 1.45;
-    text-align: center;
+  .hero__book:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
   }
 
-  @media (max-width: 760px) {
-    .hero__device {
-      display: block;
+  /* the way on: a thin line at the foot, a dot running down it */
+  .hero__cue {
+    position: absolute;
+    bottom: clamp(1.25rem, 3vh, 2.25rem);
+    left: 50%;
+    width: 1px;
+    height: 3.25rem;
+    overflow: hidden;
+    background: rgb(var(--on-dark-rgb) / 0.22);
+    translate: -50% 0;
+  }
+
+  .hero__cue i {
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 3px;
+    height: 0.9rem;
+    border-radius: 2px;
+    background: var(--paper);
+  }
+
+  /* On load, once: the photograph settles, the headline, its line, then the button */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both;
+    }
+
+    .hero__photo img {
+      animation: hero-settle 2.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero__cue i {
+      animation: hero-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) 1.4s infinite;
+    }
+  }
+
+  @keyframes hero-settle {
+    from {
+      scale: 1.08;
+    }
+  }
+
+  @keyframes hero-cue {
+    0% {
+      opacity: 0;
+      translate: 0 -100%;
+    }
+
+    25% {
+      opacity: 1;
+    }
+
+    75% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      translate: 0 3.25rem;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero__sub {
+      font-size: 1.0625rem;
+    }
+
+    .hero__book {
+      justify-self: stretch;
     }
   }
 </style>

@@ -15,6 +15,7 @@
 // Motion: the hero rises in on load and the tree fades in (CSS); below it parts rise in once on scroll, the drawings
 // draw themselves, the chain's steps arrive in order and figures count up, each within about a second. None of it under
 // reduced motion. Copy, figures and sources: src/content/sustainability.ts. No figure on this page is a Tyll result.
+import NextPages from '../NextPages.astro';
 import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
 import Tree from '../SustainabilityTree.astro';
@@ -311,6 +312,8 @@ const flowArt = [
         </div>
       </div>
     </section>
+
+    <NextPages lang={lang} current="sustainability" />
 
     <section class="close on-dark" data-dark aria-labelledby="sus-final">
       <SilverWave phase={0.4} move stroke="var(--sage-light)" opacity={0.8} />

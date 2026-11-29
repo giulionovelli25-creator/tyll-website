@@ -1,4 +1,5 @@
 ---
+import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import lounge from '../../assets/photos/faq-lounge.jpg';
@@ -150,6 +151,8 @@ const schema = {
       </div>
     </aside>
   </section>
+
+  <NextPages lang={lang} current="faq" tight />
 
   <section class="faq-final" aria-labelledby="faq-final-title">
     <SilverWave phase={0.4} move tone="dark" />

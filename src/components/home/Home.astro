@@ -1,11 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from './Hero.astro';
-import HotelStory from './HotelStory.astro';
+import Problem from './Problem.astro';
 import Integrations from './Integrations.astro';
-import HowTeaser from './HowTeaser.astro';
-import WhyItMatters from './WhyItMatters.astro';
-import Invitation from './Invitation.astro';
+import BookDemo from './BookDemo.astro';
 import { site } from '../../config/site';
 import { t, type Locale } from '../../i18n';
 
@@ -49,11 +47,11 @@ const schema = {
 
 <Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription} overHero>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
-  <!-- The hook (over the film's opening still), the systems it works with, Tyll in its three parts (the story), why it matters, how it works in one row, and booking a demo at the end -->
+  <!-- 29 Nov 2026, last (the owner: "you are seriously over complicating things"): four parts only. The kitchen at
+       night over the whole first screen with the headline and one Book a demo, the problem in three plain points, the
+       systems banner (unchanged), and a personalised demo. -->
   <Hero lang={lang} />
+  <Problem lang={lang} />
   <Integrations lang={lang} />
-  <HotelStory lang={lang} />
-  <WhyItMatters lang={lang} />
-  <HowTeaser lang={lang} />
-  <Invitation lang={lang} />
+  <BookDemo lang={lang} />
 </Base>

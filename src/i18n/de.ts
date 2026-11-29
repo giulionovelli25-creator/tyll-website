@@ -17,6 +17,8 @@ const de: Dict = {
     faq: 'Häufige Fragen →',
     faqShort: 'FAQ',
     sustainability: 'Nachhaltigkeit',
+    // the row of the other main pages at the foot of each (29 Nov 2026, the owner: visitors should want to read on and open the other pages)
+    explore: 'Weiter entdecken',
     report: 'Gratis-Bericht',
     menu: 'Menü',
     close: 'Menü schließen',
@@ -32,8 +34,10 @@ const de: Dict = {
     comingSoon: 'Demnächst',
   },
   hero: {
-    title: 'Wissen, was Ihr Hotel letzte Nacht verloren hat. Und was Sie nächste Woche kaufen sollten.',
-    sub: 'Jede Nacht aktualisiert Tyll Ihren Bestand aus Verkäufen, Lieferungen und Abfall, erstellt die Bestellung und versendet Routinebestellungen selbst. Danach prüft es Gästerechnungen und Lieferantenrechnungen.',
+    title: 'Geld verlässt die Küche, bevor es jemand bemerkt.',
+    // who Tyll is for, above the headline (28 Nov 2026, the owner: all of hospitality, not hotels only)
+    for: 'Für Cafés, Restaurants, Fast Food, Hotels und Ketten.',
+    sub: 'Das meiste taucht in keinem Bericht auf. Tyll findet es jede Nacht, damit Sie es stoppen können.',
     try: 'Demo ausprobieren →',
     watch: 'So sieht es aus →',
     // Shown on phones under Watch it work (24 Nov 2026, the owner): Tyll is desktop only for now
@@ -49,16 +53,32 @@ const de: Dict = {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
     pilot: { more: 'Warum Lebensmittelabfall zählt →' },
     founder: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen, 45 bis 60 Minuten pro Nacht. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll.', link: 'Die ganze Geschichte lesen →' },
-    investors: { title: 'Anfragen von Investoren', text: 'Wir bauen Tyll in Berlin, mit Hotels in Berlin und Zürich. Wenn Sie in Software für Hotellerie oder gegen Lebensmittelabfall investieren, freuen wir uns, von Ihnen zu hören.', name: 'Name', email: 'E-Mail', firm: 'Firma oder Fonds', message: 'Nachricht', required: 'Pflichtfeld', send: 'Anfrage senden', sending: 'Wird gesendet…', thanks: 'Vielen Dank. Wir antworten innerhalb von zwei Werktagen.', errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', errEmailBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@fonds.de.', failed: 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an', subject: 'Anfrage eines Investors' },
+    investors: { title: 'Anfragen von Investoren', text: 'Wir bauen Tyll in Berlin, wo es in Cafés läuft, und sind im Gespräch mit Hotelgruppen. Wenn Sie in Software für Hotellerie oder gegen Lebensmittelabfall investieren, freuen wir uns, von Ihnen zu hören.', name: 'Name', email: 'E-Mail', firm: 'Firma oder Fonds', message: 'Nachricht', required: 'Pflichtfeld', send: 'Anfrage senden', sending: 'Wird gesendet…', thanks: 'Vielen Dank. Wir antworten innerhalb von zwei Werktagen.', errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', errEmailBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@fonds.de.', failed: 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an', subject: 'Anfrage eines Investors' },
+    reel: {
+      // Der Hotelfilm als Video, eine Tyll-Karte je Szene mit den Zahlen der Demo (28 Nov 2026)
+      cards: [
+        { title: 'Morgenbericht · 07:00', figure: '11.228 €', unit: 'verloren in den letzten 30 Tagen', note: 'Gestern: 52 €. Bisher gespart: 4.634 €.', next: 'Drei Dinge für heute' },
+        { title: 'Lagerbestand', figure: '159 €', unit: 'gefährdet vor dem Mittagessen morgen', note: 'Wagyu-Hackfleisch wird im Mercado knapp', next: 'Heute bestellen' },
+        { title: 'Markierte Transaktionen', figure: '321 €', unit: 'nicht nachvollziehbar', note: 'Coca-Cola: 238 Dosen in 30 Tagen, geschätzt', next: 'Dem Barmanager zuweisen' },
+        { title: 'Automatische Bestellung', figure: '06:00', unit: 'heutige Bestellung, automatisch aufgegeben', note: '36 Artikel, aus echtem Verbrauch berechnet', next: 'Nichts freizugeben: innerhalb Ihrer Limits' },
+      ],
+      nextLabel: 'Nächster Schritt',
+      example: 'Beispielzahlen aus dem Demo-Hotel',
+      pause: 'Film anhalten',
+      play: 'Film abspielen',
+      scene: 'Zu {name}',
+    },
     tour: {
-      title: 'Drei Stellen, an denen Ihr Hotel Geld verliert.',
-      text: 'Tyll liest die Systeme, die Sie bereits nutzen, und gibt Ihrem Team eine klare Antwort.',
+      title: 'Drei Stellen, an denen Sie Geld verlieren.',
+      text: 'Tyll prüft alle drei jede Nacht und fasst das Ergebnis um 7 Uhr in einem Bericht zusammen.',
       scene: 'Ein Grandhotel, zunächst nur eine Zeichnung, umgeben von losen Rechnungen, einem unordentlichen Lager und zu viel Ware vor der Tür. Tyll löst ein Problem nach dem anderen, jeder Teil des Gebäudes wird fertig, und das vollendete Hotel öffnet am Abend mit ankommenden und abreisenden Gästen.',
       play: 'Abspielen',
       pause: 'Pause',
       see: ['Bestand und Abfall ansehen', 'Einkauf ansehen', 'Abgleich ansehen'],
       before: 'Das Problem',
       after: 'Mit Tyll',
+      // The film's last screen: the free pilot, the strongest reason to book (28 Nov 2026)
+      offer: 'Kostenloser Pilot über 30 Tage mit Ihren eigenen Daten. Findet er keine Einsparung, zahlen Sie nichts.',
       stepOf: 'Schritt {n} von {t}',
       links: { report: 'So funktioniert der kostenlose Einkaufsbericht', integrations: 'Die unterstützten Integrationen ansehen' },
       zones: { store: 'Lager', bar: 'Bar' },
@@ -76,11 +96,13 @@ const de: Dict = {
       heading: 'Warum es zählt, in drei Zahlen.',
       source: 'Quelle',
       step: 'Zahl {n} von 3',
+      // one footnote in place of a hedge on each card (28 Nov 2026)
+      note: '18 % und 7× sind Branchenstudien, keine Tyll-Ergebnisse. 1.150 € wurden in einem Tyll-Pilot gemessen.',
       cards: [
         {
           figure: '18 %',
           title: 'von allem, was eine Küche einkauft, landet im Müll.',
-          text: 'In der Gastronomie, kein Tyll-Ergebnis. Tyll zeigt, wohin es bei Ihnen geht.',
+          text: 'In der Gastronomie. Tyll zeigt, wohin es bei Ihnen geht.',
           sourceName: 'WRAP, UK Food Waste and Food Surplus Key Facts, Juli 2025',
           sourceUrl: 'https://www.wrap.ngo/sites/default/files/2025-06/WRAP-UK-Food-Waste-and-Food-Surplus-Key-Facts-July-2025-v5.pdf',
           label: '',
@@ -88,7 +110,7 @@ const de: Dict = {
         {
           figure: '7×',
           title: 'Rendite für jeden Euro, den Hotels in weniger Küchenabfall investiert haben.',
-          text: 'Unabhängige Studie über 42 Hotels, kein Tyll-Ergebnis. Tyll hilft Ihnen, diese Rendite zu holen.',
+          text: 'Über 42 Hotels. Tyll hilft Ihnen, diese Rendite zu holen.',
           sourceName: 'WRI und WRAP für Champions 12.3, 2018',
           sourceUrl: 'https://champions123.org/the-business-case-for-reducing-food-loss-and-waste-hotels/',
           label: '',
@@ -112,11 +134,11 @@ const de: Dict = {
       soon: 'In Entwicklung: Events und Personal, Zimmer und Gästeerlebnis, Vertrieb und Performance, Tyll Flow und die Ansicht für das Team.',
     },
     works: {
-      title: 'Gebaut für die Systeme, die Hotels nutzen',
+      title: 'Funktioniert mit den Systemen, die Sie schon nutzen',
       text: 'Wir starten mit einem Verkaufsexport. Direkte Anbindungen sind unterwegs.',
       note: 'Ihr System fehlt? Wir arbeiten auch mit Datenexporten.',
     },
-    invite: { title: 'Sehen Sie es für Ihr Hotel.' },
+    invite: { title: 'Sehen Sie es mit Ihren eigenen Zahlen.' },
     report: {
       ask: 'Noch nicht bereit für ein Gespräch?',
       title: 'Holen Sie sich einen kostenlosen Einkaufsbericht.',
@@ -146,13 +168,21 @@ const de: Dict = {
   teaser: { steps: ['Gespräch buchen', 'Kostenloser Einkaufsbericht', 'Wir lesen Ihre Kasse', 'Ihr Morgenbericht'], link: 'So funktioniert’s →' },
   // The How it works page (9 Nov 2026)
   howPage: {
-    story: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen: 45 bis 60 Minuten pro Nacht, Summen vergleichen. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll. Heute läuft Tyll in Hotels in Berlin und Zürich.' },
+    story: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen: 45 bis 60 Minuten pro Nacht, Summen vergleichen. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll. Heute läuft Tyll in Cafés in Berlin, als Nächstes kommen Hotels.' },
     eyebrow: 'So funktioniert’s',
-    title: 'Vier Schritte. Danach sehen Sie jeden Morgen, was Ihr Hotel verloren hat.',
+    title: 'Vier Schritte. Danach sehen Sie jeden Morgen, was Sie verloren haben.',
     // The page's own heading (round 5); `title` stays the homepage teaser's heading
     h1: 'Vom ersten Gespräch zum ersten Morgenbericht.',
     sub: 'Nur lesend. Nichts zu installieren. Nichts zu ersetzen.',
-    steps: <[string, string][]>[['Ein 15-Minuten-Gespräch buchen', 'Wir schauen uns gemeinsam Ihre Outlets an und prüfen, ob Tyll passt.'], ['Kostenloser Einkaufsbericht', 'Senden Sie einen Monat Kassenumsätze, Sie erhalten den Bericht innerhalb von 48 Stunden.'], ['Wir lesen Ihre Kasse', 'Tyll liest die Umsätze der letzten Nacht aus dem System, das Sie schon nutzen.'], ['Ihr Morgenbericht', 'Jeden Morgen um 7 Uhr per E-Mail an die Führungskräfte, die ihn wählen: der Verlust von gestern nach Abfall, Bruch und nicht berechneten Getränken, Umsatz und Gäste von gestern, offene markierte Rechnungen, die drei Dinge für heute und die letzten 30 Tage, verloren gegen gespart. 30 Tage kostenlos.']],
+    // When each step happens, under its name at the top of How it works (28 Nov 2026)
+    when: <[string, string, string, string]>['15 Minuten', 'Innerhalb von 48 Stunden', 'Nur lesend, jede Nacht', 'Jeden Morgen um 7 Uhr'],
+    // The phone at the top: the morning brief arriving by email at 07:00 (Tyll has no phone app; the brief is an email)
+    phone: { day: 'Dienstag', app: 'E-Mail', from: 'Tyll', things: '3 Dinge für heute', example: 'Beispiel aus dem Demo-Hotel' },
+    steps: <[string, string][]>[['Ein 15-Minuten-Gespräch buchen', 'Wir schauen uns gemeinsam Ihre Outlets an und prüfen, ob Tyll passt.'], ['Kostenloser Einkaufsbericht', 'Senden Sie einen Monat Kassenumsätze, Sie erhalten den Bericht innerhalb von 48 Stunden.'], ['Wir lesen Ihre Kasse', 'Tyll liest die Umsätze der letzten Nacht aus dem System, das Sie schon nutzen.'], ['Ihr Morgenbericht', 'Jeden Morgen um 7 Uhr per E-Mail an die Führungskräfte, die ihn wählen. 30 Tage kostenlos.']],
+    // the morning brief as three points under its one line (28 Nov 2026)
+    briefList: ['Der Verlust von gestern, nach Abfall, Bruch und nicht berechneten Getränken', 'Umsatz, Gäste und offene markierte Rechnungen', 'Die drei Dinge für heute und die letzten 30 Tage, verloren gegen gespart'],
+    // the words on the step pictures: the calendar, the report, the inbox (28 Nov 2026)
+    shot: { booked: 'Gebucht', video: 'Videoanruf', period: 'Ein Monat Kassenumsätze', order: 'Was Sie bestellen sollten', missing: 'Wo Ware verschwindet', water: 'Stilles Wasser: 218 übrig, reicht noch 2 Tage', inbox: 'Posteingang' },
     call: { title: 'Tyll Einführung · 15 Min.', day: 'Dienstag', slots: ['09:30', '11:00', '14:30'] },
     readOnly: 'Nur lesend',
     strip: ['Nur lesend', 'Nichts zu ersetzen', 'Keine Gebühr, wenn der Pilot kein echtes Geld findet'],
@@ -175,6 +205,12 @@ const de: Dict = {
   },
   solutionPage: {
     seeTitle: 'Das sehen Sie gleich',
+    // the film's full screen button (28 Nov 2026)
+    full: 'Im Vollbild ansehen',
+    // the two cards under the film: how it is today, how it is with Tyll (28 Nov 2026)
+    without: 'Ohne Tyll',
+    with: 'Mit Tyll',
+    compareTitle: 'Was sich mit Tyll ändert',
     demoEnglish: '',
     breadcrumb: 'Lösungen',
     tryHere: 'In der Demo ausprobieren →',
@@ -204,7 +240,7 @@ const de: Dict = {
         ['Mehrere Hotels', 'Eine Gruppenansicht, jedes Hotel in seiner Währung.'],
       ],
     },
-    indexTitle: 'Wo verliert Ihr Hotel Geld?',
+    indexTitle: 'Wo verlieren Sie Geld?',
     step: 'Schritt',
     pause: 'Rundgang anhalten',
     play: 'Rundgang abspielen',
@@ -243,7 +279,7 @@ const de: Dict = {
   },
   faq: {
     title: 'Häufige Fragen',
-    intro: 'Kurze Antworten auf die Fragen, die Hotelteams uns am häufigsten stellen.',
+    intro: 'Kurze Antworten auf die Fragen, die Gastronomie- und Hotelteams uns am häufigsten stellen.',
     more: 'Noch eine Frage?',
     moreText: 'Ein Gespräch von 15 Minuten, unverbindlich. Wir antworten innerhalb von 24 Stunden.',
     call: 'Gespräch buchen →',
@@ -344,9 +380,9 @@ const de: Dict = {
     legalDescription: 'Impressum der Tyll-Website: wer sie betreibt, wie Sie uns erreichen, wer für den Inhalt verantwortlich ist, und die gesetzlichen Pflichtangaben.',
     privacyTitle: 'Datenschutzerklärung | Tyll',
     privacyDescription: 'Wie die Tyll-Website personenbezogene Daten behandelt: was beim Besuch, bei einer Buchung oder einem Formular erfasst wird, welche Cookies es gibt, Ihre Rechte.',
-    homeTitle: 'Tyll | Bestand, Einkauf und Verlustkontrolle für Hotels',
+    homeTitle: 'Tyll | Finden Sie das Geld, das Ihre Küche verlässt',
     homeDescription:
-      'Tyll zeigt Hotels, was sie bestellen müssen, bevor der Bestand ausgeht, erstellt und sendet die Bestellungen und zeigt jeden Morgen, was verloren ging.',
+      'Geld verlässt die Küche, bevor es jemand bemerkt. Tyll prüft nachts Einkauf, Lieferungen, Bestand und Verkäufe und zeigt, was fehlt und was zu bestellen ist.',
   },
 };
 

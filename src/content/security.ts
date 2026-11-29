@@ -18,6 +18,13 @@ export type SecurityCopy = {
   pillars: { title: string; items: { icon: SecurityIcon; title: string; text: string }[] };
   connect: { title: string; text: string; all: string; pms: string; pos: string; payments: string; more: string; exports: string; start: string };
   close: string;
+  /** (29 Nov 2026, the owner: the opening with a symbol of security and privacy, as the tree on Sustainability) */
+  label: string;
+  findCta: string;
+  /** "What that means, in detail" told as a journey: the seven points in the order your data meets them */
+  journey: { title: string; intro: string; stages: string[] };
+  /** Find your POS or PMS: pick a kind, search by name, ask if it is missing */
+  find: { title: string; text: string; posHint: string; pmsHint: string; search: string; none: string; missingTitle: string; missingText: string; ask: string };
   /** One line under the homepage's logo band, linking here */
   teaser: { text: string; link: string };
 };
@@ -53,6 +60,24 @@ export const security: Record<Locale, SecurityCopy> = {
       start: 'No connection yet? A sales export is enough to start.',
     },
     close: 'Questions about your data? Ask us on a call.',
+    label: 'Security and privacy',
+    findCta: 'Find your system',
+    journey: {
+      title: 'Follow your data, step by step.',
+      intro: 'From your till to your morning brief: what Tyll does with your data at each step, and what it never does.',
+      stages: ['In your systems', 'What Tyll takes', 'On the way', 'Where it lives', 'Who sees it', 'When something changes', 'Where it goes'],
+    },
+    find: {
+      title: 'Find your POS and PMS.',
+      text: 'Pick POS or PMS and look for yours. Not on the list? We will check it for you.',
+      posHint: 'Tills and restaurant systems',
+      pmsHint: 'Hotel systems',
+      search: 'Search by name',
+      none: 'No match for that name.',
+      missingTitle: 'Not on the list?',
+      missingText: 'Ask us, and we will check your system.',
+      ask: 'Ask us',
+    },
     teaser: { text: 'Read only, encrypted, hosted in the EU.', link: 'How we keep your data safe →' },
   },
   de: {
@@ -85,6 +110,24 @@ export const security: Record<Locale, SecurityCopy> = {
       start: 'Noch keine Anbindung? Ein Verkaufsexport genügt für den Start.',
     },
     close: 'Fragen zu Ihren Daten? Fragen Sie uns im Gespräch.',
+    label: 'Sicherheit und Datenschutz',
+    findCta: 'Ihr System finden',
+    journey: {
+      title: 'Folgen Sie Ihren Daten, Schritt für Schritt.',
+      intro: 'Von der Kasse bis zum Morgenbericht: was Tyll bei jedem Schritt mit Ihren Daten tut, und was nie.',
+      stages: ['In Ihren Systemen', 'Was Tyll nimmt', 'Unterwegs', 'Wo sie liegen', 'Wer sie sieht', 'Wenn sich etwas ändert', 'Wohin sie gehen'],
+    },
+    find: {
+      title: 'Finden Sie Ihr Kassensystem und PMS.',
+      text: 'Wählen Sie POS oder PMS und suchen Sie Ihres. Nicht dabei? Wir prüfen es für Sie.',
+      posHint: 'Kassen und Restaurantsysteme',
+      pmsHint: 'Hotelsysteme',
+      search: 'Nach Namen suchen',
+      none: 'Kein Treffer für diesen Namen.',
+      missingTitle: 'Nicht dabei?',
+      missingText: 'Fragen Sie uns, wir prüfen Ihr System.',
+      ask: 'Fragen Sie uns',
+    },
     teaser: { text: 'Nur lesend, verschlüsselt, in der EU gehostet.', link: 'So schützen wir Ihre Daten →' },
   },
   it: {
@@ -117,6 +160,24 @@ export const security: Record<Locale, SecurityCopy> = {
       start: 'Nessun collegamento ancora? Per iniziare basta un export delle vendite.',
     },
     close: 'Domande sui tuoi dati? Chiedicelo in una chiamata.',
+    label: 'Sicurezza e privacy',
+    findCta: 'Trova il tuo sistema',
+    journey: {
+      title: 'Segui i tuoi dati, passo dopo passo.',
+      intro: 'Dalla cassa al report del mattino: cosa fa Tyll con i tuoi dati a ogni passo, e cosa non fa mai.',
+      stages: ['Nei tuoi sistemi', 'Cosa prende Tyll', 'In viaggio', 'Dove vivono', 'Chi li vede', 'Quando qualcosa cambia', 'Dove vanno'],
+    },
+    find: {
+      title: 'Trova il tuo POS e il tuo PMS.',
+      text: 'Scegli POS o PMS e cerca il tuo. Non c’è? Lo verifichiamo per te.',
+      posHint: 'Casse e sistemi per ristoranti',
+      pmsHint: 'Gestionali per hotel',
+      search: 'Cerca per nome',
+      none: 'Nessun risultato per questo nome.',
+      missingTitle: 'Non è nella lista?',
+      missingText: 'Chiedici e verificheremo il tuo sistema.',
+      ask: 'Chiedici',
+    },
     teaser: { text: 'Sola lettura, dati cifrati, ospitati nell’UE.', link: 'Come proteggiamo i tuoi dati →' },
   },
   ar: {
@@ -149,6 +210,24 @@ export const security: Record<Locale, SecurityCopy> = {
       start: 'لا يوجد ربط بعد؟ يكفي تصدير للمبيعات للبدء.',
     },
     close: 'أسئلة عن بياناتك؟ اسألنا في مكالمة.',
+    label: 'الأمان والخصوصية',
+    findCta: 'ابحث عن نظامك',
+    journey: {
+      title: 'تتبّع بياناتك خطوة بخطوة.',
+      intro: 'من نقطة البيع إلى تقرير الصباح: ما يفعله Tyll ببياناتك في كل خطوة، وما لا يفعله أبدًا.',
+      stages: ['في أنظمتك', 'ما يأخذه Tyll', 'في الطريق', 'أين تُحفظ', 'من يراها', 'عند أي تغيير', 'إلى أين تذهب'],
+    },
+    find: {
+      title: 'ابحث عن نظام نقاط البيع ونظام إدارة الفندق لديك.',
+      text: 'اختر نقاط البيع أو نظام إدارة الفندق وابحث عن نظامك. غير موجود؟ سنتحقق منه لك.',
+      posHint: 'أنظمة الدفع والمطاعم',
+      pmsHint: 'أنظمة الفنادق',
+      search: 'ابحث بالاسم',
+      none: 'لا نتيجة لهذا الاسم.',
+      missingTitle: 'ليس في القائمة؟',
+      missingText: 'اسألنا وسنتحقق من نظامك.',
+      ask: 'اسألنا',
+    },
     teaser: { text: 'للقراءة فقط، مشفّرة، ومستضافة في الاتحاد الأوروبي.', link: 'كيف نحمي بياناتك ←' },
   },
 };

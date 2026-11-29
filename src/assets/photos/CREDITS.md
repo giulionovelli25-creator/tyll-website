@@ -4,6 +4,7 @@ Checked 15–16 Oct 2026. Unsplash photos are under the free Unsplash License (h
 
 | File | Source | Licence |
 | --- | --- | --- |
+| public/media/hero/kitchen-*.webp (homepage hero, 29 Nov 2026) | https://www.pexels.com/photo/busy-new-york-restaurant-kitchen-at-night-32715528/ (Willian Justen de Vasconcellos; original 5413 x 3609) | Pexels License (free commercial use, no attribution required) |
 | rooms-suite.jpg | https://unsplash.com/photos/white-bed-with-gray-pillow-p3UWyaujtQo | Unsplash License |
 | reconciliation-reception.jpg | https://www.pexels.com/photo/7820326/ (Reconciliation card and page, added 1 Nov 2026; replaces tyll-problem-1.jpg there) | Pexels License (free commercial use, no attribution required) |
 | why-chef.jpg | https://unsplash.com/photos/chef-garnishing-a-small-dish-with-fresh-greens-Bq44jpoeFf4 | Unsplash License (no longer used since 18 Oct 2026) |

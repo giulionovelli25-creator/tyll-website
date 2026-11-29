@@ -1,0 +1,362 @@
+---
+// The Security page's symbol (29 Nov 2026, the owner: "like in the sustainability page instead of the animation of the
+// tree a symbol that represents security and privacy"; then "the symbol could be a tiny bit better"). A shield with a
+// padlock in it, in the same fine line drawing as the Sustainability tree, on the night.
+// Second version, the same night: a soft halo of the night behind it so the page's silver wave fades around the shield
+// instead of running through it; the shield has a faint glass fill and a light that sweeps down it every few seconds;
+// the padlock carries the Tyll check, the official vectors from src/config/mark.ts (never redrawn), in white, drawing
+// itself as the shackle closes ("secured by Tyll"); a soft sage glow behind the lock in place of a flat disc; three small
+// points orbit on the outer ring and a dashed ring turns the other way; three fine lines bring data in from the start
+// side and end at the shield's edge, small dots travelling along them one way and fading as they arrive (read only:
+// data comes in, nothing goes back).
+// On load the shield draws itself, the lock's body follows, the shackle drops and closes and the check is drawn; the
+// drawn lines then become plain solid lines (`is-drawn`, as on Sustainability, because Safari can leave a dash-drawn
+// line partly dashed). Everything pauses off screen (`is-still`). Under reduced motion it stands finished and the dots,
+// sheen and orbit are not drawn. In Arabic the drawing is mirrored so the data still comes from the start side, and the
+// check is turned back so the logo is never mirrored. Decorative: hidden from screen readers.
+import { SHORT, LONG } from '../config/mark';
+---
+
+<div class="sym" data-sym aria-hidden="true">
+  <svg viewBox="0 0 520 520" fill="none">
+    <defs>
+      <radialGradient id="sym-halo" cx="0.5" cy="0.5" r="0.5">
+        <stop class="sym__stop-night" offset="0.55" stop-opacity="0.96" />
+        <stop class="sym__stop-night" offset="1" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="sym-glow" cx="0.5" cy="0.5" r="0.5">
+        <stop class="sym__stop-sage" offset="0" stop-opacity="0.34" />
+        <stop class="sym__stop-sage" offset="1" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="sym-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop class="sym__stop-ink" offset="0" stop-opacity="0.09" />
+        <stop class="sym__stop-ink" offset="1" stop-opacity="0.01" />
+      </linearGradient>
+      <linearGradient id="sym-light" x1="0" y1="0" x2="0" y2="1">
+        <stop class="sym__stop-ink" offset="0" stop-opacity="0" />
+        <stop class="sym__stop-ink" offset="0.5" stop-opacity="0.16" />
+        <stop class="sym__stop-ink" offset="1" stop-opacity="0" />
+      </linearGradient>
+      <clipPath id="sym-shield-clip">
+        <path d="M300 70 C 345 96, 392 108, 432 108 V 252 C 432 352, 370 418, 300 452 C 230 418, 168 352, 168 252 V 108 C 208 108, 255 96, 300 70 Z" />
+      </clipPath>
+      <clipPath id="sym-check-clip">
+        <rect class="sym__wipe" x="-1" y="-1" width="77" height="72" />
+      </clipPath>
+    </defs>
+
+    <!-- the halo: the page's wave fades around the shield -->
+    <circle cx="300" cy="262" r="250" fill="url(#sym-halo)" />
+
+    <!-- the rings, and three points orbiting on the outer one -->
+    <circle class="sym__ring sym__ring--a" cx="300" cy="262" r="212" />
+    <circle class="sym__ring sym__ring--b" cx="300" cy="262" r="176" />
+    <g class="sym__orbit">
+      <circle cx="300" cy="50" r="3" />
+      <circle cx="483.6" cy="368" r="2.5" />
+      <circle cx="116.4" cy="368" r="2" />
+    </g>
+
+    <!-- the ways in: from the start side to the shield's edge -->
+    <path class="sym__way" id="sym-way-1" d="M14 150 C 92 150, 128 178, 169 200" pathLength="1" />
+    <path class="sym__way" id="sym-way-2" d="M0 262 C 70 262, 120 262, 168 262" pathLength="1" />
+    <path class="sym__way" id="sym-way-3" d="M14 374 C 92 374, 136 348, 180 326" pathLength="1" />
+    <g class="sym__dots">
+      <circle r="3.5" opacity="0">
+        <animateMotion dur="2.8s" repeatCount="indefinite" begin="2.4s" calcMode="linear"><mpath href="#sym-way-1" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="2.8s" begin="2.4s" repeatCount="indefinite" />
+      </circle>
+      <circle r="3.5" opacity="0">
+        <animateMotion dur="2.8s" repeatCount="indefinite" begin="3.35s" calcMode="linear"><mpath href="#sym-way-2" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="2.8s" begin="3.35s" repeatCount="indefinite" />
+      </circle>
+      <circle r="3.5" opacity="0">
+        <animateMotion dur="2.8s" repeatCount="indefinite" begin="4.3s" calcMode="linear"><mpath href="#sym-way-3" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.75;1" dur="2.8s" begin="4.3s" repeatCount="indefinite" />
+      </circle>
+    </g>
+
+    <!-- the shield: glass, a light sweeping down it, an outer line and a finer inner one -->
+    <path
+      class="sym__glass"
+      d="M300 70 C 345 96, 392 108, 432 108 V 252 C 432 352, 370 418, 300 452 C 230 418, 168 352, 168 252 V 108 C 208 108, 255 96, 300 70 Z"
+      fill="url(#sym-glass)"
+    />
+    <g clip-path="url(#sym-shield-clip)">
+      <rect class="sym__light" x="150" y="-60" width="300" height="120" fill="url(#sym-light)" />
+    </g>
+    <circle class="sym__glow" cx="300" cy="286" r="120" fill="url(#sym-glow)" />
+    <path
+      class="sym__line sym__shield"
+      d="M300 70 C 345 96, 392 108, 432 108 V 252 C 432 352, 370 418, 300 452 C 230 418, 168 352, 168 252 V 108 C 208 108, 255 96, 300 70 Z"
+      pathLength="1"
+    />
+    <path
+      class="sym__line sym__shield--in"
+      d="M300 94 C 339 116, 380 127, 412 128 V 252 C 412 339, 359 396, 300 426 C 241 396, 188 339, 188 252 V 128 C 220 127, 261 116, 300 94 Z"
+      pathLength="1"
+    />
+
+    <!-- the lock: its shackle closes onto its body, and the Tyll check is drawn on it -->
+    <path class="sym__line sym__shackle" d="M272 250 V 226 a 28 28 0 0 1 56 0 V 250" pathLength="1" />
+    <rect class="sym__line sym__body" x="250" y="250" width="100" height="84" rx="16" pathLength="1" />
+    <g class="sym__check">
+      <svg x="276" y="270" width="48" height="45" viewBox="-1 -1 77 72">
+        <g clip-path="url(#sym-check-clip)">
+          <path d={SHORT} />
+          <path d={LONG} />
+        </g>
+      </svg>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .sym {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .sym svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Arabic: the data comes from the start side, so the drawing turns round; the check turns back, never mirrored */
+  :global([dir='rtl']) .sym > svg {
+    scale: -1 1;
+  }
+
+  :global([dir='rtl']) .sym__check {
+    scale: -1 1;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .sym__stop-night {
+    stop-color: var(--night-1);
+  }
+
+  .sym__stop-sage {
+    stop-color: var(--sage);
+  }
+
+  .sym__stop-ink {
+    stop-color: rgb(var(--on-dark-rgb));
+  }
+
+  .sym__ring {
+    stroke: rgb(var(--on-dark-rgb) / 0.12);
+    stroke-width: 1;
+    transform-box: view-box;
+    transform-origin: 300px 262px;
+  }
+
+  .sym__ring--b {
+    stroke: rgb(var(--on-dark-rgb) / 0.2);
+    stroke-dasharray: 1 7;
+  }
+
+  .sym__orbit {
+    fill: rgb(var(--on-dark-rgb) / 0.55);
+    transform-box: view-box;
+    transform-origin: 300px 262px;
+  }
+
+  .sym__way {
+    stroke: rgb(var(--on-dark-rgb) / 0.22);
+    stroke-width: 1;
+  }
+
+  .sym__dots circle {
+    fill: var(--sage-light);
+  }
+
+  .sym__glow {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .sym__light {
+    opacity: 0;
+  }
+
+  .sym__line {
+    stroke: rgb(var(--on-dark-rgb) / 0.9);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sym__shield--in {
+    stroke: rgb(var(--on-dark-rgb) / 0.26);
+    stroke-width: 1;
+  }
+
+  .sym__shackle {
+    stroke: var(--sage-light);
+    stroke-width: 2.5;
+  }
+
+  .sym__body {
+    fill: var(--night-1);
+  }
+
+  .sym__check {
+    fill: var(--paper);
+  }
+
+  /* ── Motion: drawn once on load, then the dots, the light, the orbit and the glow, only while on screen ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .sym__line,
+    .sym__way {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: sym-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    .sym__glass {
+      animation: sym-fade 1.2s ease 0.4s both;
+    }
+
+    .sym__shield--in {
+      animation-delay: 0.25s;
+    }
+
+    .sym__body {
+      animation-delay: 0.7s;
+      animation-duration: 0.8s;
+    }
+
+    .sym__shackle {
+      animation:
+        sym-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.95s both,
+        sym-close 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.55s both;
+    }
+
+    /* the check is drawn from its short stroke to the tip of its long one */
+    .sym__wipe {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: sym-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) 1.9s both;
+    }
+
+    .sym__way {
+      animation-duration: 1.1s;
+      animation-delay: 1.2s;
+    }
+
+    .sym__ring--a,
+    .sym__orbit {
+      animation:
+        sym-fade 1.2s ease both,
+        sym-turn 120s linear infinite;
+    }
+
+    .sym__ring--b {
+      animation:
+        sym-fade 1.2s ease 0.2s both,
+        sym-turn 80s linear infinite reverse;
+    }
+
+    .sym__glow {
+      animation:
+        sym-fade 1s ease 1.8s both,
+        sym-breathe 5s ease-in-out 2.8s infinite;
+    }
+
+    .sym__light {
+      animation: sym-sweep 7s cubic-bezier(0.45, 0, 0.55, 1) 2.8s infinite;
+    }
+
+    /* once drawn, the lines are plain solid lines */
+    .sym.is-drawn .sym__line,
+    .sym.is-drawn .sym__way {
+      stroke-dasharray: none;
+    }
+
+    .sym.is-still * {
+      animation-play-state: paused;
+    }
+  }
+
+  /* reduced motion: finished, and nothing travelling */
+  @media (prefers-reduced-motion: reduce) {
+    .sym__dots,
+    .sym__light {
+      display: none;
+    }
+  }
+
+  @keyframes sym-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes sym-close {
+    from {
+      translate: 0 -14px;
+    }
+  }
+
+  @keyframes sym-wipe {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @keyframes sym-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes sym-turn {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  @keyframes sym-breathe {
+    50% {
+      opacity: 0.65;
+      scale: 1.08;
+    }
+  }
+
+  /* the light sweeps down the shield, then rests */
+  @keyframes sym-sweep {
+    0% {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    30% {
+      opacity: 1;
+      translate: 0 470px;
+    }
+
+    31%,
+    100% {
+      opacity: 0;
+      translate: 0 470px;
+    }
+  }
+</style>
+
+<script>
+  // Solid lines once drawn; pause everything while off screen
+  for (const sym of document.querySelectorAll<HTMLElement>('[data-sym]')) {
+    setTimeout(() => sym.classList.add('is-drawn'), 3200);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        sym.classList.toggle('is-still', !e.isIntersecting);
+        const svg = sym.querySelector('svg');
+        if (svg) e.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations();
+      }).observe(sym);
+    }
+  }
+</script>

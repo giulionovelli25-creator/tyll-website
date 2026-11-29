@@ -22,6 +22,27 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     menu: t('Count the storeroom, every gap explained.', 'Lager zählen, jede Lücke erklärt.', 'اجرد المخزن، ولكل فرق تفسير.', 'Conta il magazzino, ogni scarto spiegato.'),
     headline: t('Why did we use more than we sold?', 'Warum haben wir mehr verbraucht als verkauft?', 'لماذا استهلكنا أكثر مما بعنا؟', 'Perché abbiamo usato più di quanto venduto?'),
     intro: t('Count the storeroom in Tyll. It explains every gap, in the kitchen and at the bar.', 'Zählen Sie das Lager in Tyll. Es erklärt jede Lücke, in der Küche und an der Bar.', 'اجرد المخزن في Tyll. يفسّر كل فرق، في المطبخ وفي البار.', 'Conta il magazzino in Tyll. Spiega ogni scarto, in cucina e al bar.'),
+    detail: {
+      figure: t('€267', '267 €', '€267', '267 €'),
+      label: t('missing in one stock count', 'fehlen in einer Inventur', 'مفقودة في جرد واحد', 'mancanti in un inventario'),
+      rows: [
+        { k: t('Items counted', 'Gezählte Artikel', 'الأصناف المعدودة', 'Articoli contati'), v: t('49 of 49', '49 von 49', '49 من 49', '49 su 49') },
+        { k: t('With a difference', 'Mit Abweichung', 'مع فرق', 'Con una differenza'), v: t('6', '6', '6', '6') },
+        { k: t('Net difference', 'Nettodifferenz', 'صافي الفرق', 'Differenza netta'), v: t('−€255', '−255 €', '−€255', '−255 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Counts go on paper and are typed up days later.', 'Gezählt wird auf Papier, abgetippt Tage später.', 'يُكتب الجرد على الورق ويُطبع بعد أيام.', 'Si conta su carta e si trascrive giorni dopo.'),
+        t('Nobody can explain why more was used than sold.', 'Niemand kann erklären, warum mehr verbraucht als verkauft wurde.', 'لا أحد يستطيع تفسير لماذا استُهلك أكثر مما بيع.', 'Nessuno sa spiegare perché si è usato più di quanto venduto.'),
+        t('Month end closes on a guess.', 'Der Monatsabschluss beruht auf einer Schätzung.', 'يُقفل آخر الشهر على تخمين.', 'Il fine mese si chiude su una stima a occhio.'),
+      ],
+      with: [
+        t('Count the storeroom in Tyll, shelf by shelf.', 'Das Lager in Tyll zählen, Regal für Regal.', 'اجرد المخزن في Tyll، رفًا رفًا.', 'Conta il magazzino in Tyll, scaffale per scaffale.'),
+        t('Every gap with its value and its possible causes.', 'Jede Lücke mit ihrem Wert und möglichen Ursachen.', 'كل فرق مع قيمته وأسبابه المحتملة.', 'Ogni scarto con il suo valore e le possibili cause.'),
+        t('Approved counts go straight into the month-end report.', 'Freigegebene Zählungen gehen direkt in den Monatsbericht.', 'يذهب الجرد المعتمد مباشرة إلى تقرير نهاية الشهر.', 'Gli inventari approvati vanno dritti nel report di fine mese.'),
+      ],
+    },
     see: [
       { title: t('Stock count review', 'Prüfung der Inventur', 'مراجعة الجرد', 'Revisione dell’inventario'), text: t('Every difference with its value, before anything moves.', 'Jede Abweichung mit ihrem Wert, bevor sich etwas ändert.', 'كل فرق بقيمته، قبل أن يتغير أي شيء.', 'Ogni differenza con il suo valore, prima che cambi qualcosa.') },
       { title: t('Approve it or reject it', 'Freigeben oder ablehnen', 'اعتمده أو ارفضه', 'Approvarlo o rifiutarlo'), text: t('Stock only changes once the count is approved.', 'Der Bestand ändert sich erst, wenn die Inventur freigegeben ist.', 'لا يتغير المخزون إلا بعد اعتماد الجرد.', 'Le scorte cambiano solo dopo l’approvazione dell’inventario.') },
@@ -32,7 +53,6 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
         points: [
           t('Walk the storeroom in order, tap “Looks right” or change it. Scan a barcode or type.', 'Das Lager der Reihe nach ablaufen, „Stimmt“ antippen oder ändern. Barcode scannen oder tippen.', 'امشِ في المخزن بالترتيب، وانقر «يبدو صحيحًا» أو عدّله. امسح الرمز الشريطي أو اكتب.', 'Percorri il magazzino in ordine, tocca “Sembra giusto” o correggi. Scansiona un codice a barre o digita.'),
         ],
-        foot: t('The case explanation is assembled by rules from the recorded facts, not by a language model.', 'Die Erklärung eines Falls wird nach Regeln aus den erfassten Fakten zusammengesetzt, nicht von einem Sprachmodell.', 'يُجمَّع تفسير الحالة وفق قواعد من الوقائع المسجلة، لا بواسطة نموذج لغوي.', 'La spiegazione del caso è composta con regole dai fatti registrati, non da un modello linguistico.'),
       },
     ],
     soon: {
@@ -103,7 +123,27 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     name: t('Over pouring', 'Überausschank', 'السكب الزائد', 'Mescita eccessiva'),
     menu: t('Find drinks never billed.', 'Nie abgerechnete Getränke finden.', 'اعثر على المشروبات التي لم تُحتسب.', 'Trova le bevande mai battute.'),
     headline: t('Where do drinks go unbilled?', 'Wo bleiben Getränke unberechnet?', 'أين تذهب المشروبات دون فاتورة؟', 'Dove finiscono le bevande non battute?'),
-    intro: t('Empty bottles against glasses sold, by outlet and shift.', 'Leere Flaschen gegen verkaufte Gläser, pro Outlet und Schicht.', 'الزجاجات الفارغة مقابل الكؤوس المبيعة، لكل منفذ ووردية.', 'Bottiglie vuote contro bicchieri venduti, per punto vendita e turno.'),
+    intro: t('Photograph the empty bottles. Tyll sets them against glasses sold, by outlet and shift.', 'Leere Flaschen fotografieren. Tyll stellt sie den verkauften Gläsern gegenüber, pro Outlet und Schicht.', 'صوّر الزجاجات الفارغة. يقارنها Tyll بالكؤوس المبيعة، لكل منفذ ووردية.', 'Fotografa le bottiglie vuote. Tyll le confronta con i bicchieri venduti, per punto vendita e turno.'),
+    detail: {
+      figure: t('€333', '333 €', '€333', '333 €'),
+      label: t('not billed at Bar Azulejo, Friday late shift', 'nicht berechnet in der Bar Azulejo, Freitag Spätschicht', 'غير مفوترة في Bar Azulejo، وردية الجمعة المتأخرة', 'non battuti al Bar Azulejo, turno serale del venerdì'),
+      rows: [
+        { k: t('Empty bottles photographed, 7 days', 'Fotografierte Leergüter, 7 Tage', 'زجاجات فارغة مصوّرة، 7 أيام', 'Vuoti fotografati, 7 giorni'), v: t('85', '85', '85', '85') },
+        { k: t('Who was on', 'Wer Dienst hatte', 'من كان في الوردية', 'Chi era in turno'), v: t('1 person stands out', '1 Person fällt auf', 'شخص واحد يبرز', '1 persona spicca') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Empty bottles go out with the recycling.', 'Leere Flaschen gehen ins Altglas.', 'تذهب الزجاجات الفارغة مع إعادة التدوير.', 'Le bottiglie vuote finiscono nel vetro.'),
+        t('Drinks poured but not billed go unseen.', 'Ausgeschenkte, aber nicht berechnete Getränke bleiben unbemerkt.', 'المشروبات المسكوبة دون فاتورة لا يراها أحد.', 'Le bevande versate ma non battute passano inosservate.'),
+        t('Nobody knows on which shift it happens.', 'Niemand weiß, in welcher Schicht es passiert.', 'لا أحد يعرف في أي وردية يحدث ذلك.', 'Nessuno sa in quale turno succede.'),
+      ],
+      with: [
+        t('Photograph the crate. Tyll counts the bottles by label.', 'Kiste fotografieren. Tyll zählt die Flaschen nach Etikett.', 'صوّر الصندوق. يعدّ Tyll الزجاجات حسب الملصق.', 'Fotografa la cassa. Tyll conta le bottiglie per etichetta.'),
+        t('The gap by outlet, shift and item, from closed days only.', 'Die Lücke pro Outlet, Schicht und Artikel, nur aus abgeschlossenen Tagen.', 'الفرق لكل منفذ ووردية وصنف، من الأيام المغلقة فقط.', 'Lo scarto per punto vendita, turno e articolo, solo dai giorni chiusi.'),
+        t('Who stands out beyond chance, with a suggested fix.', 'Wer über den Zufall hinaus auffällt, mit einem Lösungsvorschlag.', 'من يبرز بما يتجاوز الصدفة، مع حل مقترح.', 'Chi spicca oltre il caso, con una soluzione suggerita.'),
+      ],
+    },
     see: [
       { title: t('Empty bottles', 'Leere Flaschen', 'الزجاجات الفارغة', 'Bottiglie vuote'), text: t('Photograph the crate. Tyll counts the bottles by label against the till.', 'Kiste fotografieren. Tyll zählt die Flaschen nach Etikett gegen die Kasse.', 'صوّر الصندوق. يعدّ Tyll الزجاجات حسب الملصق مقابل نظام نقاط البيع.', 'Fotografa la cassa. Tyll conta le bottiglie per etichetta contro la cassa.') },
       { title: t('One to count by hand', 'Eine zum Nachzählen', 'واحدة تُعدّ يدويًا', 'Una da contare a mano'), text: t('A bottle it can’t see clearly is flagged, not guessed.', 'Eine Flasche, die es nicht klar erkennt, wird markiert, nicht geraten.', 'الزجاجة التي لا يراها بوضوح تُعلَّم، ولا يُخمَّن عددها.', 'Una bottiglia che non vede bene viene segnalata, non indovinata.') },
@@ -113,7 +153,7 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
       {
         points: [
           t('Once the empties are photographed, the gap is marked “Based on empty bottles photographed”.', 'Sind die Leergüter fotografiert, wird die Lücke als „Auf Basis fotografierter Leergüter“ markiert.', 'بعد تصوير الزجاجات الفارغة، يُعلَّم الفرق بأنه «مبني على الزجاجات الفارغة المصوّرة».', 'Fotografati i vuoti, lo scarto è segnato “In base alle bottiglie vuote fotografate”.'),
-          t('Tyll tests whether anyone stands out beyond chance. When someone does, it says so, and suggests a fix, for example a 175 ml measure at every station before the Friday late shift.', 'Tyll prüft, ob jemand über den Zufall hinaus auffällt. Wenn ja, sagt es das und schlägt eine Lösung vor, zum Beispiel ein 175-ml-Maß an jeder Station vor der Freitag-Spätschicht.', 'يختبر Tyll ما إذا كان أحد يبرز بما يتجاوز الصدفة. وإن حدث ذلك يقوله، ويقترح حلًا، مثل مكيال 175 مل في كل محطة قبل وردية الجمعة المتأخرة.', 'Tyll verifica se qualcuno si distingue oltre il caso. Se succede lo dice, e suggerisce un rimedio, per esempio un misurino da 175 ml in ogni postazione prima del turno serale del venerdì.'),
+          t('When someone stands out beyond chance, Tyll says so and suggests a fix.', 'Fällt jemand über den Zufall hinaus auf, sagt Tyll es und schlägt eine Lösung vor.', 'إذا برز أحد بما يتجاوز الصدفة، يقول Tyll ذلك ويقترح حلًا.', 'Se qualcuno spicca oltre il caso, Tyll lo dice e suggerisce una soluzione.'),
           t('A gap means generous pours, glasses not rung up or breakage. Tyll never says which.', 'Eine Lücke bedeutet großzügiges Einschenken, nicht gebuchte Gläser oder Bruch. Tyll sagt nie, was davon.', 'الفرق يعني سكبًا سخيًا أو كؤوسًا غير مسجّلة أو كسرًا. ولا يقول Tyll أبدًا أيها.', 'Uno scarto indica versate abbondanti, bicchieri non battuti o rotture. Tyll non dice mai quale.'),
         ],
       },
@@ -161,11 +201,31 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     mark: t('missing', 'Geld verloren', 'يُفقد المال', 'si perde denaro'),
     pagePhoto: pageFlags,
     pagePhotoFocus: '40% 55%',
-    proof: { kind: 'story', step: 2 },
     name: t('Flagged transactions', 'Markierte Buchungen', 'المعاملات المُعلَّمة', 'Transazioni segnalate'),
     menu: t('Bills that broke a rule, and why.', 'Rechnungen, die eine Regel brechen, und warum.', 'فواتير خالفت قاعدة، ولماذا.', 'Conti che violano una regola, e perché.'),
     headline: t('Where is money going missing?', 'Wo geht Geld verloren?', 'أين يُفقد المال؟', 'Dove si perde denaro?'),
-    intro: t('Bills, room charges and covers checked against tickets and bookings. Every flag followed up.', 'Rechnungen, Zimmerbelastungen und Gedecke gegen Bons und Reservierungen geprüft. Jede Markierung wird verfolgt.', 'الفواتير وقيود الغرف وعدد الضيوف تُفحص مقابل التذاكر والحجوزات. وكل تنبيه يُتابَع.', 'Conti, addebiti in camera e coperti controllati contro comande e prenotazioni. Ogni segnalazione seguita.'),
+    intro: t('Tyll checks every bill overnight and shows you only the ones worth a look.', 'Tyll prüft jede Rechnung über Nacht und zeigt Ihnen nur die, die einen Blick wert sind.', 'يفحص Tyll كل فاتورة ليلًا ويعرض عليك فقط ما يستحق النظر.', 'Tyll controlla ogni conto durante la notte e ti mostra solo quelli che meritano uno sguardo.'),
+    detail: {
+      figure: t('€1,237', '1.237 €', '€1,237', '1.237 €'),
+      label: t('at risk, to check', 'gefährdet, zu prüfen', 'معرّضة للخطر، للتحقق', 'a rischio, da verificare'),
+      rows: [
+        { k: t('Open flags', 'Offene Markierungen', 'تنبيهات مفتوحة', 'Segnalazioni aperte'), v: t('13', '13', '13', '13') },
+        { k: t('Confirmed losses', 'Bestätigte Verluste', 'خسائر مؤكدة', 'Perdite confermate'), v: t('€177', '177 €', '€177', '177 €') },
+        { k: t('Recovered', 'Zurückgeholt', 'تم استرداده', 'Recuperati'), v: t('€301', '301 €', '€301', '301 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Bills, tickets and bookings sit in separate systems.', 'Rechnungen, Bons und Reservierungen liegen in getrennten Systemen.', 'الفواتير والتذاكر والحجوزات في أنظمة منفصلة.', 'Conti, comande e prenotazioni stanno in sistemi separati.'),
+        t('Nobody can check every discount and refund.', 'Niemand kann jeden Rabatt und jede Erstattung prüfen.', 'لا أحد يستطيع فحص كل خصم واسترداد.', 'Nessuno può controllare ogni sconto e rimborso.'),
+        t('A pattern under one till login goes unseen.', 'Ein Muster unter einem Kassen-Login bleibt unbemerkt.', 'نمط متكرر تحت حساب صندوق واحد يمر دون ملاحظة.', 'Uno schema ripetuto sotto un login di cassa passa inosservato.'),
+      ],
+      with: [
+        t('Every bill checked against tickets and bookings.', 'Jede Rechnung gegen Bons und Reservierungen geprüft.', 'كل فاتورة تُفحص مقابل التذاكر والحجوزات.', 'Ogni conto controllato contro comande e prenotazioni.'),
+        t('Only the bills that break a rule are flagged.', 'Nur Rechnungen, die eine Regel brechen, werden markiert.', 'لا تُعلَّم إلا الفواتير التي تخالف قاعدة.', 'Si segnalano solo i conti che violano una regola.'),
+        t('Every flag followed up to an outcome.', 'Jede Markierung bis zu einem Ergebnis verfolgt.', 'كل تنبيه يُتابَع حتى نتيجته.', 'Ogni segnalazione seguita fino a un esito.'),
+      ],
+    },
     see: [
       { title: t('Only the bills that break a rule', 'Nur Rechnungen, die eine Regel brechen', 'الفواتير التي تخالف قاعدة فقط', 'Solo i conti che violano una regola'), text: t('Rules agreed with your hotel at the start.', 'Regeln, die zu Beginn mit Ihrem Hotel vereinbart werden.', 'قواعد يُتفق عليها مع فندقك في البداية.', 'Regole concordate con il tuo hotel all’inizio.') },
       { title: t('A worked example', 'Ein durchgerechnetes Beispiel', 'مثال عملي', 'Un esempio guidato'), text: t('The order, the bill and the rule it broke, side by side.', 'Bestellung, Rechnung und die gebrochene Regel, nebeneinander.', 'الطلب والفاتورة والقاعدة التي خالفتها، جنبًا إلى جنب.', 'L’ordine, il conto e la regola violata, fianco a fianco.') },
@@ -176,8 +236,6 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
         title: t('How flags are judged', 'Wie Markierungen bewertet werden', 'كيف تُقيَّم التنبيهات', 'Come si valutano le segnalazioni'),
         points: [
           t('Flags are counted per 1,000 orders by outlet, so busy and quiet outlets compare fairly.', 'Markierungen werden pro 1.000 Bestellungen je Outlet gezählt, damit volle und ruhige Outlets fair vergleichbar sind.', 'تُحسب التنبيهات لكل 1,000 طلب في كل منفذ، فتُقارن المنافذ المزدحمة والهادئة بعدل.', 'Le segnalazioni si contano ogni 1.000 ordini per punto vendita, così quelli affollati e quelli tranquilli si confrontano in modo equo.'),
-          t('A repeated pattern under one till login is flagged: at least 5 cases within 14 days.', 'Ein wiederholtes Muster unter einem Kassen-Login wird markiert: mindestens 5 Fälle in 14 Tagen.', 'يُعلَّم النمط المتكرر تحت حساب واحد في نظام نقاط البيع: 5 حالات على الأقل خلال 14 يومًا.', 'Uno schema ripetuto sotto un login di cassa viene segnalato: almeno 5 casi in 14 giorni.'),
-          t('The limits for discounts, complimentary items and refunds are agreed with each hotel at the start.', 'Die Grenzen für Rabatte, Einladungen und Erstattungen werden zu Beginn mit jedem Hotel vereinbart.', 'تُتفق حدود الخصومات والأصناف المجانية والمبالغ المستردة مع كل فندق في البداية.', 'I limiti per sconti, omaggi e rimborsi sono concordati con ogni hotel all’inizio.'),
         ],
         foot: t('A flag is a prompt to check, not a finding.', 'Eine Markierung ist ein Anlass zur Prüfung, kein Befund.', 'التنبيه دعوة للتحقق، لا استنتاج.', 'Una segnalazione è un invito a controllare, non un riscontro.'),
       },

@@ -1,18 +1,31 @@
 ---
-// Security (round 5, 25 Nov 2026, the owner: "all the details; read only, we don't store anything, it integrates with
-// everything; less subtle"). Deliberately bolder than the other pages: a dark opening with the promise set large and a
-// picture of the one direction data moves (your systems → Tyll → your morning brief, dots travelling one way, a
-// struck-through arrow back: never writes back); then the seven details as large cards on the same dark ground; then
-// every system Tyll reads, as the makers' own logos, with a filter by kind (PMS, POS, payments), and what comes out of
-// Tyll; then the close. The dots stand still under reduced motion; without JavaScript every logo shows and the filter
-// is hidden. Copy: src/content/security.ts (see its header for why it says "no card numbers or guest data" and
-// "the systems below", not "nothing" and "everything").
+// Security (round 5, 25 Nov 2026; rebuilt 29 Nov 2026 at the owner's request: "I don't really like the title page...
+// add like in the sustainability page instead of the animation of the tree a symbol that represents security and
+// privacy", "What that means, in detail... I don't really like the way you displayed it", and the systems: "find your
+// POS and PMS systems you use, and then they can pick between POS and PMS, but organise them better").
+// 1. The opening, one screen on the night as on Sustainability: a small label, the promise set large, one line, Book a
+//    demo and the way down to the systems; on the end side the symbol (SecuritySymbol.astro: a shield and a padlock that
+//    closes, data travelling one way into it).
+// 2. "Follow your data, step by step": the seven points as one journey, in the order your data meets them (in your
+//    systems: read only; what Tyll takes: no card numbers or guest data; on the way: encrypted; where it lives: the EU;
+//    who sees it: roles; when something changes: an audit trail; where it goes: nowhere, never sold), ending at your
+//    morning brief. The heading holds still beside them on wide screens while a teal line runs down the stops and each
+//    icon fills as the line reaches it.
+// 3. "Find your POS and PMS": a panel with two buttons, POS and PMS (each with what it is and how many), and a search by
+//    name; the systems as even tiles in alphabetical order, the makers' own logos where the site has them and the name
+//    set in the serif where it does not (Sapaad, Shiji, eZee, protel, Guestline); a last tile to ask about any other
+//    system. While searching, every kind is searched and each tile says which it is. Then the honest status line (a
+//    sales export to start, direct connections on the way) and the three notes. Without JavaScript every system shows,
+//    with its kind, and the buttons and search are hidden.
+// Copy: src/content/security.ts (see its header for why it says "no card numbers or guest data" and "the systems
+// below", not "nothing" and "everything"). The version before this one is in review/backup-2026-11-29-security/.
+import NextPages from '../NextPages.astro';
 import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
 import SolutionIcon from '../SolutionIcon.astro';
-import Logo from '../Logo.astro';
+import SecuritySymbol from '../SecuritySymbol.astro';
 import { security } from '../../content/security';
-import { logos, logoBox } from '../../config/integrations';
+import { logos, logoBox, type IntegrationLogo } from '../../config/integrations';
 import { t, href, type Locale } from '../../i18n';
 
 interface Props {
@@ -23,11 +36,24 @@ const { lang } = Astro.props;
 const d = t(lang);
 const c = security[lang];
 const fwd = lang === 'ar' ? '←' : '→';
+
+// Every system, as POS or PMS (SumUp, filed under payments in the logo band, is a POS here as in the integrations list)
+// The five on the list with no usable logo file (public/logos/integrations/SOURCES.md) show their name instead
+type System = { name: string; kind: 'pos' | 'pms'; logo?: IntegrationLogo };
+const noFile: System[] = [
+  { name: 'Sapaad', kind: 'pos' },
+  { name: 'Shiji', kind: 'pms' },
+  { name: 'eZee', kind: 'pms' },
+  { name: 'protel', kind: 'pms' },
+  { name: 'Guestline', kind: 'pms' },
+];
+const systems: System[] = [...logos.map((l): System => ({ name: l.name, kind: l.category === 'pms' ? 'pms' : 'pos', logo: l })), ...noFile].sort((a, b) =>
+  a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+);
+const count = { pos: systems.filter((s) => s.kind === 'pos').length, pms: systems.filter((s) => s.kind === 'pms').length };
 const kinds = [
-  { id: 'all', label: c.connect.all },
-  { id: 'pms', label: c.connect.pms },
-  { id: 'pos', label: c.connect.pos },
-  { id: 'payments', label: c.connect.payments },
+  { id: 'pos', name: 'POS', hint: c.find.posHint },
+  { id: 'pms', name: 'PMS', hint: c.find.pmsHint },
 ] as const;
 ---
 
@@ -35,97 +61,135 @@ const kinds = [
   <section class="sec-top on-dark" data-dark aria-labelledby="sec-title">
     <SilverWave phase={0.3} move tone="dark" />
     <div class="wrap sec-top__inner">
-      <h1 id="sec-title" class="display">{c.title}</h1>
-      <p class="sec-top__text">{c.text}</p>
-
-      <!-- Data moves one way: from your systems to Tyll, and on to your morning brief -->
-      <div class="flow" dir="ltr" aria-hidden="true">
-        <div class="flow__node">
-          <span class="flow__chips"><i>POS</i><i>PMS</i><i>€</i></span>
-          <span class="flow__name">{c.flow.systems}</span>
+      <div class="sec-top__words">
+        <p class="sec-top__label rise" style="--d:0s">{c.label}</p>
+        <h1 id="sec-title" class="rise" style="--d:0.1s">{c.title}</h1>
+        <p class="sec-top__text rise" style="--d:0.2s">{c.text}</p>
+        <div class="sec-top__actions rise" style="--d:0.3s">
+          <a class="btn btn--solid btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="security-top">{d.cta.book}</a>
+          <a class="sec-top__find" href="#systems">
+            {c.findCta} <span aria-hidden="true">↓</span>
+          </a>
         </div>
-        <div class="flow__wire">
-          <span class="flow__pill">{c.flow.readOnly}</span>
-          <span class="flow__line"><i></i><i></i><i></i></span>
-          <span class="flow__back">{c.flow.never}</span>
-        </div>
-        <div class="flow__node flow__node--tyll">
-          <Logo label="" />
-        </div>
-        <div class="flow__wire flow__wire--short">
-          <span class="flow__line"><i></i><i></i></span>
-        </div>
-        <div class="flow__node">
-          <span class="flow__name">{c.flow.brief}</span>
-          <span class="flow__time">07:00</span>
-        </div>
+      </div>
+      <div class="sec-top__art">
+        <SecuritySymbol />
       </div>
     </div>
   </section>
 
-  <section class="pillars on-dark" data-dark aria-labelledby="pillars-title">
-    <div class="wrap">
-      <h2 id="pillars-title" class="display">{c.pillars.title}</h2>
-      <ul class="pillars__list" role="list">
-        {
-          c.pillars.items.map((it, i) => (
-            <li class:list={['pillar', i === 0 && 'pillar--lead']}>
-              <span class="pillar__icon">
-                <SolutionIcon name={it.icon} />
-              </span>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="connect" aria-labelledby="connect-title" data-connect>
-    <div class="wrap">
-      <div class="connect__head">
-        <div>
-          <h2 id="connect-title" class="display">{c.connect.title}</h2>
-          <p class="connect__text">{c.connect.text}</p>
-        </div>
-        <div class="connect__filter" role="group" aria-label={c.connect.title} data-filter hidden>
+  <section class="journey" aria-labelledby="journey-title">
+    <div class="wrap journey__grid">
+      <div class="journey__head">
+        <h2 id="journey-title" class="journey__title">{c.journey.title}</h2>
+        <p class="journey__intro">{c.journey.intro}</p>
+      </div>
+      <div class="journey__path">
+        <ol class="journey__list" role="list" data-journey>
           {
-            kinds.map((k, i) => (
-              <button type="button" class="connect__chip" aria-pressed={i === 0 ? 'true' : 'false'} data-kind={k.id}>
-                {k.label}
-              </button>
+            c.pillars.items.map((it, i) => (
+              <li class="stop">
+                <span class="stop__icon" aria-hidden="true">
+                  <SolutionIcon name={it.icon} />
+                </span>
+                <p class="stop__stage">{c.journey.stages[i]}</p>
+                <h3 class="stop__title">{it.title}</h3>
+                <p class="stop__text">{it.text}</p>
+              </li>
             ))
           }
-        </div>
+        </ol>
+        <p class="journey__end">
+          <span class="journey__endmark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+          </span>
+          <span>{c.flow.brief}</span>
+          <span class="journey__time">07:00</span>
+        </p>
       </div>
-      <ul class="logos" role="list" aria-live="polite">
-        {
-          logos.map((l) => {
-            const b = logoBox(l);
-            return (
-              <li class="logos__item" data-cat={l.category}>
-                <img
-                  class:list={[l.whiteFile && 'is-white']}
-                  src={`/logos/integrations/${l.file}`}
-                  alt={l.name}
-                  style={`--w:${b.width};--h:${b.height};--mt:${b.top};--mr:${b.right};--mb:${b.bottom};--ml:${b.left}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-                {l.text && <span aria-hidden="true">{l.text}</span>}
-              </li>
-            );
-          })
-        }
-      </ul>
-      <ul class="connect__notes" role="list">
+    </div>
+  </section>
+
+  <section class="find" id="systems" aria-labelledby="find-title" data-find>
+    <div class="wrap">
+      <div class="find__head">
+        <h2 id="find-title" class="find__title">{c.find.title}</h2>
+        <p class="find__text">{c.find.text}</p>
+      </div>
+
+      <div class="find__panel">
+        <div class="find__bar" data-find-bar hidden>
+          <div class="find__kinds" role="group" aria-label={c.find.title}>
+            {
+              kinds.map((k, i) => (
+                <button type="button" class="find__kind" data-kind={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  <span class="find__kindname">{k.name}</span>
+                  <span class="find__kindhint">{k.hint}</span>
+                  <span class="find__count">{count[k.id]}</span>
+                </button>
+              ))
+            }
+          </div>
+          <label class="find__search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4.5 4.5" />
+            </svg>
+            <span class="visually-hidden">{c.find.search}</span>
+            <input type="search" placeholder={c.find.search} autocomplete="off" data-find-q />
+          </label>
+        </div>
+
+        <ul class="find__grid" role="list" aria-live="polite">
+          {
+            systems.map((sys) => {
+              const b = sys.logo ? logoBox(sys.logo) : null;
+              return (
+                <li class="tile" data-kind={sys.kind} data-name={sys.name.toLowerCase()}>
+                  <span class="tile__mark">
+                    {sys.logo && b ? (
+                      <img
+                        class:list={[sys.logo.whiteFile && 'is-white']}
+                        src={`/logos/integrations/${sys.logo.file}`}
+                        alt=""
+                        style={`--w:${b.width};--h:${b.height};--mt:${b.top};--mr:${b.right};--mb:${b.bottom};--ml:${b.left}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    ) : (
+                      <span class="tile__word" aria-hidden="true">
+                        {sys.name}
+                      </span>
+                    )}
+                  </span>
+                  <span class="tile__name">{sys.name}</span>
+                  <span class="tile__kind">{sys.kind.toUpperCase()}</span>
+                </li>
+              );
+            })
+          }
+          <li class="tile tile--ask">
+            <span class="tile__ask">
+              <b>{c.find.missingTitle}</b> {c.find.missingText}
+            </span>
+            <a class="tile__asklink" href={href('book', lang)} data-track="book_demo_click" data-track-from="security-systems">
+              {c.find.ask} <span class="flip-rtl" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <p class="find__none" data-find-none hidden>{c.find.none}</p>
+        <p class="find__status">{d.home.works.text}</p>
+      </div>
+
+      <ul class="find__notes" role="list">
         <li>{c.connect.start}</li>
         <li>{c.connect.more}</li>
         <li>{c.connect.exports}</li>
       </ul>
     </div>
   </section>
+
+  <NextPages lang={lang} current="security" tight />
 
   <section class="close on-dark" data-dark aria-labelledby="sec-final">
     <SilverWave phase={0.4} move tone="dark" />
@@ -140,11 +204,15 @@ const kinds = [
 </Base>
 
 <style>
-  /* The dark opening: the promise set large, and the one direction data moves */
+  /* ── 1. The opening: one screen on the night, the words and the symbol ── */
   .sec-top {
     position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: calc(var(--header-h) + 2rem) 3rem;
     overflow: hidden;
-    padding-block: calc(var(--header-h) + var(--s-6)) var(--section-y);
     background: var(--night-1);
     color: rgb(var(--on-dark-rgb));
   }
@@ -152,340 +220,476 @@ const kinds = [
   .sec-top__inner {
     position: relative;
     z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+
+  .sec-top__label {
+    margin: 0;
+    color: var(--sage-light);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Arabic has no mono face: the label in the text face, a step larger */
+  :global([dir='rtl']) .sec-top__label {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
   }
 
   .sec-top h1 {
-    max-width: 16ch;
-    margin: 0;
+    max-width: 15ch;
+    margin: 1rem 0 0;
     color: rgb(var(--on-dark-rgb));
-    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem);
-    line-height: 1.02;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
+  :global([dir='rtl']) .sec-top h1 {
+    line-height: 1.25;
+  }
+
   .sec-top__text {
-    max-width: 40rem;
-    margin: var(--s-3) 0 0;
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
     color: rgb(var(--on-dark-rgb) / 0.8);
     font-size: var(--fs-lead);
     line-height: 1.55;
   }
 
-  .flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(6rem, 1.4fr) auto minmax(3rem, 0.6fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-    max-width: 62rem;
-    margin-top: var(--s-6);
-  }
-
-  .flow__node {
-    display: grid;
-    justify-items: center;
-    gap: 0.5rem;
-    padding: 1.1rem 1rem;
-    border: 1px solid rgb(var(--on-dark-rgb) / 0.18);
-    border-radius: var(--radius-md);
-    background: rgb(var(--on-dark-rgb) / 0.04);
-    text-align: center;
-  }
-
-  .flow__node--tyll {
-    padding: 1.1rem 1.4rem;
-    border-color: rgb(var(--on-dark-rgb) / 0.5);
-    background: rgb(var(--on-dark-rgb) / 0.08);
-    color: rgb(var(--on-dark-rgb));
-  }
-
-  .flow__node--tyll :global(svg) {
-    width: 4.5rem;
-    height: auto;
-  }
-
-  .flow__chips {
+  .sec-top__actions {
     display: flex;
-    gap: 0.35rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    align-items: center;
+    margin-top: 2rem;
   }
 
-  .flow__chips i {
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    background: rgb(var(--on-dark-rgb) / 0.12);
-    color: rgb(var(--on-dark-rgb) / 0.9);
-    font-size: 0.75rem;
-    font-style: normal;
+  .sec-top__find {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 44px;
+    color: rgb(var(--on-dark-rgb));
     font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--on-dark-rgb) / 0.4);
+    text-underline-offset: 5px;
   }
 
-  .flow__name {
-    color: rgb(var(--on-dark-rgb) / 0.9);
-    font-size: var(--fs-small);
-    line-height: 1.35;
+  .sec-top__find:hover {
+    text-decoration-color: currentColor;
   }
 
-  .flow__time {
-    color: var(--silver);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    line-height: 1;
-  }
-
-  .flow__wire {
-    position: relative;
+  .sec-top__art {
     display: grid;
-    gap: 0.55rem;
     justify-items: center;
   }
 
-  .flow__pill {
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    background: var(--silver-light);
-    color: var(--ink);
-    font-size: 0.75rem;
-    font-weight: 600;
-    white-space: nowrap;
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: sec-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both;
+    }
   }
 
-  /* The wire: a silver line with dots travelling one way along it */
-  .flow__line {
-    position: relative;
-    width: 100%;
-    height: 2px;
-    overflow: hidden;
-    background: rgb(var(--on-dark-rgb) / 0.25);
-  }
-
-  .flow__line i {
-    position: absolute;
-    top: -2px;
-    left: 0;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--silver-light);
-    animation: sec-dot 2.4s linear infinite;
-  }
-
-  .flow__line i:nth-child(2) {
-    animation-delay: -0.8s;
-  }
-
-  .flow__line i:nth-child(3) {
-    animation-delay: -1.6s;
-  }
-
-  @keyframes sec-dot {
+  @keyframes sec-rise {
     from {
-      left: -6px;
-    }
-
-    to {
-      left: 100%;
+      opacity: 0;
+      translate: 0 18px;
     }
   }
 
-  /* Back the other way: a dashed arrow, struck through */
-  .flow__back {
+  /* ── 2. The journey: the heading holds still, the stops run down a line ── */
+  .journey {
+    padding-block: var(--section-y);
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  .journey__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: start;
+  }
+
+  .journey__head {
+    position: sticky;
+    top: calc(var(--header-h) + 3rem);
+  }
+
+  .journey__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 300;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .journey__intro {
+    max-width: 30rem;
+    margin: 1.1rem 0 0;
+    color: var(--steel);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+
+  .journey__path {
+    --dot: 2.75rem;
     position: relative;
-    padding-top: 0.55rem;
-    color: rgb(var(--on-dark-rgb) / 0.6);
-    font-size: 0.75rem;
-    text-decoration: line-through;
-    text-decoration-color: rgb(var(--on-dark-rgb) / 0.6);
-    white-space: nowrap;
   }
 
-  .flow__back::before {
+  .journey__list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* the line the stops sit on, and the teal that runs down it */
+  .journey__list::before,
+  .journey__list::after {
     position: absolute;
-    top: 0;
-    inset-inline: 10%;
-    border-top: 1px dashed rgb(var(--on-dark-rgb) / 0.4);
+    top: calc(var(--dot) / 2);
+    bottom: 0;
+    inset-inline-start: calc(var(--dot) / 2 - 1px);
+    width: 2px;
+    background: var(--line);
     content: '';
   }
 
-  /* The seven details, large, on the same dark ground */
-  .pillars {
-    padding-block: 0 var(--section-y);
-    background: var(--night-1);
-    color: rgb(var(--on-dark-rgb));
+  .journey__list::after {
+    background: var(--accent);
+    transform-origin: top center;
+    scale: 1 var(--fill, 1);
   }
 
-  .pillars h2 {
-    margin: 0;
-    color: rgb(var(--on-dark-rgb));
-    font-size: var(--fs-h2);
-  }
-
-  .pillars__list {
+  .stop {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-2);
-    margin: var(--s-4) 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: var(--dot) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    padding-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
   }
 
-  .pillar {
-    padding: var(--s-4) var(--s-3);
-    border: 1px solid rgb(var(--on-dark-rgb) / 0.14);
-    border-radius: var(--radius-lg);
-    background: rgb(var(--on-dark-rgb) / 0.04);
-  }
-
-  /* Read only leads: the full width, set larger, its words beside its icon; the other six follow in two even rows */
-  .pillar--lead {
-    grid-column: 1 / -1;
+  .stop__icon {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: var(--s-4);
-    align-items: center;
-    padding: var(--s-5) var(--s-4);
-    background: linear-gradient(160deg, rgb(var(--on-dark-rgb) / 0.12), rgb(var(--on-dark-rgb) / 0.03));
-  }
-
-  .pillar__icon {
-    display: grid;
+    grid-row: 1 / span 3;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: var(--s-3);
-    border-radius: 12px;
-    background: var(--silver-light);
-    color: var(--ink);
+    width: var(--dot);
+    height: var(--dot);
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
   }
 
-  .pillar__icon :global(svg) {
-    width: 22px;
-    height: 22px;
+  .stop__icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
   }
 
-  .pillar h3 {
-    margin: 0;
-    color: rgb(var(--on-dark-rgb));
-    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
-    font-weight: 300;
+  .stop__stage {
+    grid-column: 2;
+    margin: 0.2rem 0 0;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Arabic has no mono face: the label in the text face, a step larger */
+  :global([dir='rtl']) .stop__stage {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .stop__title {
+    grid-column: 2;
+    margin: 0.4rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.875rem);
+    font-weight: 400;
     line-height: 1.2;
   }
 
-  .pillar--lead .pillar__icon {
-    grid-row: span 2;
-    width: 4rem;
-    height: 4rem;
+  .stop__text {
+    grid-column: 2;
+    max-width: 34rem;
+    margin: 0.5rem 0 0;
+    color: var(--steel);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  /* the end of the path: your morning brief */
+  .journey__end {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    max-width: none;
     margin: 0;
-    border-radius: 16px;
+    font-weight: 600;
   }
 
-  .pillar--lead .pillar__icon :global(svg) {
-    width: 30px;
-    height: 30px;
+  .journey__endmark {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--ink);
   }
 
-  .pillar--lead h3 {
-    font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem);
-    line-height: 1.05;
+  .journey__endmark svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
-  .pillar p {
-    margin: 0.6rem 0 0;
-    color: rgb(var(--on-dark-rgb) / 0.75);
+  .journey__time {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--steel);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
-  .pillar--lead p {
-    max-width: 30rem;
-    font-size: var(--fs-lead);
+  /* while the line runs: stops it has not reached yet wait as plain rings (set by the script, never without it) */
+  .journey__list.is-armed .stop:not(.is-on) .stop__icon {
+    border-color: var(--sand-600);
+    background: var(--paper);
+    color: var(--steel);
   }
 
-  /* Every system Tyll reads, with a filter by kind */
-  .connect {
+  /* ── 3. Find your POS and PMS ── */
+  .find {
     padding-block: var(--section-y);
+    border-top: 1px solid var(--line);
     background: var(--page);
+    color: var(--ink);
   }
 
-  .connect__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--s-3);
+  .find__head {
+    max-width: 44rem;
   }
 
-  .connect h2 {
-    max-width: 20ch;
+  .find__title {
     margin: 0;
+    font-family: var(--font-display);
     font-size: var(--fs-h2);
+    font-weight: 300;
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
-  .connect__text {
-    max-width: 36rem;
-    margin: var(--s-2) 0 0;
-    color: var(--text-2);
+  .find__text {
+    margin: 1rem 0 0;
+    color: var(--steel);
+    font-size: 1.1875rem;
+    line-height: 1.6;
   }
 
-  .connect__filter {
+  .find__panel {
+    margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem);
+    padding: clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--paper);
+    box-shadow: var(--shadow-1);
+  }
+
+  .find__bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 1rem;
+    align-items: stretch;
+    justify-content: space-between;
+    margin-bottom: clamp(1rem, 0.75rem + 1vw, 1.5rem);
   }
 
-  .connect__filter[hidden] {
+  .find__bar[hidden] {
     display: none;
   }
 
-  .connect__chip {
-    min-height: 40px;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--sand-600);
-    border-radius: 999px;
-    background: var(--paper);
-    color: var(--ink);
+  /* two large buttons, POS and PMS, each with what it is and how many */
+  .find__kinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    min-width: min(100%, 32rem);
+    padding: 0.25rem;
+    border-radius: 16px;
+    background: var(--mist);
+  }
+
+  .find__kind {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'name . count'
+      'hint hint hint';
+    gap: 0.1rem 0.5rem;
+    align-items: baseline;
+    min-height: 4rem;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--steel);
     font: inherit;
-    font-size: var(--fs-small);
-    font-weight: 600;
+    text-align: start;
     cursor: pointer;
     transition:
-      background-color 0.2s var(--ease),
-      color 0.2s var(--ease);
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  .connect__chip[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+  .find__kind[aria-pressed='true'] {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow-1);
   }
 
-  .logos {
+  .find__kind:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .find__kindname {
+    grid-area: name;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.1;
+  }
+
+  .find__kindhint {
+    grid-area: hint;
+    font-size: 0.875rem;
+  }
+
+  .find__count {
+    grid-area: count;
+    color: var(--steel);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+  }
+
+  .find__search {
+    display: flex;
+    flex: 1 1 16rem;
+    gap: 0.6rem;
+    align-items: center;
+    max-width: 24rem;
+    min-height: 3.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--steel);
+  }
+
+  .find__search:focus-within {
+    border-color: var(--accent);
+    outline: 1px solid var(--accent);
+  }
+
+  .find__search svg {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .find__search input::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(0.6);
+    cursor: pointer;
+  }
+
+  /* while searching, both kinds are searched: neither button reads as chosen */
+  [data-find].is-searching .find__kind[aria-pressed='true'] {
+    background: transparent;
+    color: var(--steel);
+    box-shadow: none;
+  }
+
+  .find__search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  /* the systems: even tiles */
+  .find__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    gap: var(--s-2);
-    margin: var(--s-4) 0 0;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* A logo per tile, the product name under a company logo; nothing wider than its tile */
-  .logos__item {
+  .tile {
     --logo-scale: 0.62;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    min-height: 5.5rem;
-    padding: 0.75rem;
-    overflow: hidden;
-    border: 1px solid var(--sand-300);
-    border-radius: var(--radius-md);
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    gap: 0.5rem;
+    min-height: 7.5rem;
+    padding: 1rem 0.75rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
     background: var(--paper);
+    text-align: center;
   }
 
-  .logos__item[hidden] {
+  .tile[hidden] {
     display: none;
   }
 
-  .logos__item img {
-    flex: none;
+  .tile__mark {
+    display: grid;
+    place-items: center;
+    max-width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .tile__mark img {
     width: calc(var(--w) * var(--logo-scale) * 1px);
     max-width: 100%;
     height: calc(var(--h) * var(--logo-scale) * 1px);
@@ -493,27 +697,97 @@ const kinds = [
     object-fit: contain;
   }
 
-  .logos__item img.is-white {
+  .tile__mark img.is-white {
     filter: brightness(0);
   }
 
-  .logos__item span {
-    color: var(--steel);
-    font-size: 0.8125rem;
-    white-space: nowrap;
+  .tile__word {
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    line-height: 1.1;
   }
 
-  .connect__notes {
+  .tile__name {
+    color: var(--steel);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  /* each tile says its kind: always without JavaScript, and while searching across both */
+  .tile__kind {
+    position: absolute;
+    top: 0.55rem;
+    inset-inline-end: 0.6rem;
+    color: var(--steel);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  [data-find].is-picking:not(.is-searching) .tile__kind {
+    display: none;
+  }
+
+  /* the last tile: anything else */
+  .tile--ask {
+    grid-template-rows: 1fr auto;
+    justify-items: start;
+    border-style: dashed;
+    background: var(--mist);
+    text-align: start;
+  }
+
+  .tile__ask {
+    color: var(--steel);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .tile__ask b {
+    display: block;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  .tile__asklink {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    text-underline-offset: 4px;
+  }
+
+  .find__none {
+    margin: 1rem 0 0;
+    color: var(--steel);
+  }
+
+  .find__status {
+    max-width: none;
+    margin: clamp(1rem, 0.75rem + 1vw, 1.5rem) 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--steel);
+    font-size: 0.9375rem;
+  }
+
+  .find__notes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-3);
-    margin: var(--s-4) 0 0;
-    padding: var(--s-3) 0 0;
-    border-top: 1px solid var(--line);
+    margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem) 0 0;
+    padding: 0;
     color: var(--text-2);
     list-style: none;
   }
 
+  /* ── The close ── */
   .close {
     position: relative;
     overflow: hidden;
@@ -543,97 +817,123 @@ const kinds = [
     justify-content: center;
   }
 
+  /* ── Smaller screens ── */
   @media (max-width: 1023px) {
-    .pillars__list {
+    .journey__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .journey__head {
+      position: static;
+    }
+
+    .find__notes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .sec-top__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sec-top__art {
+      order: -1;
+    }
+
+    .sec-top__art :global(.sym) {
+      max-width: 15rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .find__kinds {
+      min-width: 0;
+      width: 100%;
+    }
+
+    .find__search {
+      max-width: none;
+    }
+
+    .find__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .connect__notes {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* Phones: the picture stands upright, the wires turn down */
-  @media (max-width: 760px) {
-    .flow {
-      grid-template-columns: minmax(0, 1fr);
-      max-width: 22rem;
+    .journey__path {
+      --dot: 2.25rem;
     }
 
-    .flow__wire {
-      padding-block: 0.25rem;
-    }
-
-    .flow__line {
-      width: 2px;
-      height: 3rem;
-    }
-
-    .flow__line i {
-      top: 0;
-      left: -2px;
-      animation-name: sec-dot-down;
-    }
-
-    .flow__wire--short .flow__line {
-      height: 2rem;
-    }
-
-    .pillars__list {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .pillar--lead {
-      grid-template-columns: minmax(0, 1fr);
-      padding: var(--s-4) var(--s-3);
-    }
-
-    .pillar--lead .pillar__icon {
-      grid-row: auto;
-      margin-bottom: var(--s-3);
-    }
-  }
-
-  @keyframes sec-dot-down {
-    from {
-      top: -6px;
-    }
-
-    to {
-      top: 100%;
+    .stop {
+      column-gap: 1rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .flow__line i {
-      animation: none;
-      left: 45%;
-    }
-
-    .flow__line i:nth-child(n + 2) {
-      display: none;
-    }
-
-    .connect__chip {
+    .find__kind,
+    .stop__icon {
       transition: none;
     }
   }
 </style>
 
 <script>
-  // The filter: one kind at a time (or all), shown by hiding the other logos
-  const root = document.querySelector<HTMLElement>('[data-connect]');
+  // The journey: the teal line follows the reader down the stops, and each icon fills as the line reaches it
+  const list = document.querySelector<HTMLElement>('[data-journey]');
+  if (list && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const stops = [...list.querySelectorAll<HTMLElement>('.stop')];
+    list.classList.add('is-armed');
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const r = list.getBoundingClientRect();
+      // the line's head sits at 60% of the screen
+      const head = innerHeight * 0.6;
+      const fill = Math.min(1, Math.max(0, (head - r.top) / r.height));
+      list.style.setProperty('--fill', fill.toFixed(4));
+      for (const s of stops) s.classList.toggle('is-on', s.getBoundingClientRect().top + 20 <= head);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(draw);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    draw();
+  }
+
+  // Find your POS and PMS: one kind at a time, or every kind while searching by name
+  const root = document.querySelector<HTMLElement>('[data-find]');
   if (root) {
-    const filter = root.querySelector<HTMLElement>('[data-filter]')!;
-    const chips = [...filter.querySelectorAll<HTMLButtonElement>('[data-kind]')];
-    const items = [...root.querySelectorAll<HTMLElement>('[data-cat]')];
-    filter.hidden = false;
-    chips.forEach((chip) =>
-      chip.addEventListener('click', () => {
-        const kind = chip.dataset.kind!;
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-        items.forEach((it) => (it.hidden = kind !== 'all' && it.dataset.cat !== kind));
-      }),
-    );
+    const bar = root.querySelector<HTMLElement>('[data-find-bar]')!;
+    const buttons = [...bar.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+    const input = bar.querySelector<HTMLInputElement>('[data-find-q]')!;
+    const tiles = [...root.querySelectorAll<HTMLElement>('.tile[data-kind]')];
+    const none = root.querySelector<HTMLElement>('[data-find-none]')!;
+    let kind = 'pos';
+    const show = () => {
+      const q = input.value.trim().toLowerCase();
+      root.classList.toggle('is-searching', q.length > 0);
+      let shown = 0;
+      for (const tile of tiles) {
+        const hit = q ? tile.dataset.name!.includes(q) : tile.dataset.kind === kind;
+        tile.hidden = !hit;
+        if (hit) shown++;
+      }
+      none.hidden = shown > 0;
+    };
+    bar.hidden = false;
+    root.classList.add('is-picking');
+    for (const b of buttons)
+      b.addEventListener('click', () => {
+        kind = b.dataset.kind!;
+        input.value = '';
+        for (const o of buttons) o.setAttribute('aria-pressed', String(o === b));
+        show();
+      });
+    input.addEventListener('input', show);
+    show();
   }
 </script>

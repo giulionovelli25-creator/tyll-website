@@ -1,0 +1,1271 @@
+---
+// One step's picture on the How it works page (28 Nov 2026, the owner: the sticky stage and its small cards on dark
+// panels "really not a 10", "completely redo the right side and change the images and the way the information is
+// depicted"). Each step now shows the real thing it is about, large, on the white page, with the demo hotel's
+// fictional data (the footer says so): 1. a week in a calendar with the 15 minute call booked on Tuesday at 11:00;
+// 2. the free purchasing report as two printed pages, its cover and an inside page with what to order and where stock
+// goes missing; 3. three POS systems read only into Tyll overnight, and what comes out of it in the morning (the same
+// three figures as the homepage film); 4. a mail inbox at 07:00 with the morning brief arriving and open, the whole brief, nothing cut.
+// Each comes alive once when its step is reached (the page adds `is-live` to the step; `is-armed` on the section only
+// with JavaScript and without reduced motion), within about a second and a half; without either, each shows finished.
+// Decorative: the step's heading and text say the same in words.
+import Logo from '../Logo.astro';
+import MorningCard from '../MorningCard.astro';
+import SilverWave from '../SilverWave.astro';
+import { t, type Locale } from '../../i18n';
+import { logos } from '../../config/integrations';
+
+interface Props {
+  lang: Locale;
+  i: number;
+  title: string;
+}
+
+const { lang, i, title } = Astro.props;
+const d = t(lang);
+const p = d.howPage;
+const s = p.shot;
+const brief = d.hero.card;
+const hotel = brief.title.split(' · ')[1] ?? '';
+const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
+
+// 1. the week of Monday 23 November: weekday names in the page's language, dates and times in Latin digits
+const days = [0, 1, 2, 3, 4].map((k) => ({
+  name: new Intl.DateTimeFormat(lang, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, 23 + k))),
+  date: 23 + k,
+}));
+const hours = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00'];
+// other meetings in the week, as [day 0-4, start in quarter hours from 09:00, length in quarter hours]
+const busy: [number, number, number][] = [
+  [0, 2, 4],
+  [0, 14, 4],
+  [1, 16, 4],
+  [2, 4, 6],
+  [3, 12, 4],
+  [4, 0, 3],
+  [4, 18, 4],
+];
+
+// 3. the systems read, and what comes out in the morning (the homepage film's cards)
+const systems = ['SumUp', 'Oracle MICROS Simphony', 'Lightspeed'].map((name) => logos.find((l) => l.name === name)!);
+const outs = d.home.reel.cards.slice(1);
+---
+
+<div class:list={['shot', `shot--${i + 1}`]} aria-hidden="true">
+  {
+    i === 0 && (
+      <div class="win cal">
+        <div class="win__bar">
+          <span class="win__dots"><i /><i /><i /></span>
+        </div>
+        <div class="cal__head">
+          <span />
+          {days.map((day, k) => (
+            <span class:list={['cal__day', k === 1 && 'is-today']}>
+              {day.name} <b dir="ltr">{day.date}</b>
+            </span>
+          ))}
+        </div>
+        <div class="cal__body">
+          {hours.map((h, k) => (
+            <span class="cal__hour" style={`grid-row: ${k * 4 + 1} / span 4`} dir="ltr">
+              {h}
+            </span>
+          ))}
+          {busy.map(([day, start, len], k) => (
+            <span class="cal__busy" style={`grid-column: ${day + 2}; grid-row: ${start + 1} / span ${len}; --k:${k}`}>
+              <i />
+              <i />
+            </span>
+          ))}
+          <span class="cal__event" style="grid-column: 3; grid-row: 9 / span 1">
+            <b dir="ltr">11:00</b> {p.call.title.split(' · ')[0]}
+          </span>
+          <div class="cal__pop" style="grid-column: 4 / span 2; grid-row: 6 / span 10">
+            <p class="cal__pop-title">
+              <span class="cal__swatch" />
+              {p.call.title}
+            </p>
+            <p class="cal__pop-when">
+              {p.call.day}, <span dir="ltr">11:00 – 11:15</span>
+            </p>
+            <p class="cal__pop-meta">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="6.5" width="12.5" height="11" rx="2" />
+                <path d="M15.5 10.5l5-3v9l-5-3" />
+              </svg>
+              {s.video}
+            </p>
+            <p class="cal__booked">
+              <svg class="tick" viewBox="0 0 24 24">
+                <path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              {s.booked}
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  {
+    i === 1 && (
+      <div class="rep">
+        <div class="sheet sheet--cover">
+          <Logo label="" />
+          <div class="sheet__cover-text">
+            <p class="sheet__kicker">{hotel}</p>
+            <p class="sheet__title">{title}</p>
+            <p class="sheet__period">{s.period}</p>
+          </div>
+          <SilverWave phase={0.35} tone="light" opacity={0.9} />
+        </div>
+        <div class="sheet sheet--inside">
+          <p class="sheet__running">
+            <span>{hotel}</span>
+            <span dir="ltr">2</span>
+          </p>
+          <div class="sheet__bars">
+            {[38, 62, 45, 88, 54, 71, 40].map((h, k) => (
+              <i class:list={[k === 3 && 'is-key']} style={`--h:${h}%; --k:${k}`} />
+            ))}
+          </div>
+          <p class="sheet__h">{s.order}</p>
+          <ul class="sheet__rows">
+            <li style="--k:0">
+              <span>{brief.rows[0][0]}</span>
+              <b dir="ltr">{brief.rows[0][2]}</b>
+            </li>
+            <li style="--k:1">
+              <span>{s.water}</span>
+            </li>
+          </ul>
+          <p class="sheet__h">{s.missing}</p>
+          <ul class="sheet__rows">
+            <li style="--k:2">
+              <span>{brief.rows[1][0]}</span>
+              <b dir="ltr">{brief.rows[1][2]}</b>
+            </li>
+            <li style="--k:3">
+              <span>{brief.rows[2][0]}</span>
+              <b dir="ltr">{brief.rows[2][2]}</b>
+            </li>
+          </ul>
+        </div>
+      </div>
+    )
+  }
+  {
+    i === 2 && (
+      <div class="flow">
+        <ul class="flow__in">
+          {systems.map((l, k) => (
+            <li style={`--k:${k}`}>
+              <img src={`/logos/integrations/${l.file}`} alt="" height={Math.round(l.height * 0.8)} width={Math.round(l.height * 0.8 * l.aspect)} loading="lazy" decoding="async" />
+              {l.text && <small>{l.text}</small>}
+            </li>
+          ))}
+        </ul>
+        <div class="flow__wire flow__wire--in">
+          <svg viewBox="0 0 100 120" preserveAspectRatio="none">
+            <path d="M0 20 C55 20 45 60 100 60 M0 60 H100 M0 100 C55 100 45 60 100 60" />
+          </svg>
+          <span class="flow__pill">
+            <span class="flow__dot" />
+            {p.readOnly}
+          </span>
+        </div>
+        <div class="flow__tyll">
+          <Logo label="" />
+        </div>
+        <div class="flow__wire flow__wire--out">
+          <svg viewBox="0 0 100 120" preserveAspectRatio="none">
+            <path d="M0 60 C55 60 45 20 100 20 M0 60 H100 M0 60 C55 60 45 100 100 100" />
+          </svg>
+        </div>
+        <ul class="flow__out">
+          {outs.map((c, k) => (
+            <li style={`--k:${k}`}>
+              <span class="flow__name">{c.title}</span>
+              <b dir="ltr">{c.figure}</b>
+              <span class="flow__unit">{c.unit}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    i === 3 && (
+      <div class="win mail">
+        <div class="win__bar">
+          <span class="win__dots"><i /><i /><i /></span>
+        </div>
+        <div class="mail__body">
+          <div class="mail__list">
+            <p class="mail__folder">{s.inbox}</p>
+            <ul>
+              <li class="mail__item mail__item--tyll">
+                <span class="mail__from">
+                  <span class="mail__unread" />
+                  Tyll
+                  <time dir="ltr">07:00</time>
+                </span>
+                <span class="mail__subject">{subject}</span>
+                <span class="mail__preview">{p.phone.things}</span>
+              </li>
+              {['06:42', '06:15', '23:48', '22:10'].map((time, k) => (
+                <li class="mail__item" style={`--k:${k}`}>
+                  <span class="mail__from">
+                    <i style={`--w:${[46, 58, 38, 52][k]}%`} />
+                    <time dir="ltr">{time}</time>
+                  </span>
+                  <i class="mail__line" style={`--w:${[82, 70, 88, 64][k]}%`} />
+                  <i class="mail__line mail__line--soft" style={`--w:${[64, 76, 58, 72][k]}%`} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="mail__read">
+            <div class="mail__head">
+              <span class="mail__avatar">
+                <Logo mark label="" />
+              </span>
+              <span class="mail__meta">
+                <b class="mail__title">{subject}</b>
+                <span class="mail__to">
+                  Tyll <time dir="ltr">07:00</time>
+                </span>
+              </span>
+            </div>
+            <div class="mail__brief">
+              <MorningCard lang={lang} link={false} />
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .shot {
+    --rise: cubic-bezier(0.22, 1, 0.36, 1);
+    --win-shadow: 0 50px 90px -40px rgb(var(--ink-rgb) / 0.32), 0 18px 40px -24px rgb(var(--ink-rgb) / 0.18), 0 0 0 1px rgb(var(--ink-rgb) / 0.06);
+    --paper-shadow: 0 40px 70px -34px rgb(var(--ink-rgb) / 0.35), 0 12px 24px -16px rgb(var(--ink-rgb) / 0.16), 0 0 0 1px rgb(var(--ink-rgb) / 0.05);
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+
+  .shot p {
+    margin: 0;
+  }
+
+  .shot ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* An app window: a white sheet with a quiet title bar */
+  .win {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: var(--win-shadow);
+  }
+
+  .win__bar {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    padding-inline: 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cloud);
+  }
+
+  .win__dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .win__dots i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--sand-600);
+  }
+
+  /* 1. The calendar */
+  .cal {
+    max-width: 58rem;
+    --q: 18px; /* a quarter of an hour */
+    --gut: 4.25rem;
+  }
+
+  .cal__head {
+    display: grid;
+    grid-template-columns: var(--gut) repeat(5, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+
+  .cal__day {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 0.25rem;
+    color: var(--steel);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cal__day b {
+    display: grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+
+  .cal__day.is-today b {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .cal__body {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--gut) repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(24, var(--q));
+    padding-bottom: 0.5rem;
+    background:
+      repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(var(--q) * 4)) var(--gut) 0 / calc(100% - var(--gut)) 100% no-repeat;
+  }
+
+  :global([dir='rtl']) .cal__body {
+    background-position: 0 0;
+  }
+
+  .cal__hour {
+    grid-column: 1;
+    padding-inline: 0.9rem 0.5rem;
+    color: var(--steel);
+    font-size: 0.75rem;
+    line-height: 1;
+    translate: 0 -0.4em;
+    text-align: end;
+  }
+
+  .cal__hour:first-child {
+    translate: 0 0.25em;
+  }
+
+  .cal__busy {
+    display: grid;
+    align-content: start;
+    gap: 5px;
+    margin: 2px 4px;
+    padding: 7px 8px;
+    border-inline-start: 3px solid var(--sand-600);
+    border-radius: 6px;
+    background: var(--silver-light);
+  }
+
+  .cal__busy i {
+    display: block;
+    width: 70%;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--sand-600);
+  }
+
+  .cal__busy i + i {
+    width: 45%;
+    opacity: 0.6;
+  }
+
+  .cal__event {
+    z-index: 1;
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    margin: 0 4px;
+    padding-inline: 7px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .cal__pop {
+    z-index: 2;
+    display: grid;
+    align-self: start;
+    gap: 0.55rem;
+    margin-inline: 14px 8px;
+    padding: 1.1rem 1.2rem 1.15rem;
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 24px 50px -18px rgb(var(--ink-rgb) / 0.35), 0 0 0 1px rgb(var(--ink-rgb) / 0.08);
+  }
+
+  .cal__pop-title {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .cal__swatch {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 3px;
+    background: var(--ink);
+  }
+
+  .cal__pop-when,
+  .cal__pop-meta {
+    color: var(--graphite);
+    font-size: 0.875rem;
+  }
+
+  .cal__pop-meta {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .cal__pop-meta svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .cal__booked {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-self: start;
+    margin-top: 0.2rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.55rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .tick {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* 2. The report: two printed pages, the cover and an inside page */
+  .rep {
+    position: relative;
+    display: flex;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 34rem;
+  }
+
+  .sheet {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.414;
+    border-radius: 4px;
+    background: var(--paper);
+    box-shadow: var(--paper-shadow);
+  }
+
+  .sheet--cover {
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 19.5rem;
+    padding: 2rem 1.9rem;
+    rotate: -3deg;
+    margin-inline-end: -1.25rem;
+  }
+
+  .sheet--cover > :global(.logo) {
+    width: 4.5rem;
+    height: auto;
+  }
+
+  .sheet__cover-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 6.5rem;
+  }
+
+  .sheet__kicker {
+    color: var(--steel);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .sheet__title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.08;
+  }
+
+  .sheet__period {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--graphite);
+    font-size: 0.875rem;
+  }
+
+  .sheet--cover :global(.wave) {
+    inset: auto 0 0;
+    height: 45%;
+  }
+
+  /* the inside page lies over the cover's edge, clear of its words */
+  .sheet--inside {
+    z-index: 2;
+    width: 22rem;
+    padding: 1.6rem 1.7rem;
+    rotate: 2deg;
+  }
+
+  .sheet__running {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--steel);
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .sheet__bars {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    height: 4.5rem;
+    margin: 1.1rem 0 0.4rem;
+  }
+
+  .sheet__bars i {
+    flex: 1;
+    height: var(--h);
+    border-radius: 2px 2px 0 0;
+    background: var(--sand-500);
+    transform-origin: bottom;
+  }
+
+  .sheet__bars i.is-key {
+    background: var(--ink);
+  }
+
+  .sheet__h {
+    margin-top: 1.1rem !important;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  .sheet__rows li {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--graphite);
+    font-size: 0.78125rem;
+    line-height: 1.35;
+  }
+
+  .sheet__rows b {
+    color: var(--ink);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* 3. Three systems into Tyll overnight, three answers out in the morning */
+  .flow {
+    display: grid;
+    grid-template-columns: auto minmax(3rem, 1fr) auto minmax(3rem, 1fr) auto;
+    align-items: stretch;
+    width: 100%;
+    max-width: 62rem;
+    min-height: 24rem;
+  }
+
+  .flow__in,
+  .flow__out {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .flow__in li {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    min-width: 11rem;
+    min-height: 4.25rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: var(--win-shadow);
+  }
+
+  /* the makers' own logos, in grey to keep the page black and white */
+  .flow__in img {
+    width: auto;
+    max-width: 8rem;
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .flow__in small {
+    color: var(--steel);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .flow__wire {
+    position: relative;
+  }
+
+  .flow__wire svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(var(--ink-rgb) / 0.35);
+    stroke-width: 1.5;
+  }
+
+  .flow__wire path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  :global([dir='rtl']) .flow__wire svg {
+    transform: scaleX(-1);
+  }
+
+  .flow__pill {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--sand-600);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  .flow__dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .flow__tyll {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 28px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 30px 60px -24px rgb(var(--ink-rgb) / 0.55);
+  }
+
+  .flow__tyll :global(svg) {
+    width: 5.25rem;
+    height: auto;
+  }
+
+  .flow__out li {
+    display: grid;
+    gap: 0.1rem;
+    align-self: center;
+    width: 15.5rem;
+    padding: 0.85rem 1.1rem 0.95rem;
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: var(--win-shadow);
+  }
+
+  .flow__name {
+    color: var(--steel);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .flow__out b {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .flow__unit {
+    color: var(--graphite);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  /* 4. The inbox at 07:00 */
+  .mail {
+    max-width: 62rem;
+  }
+
+  /* the whole brief shows, top to bottom (28 Nov 2026, the owner: its foot was cut off); the page draws the step small
+     enough to fit the screen instead */
+  .mail__body {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  }
+
+  .mail__list {
+    overflow: hidden;
+    border-inline-end: 1px solid var(--line);
+    background: var(--cloud);
+  }
+
+  .mail__folder {
+    padding: 1rem 1.1rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .mail__item {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .mail__item--tyll {
+    background: var(--paper);
+    box-shadow: inset 3px 0 0 var(--ink);
+  }
+
+  :global([dir='rtl']) .mail__item--tyll {
+    box-shadow: inset -3px 0 0 var(--ink);
+  }
+
+  .mail__from {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .mail__from time {
+    margin-inline-start: auto;
+    color: var(--steel);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .mail__unread {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .mail__subject {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .mail__preview {
+    color: var(--steel);
+    font-size: 0.8125rem;
+  }
+
+  .mail__from i,
+  .mail__line {
+    display: block;
+    width: var(--w);
+    height: 7px;
+    border-radius: 4px;
+    background: var(--sand-500);
+  }
+
+  .mail__line--soft {
+    background: var(--sand-300);
+  }
+
+  .mail__read {
+    padding: 1.25rem 1.75rem 1.5rem;
+  }
+
+  .mail__head {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    font-size: 0.9375rem;
+  }
+
+  .mail__meta {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .mail__to {
+    color: var(--steel);
+    font-size: 0.8125rem;
+  }
+
+  .mail__to time {
+    margin-inline-start: 0.4rem;
+  }
+
+  .mail__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .mail__avatar :global(svg) {
+    width: 1.15rem;
+    height: auto;
+  }
+
+  .mail__title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .mail__brief {
+    max-width: 30rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* the brief inside the email: the card's own frame is not needed */
+  .mail__brief :global(.morning) {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Smaller windows: the same pictures drawn smaller */
+  @media (max-width: 1100px) {
+    .shot > * {
+      zoom: 0.88;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .shot > * {
+      zoom: 1;
+    }
+
+    /* the report: the cover behind, its title at the top, and the inside page over its lower corner */
+    .rep {
+      align-items: flex-start;
+      min-height: 0;
+      padding-block: 0.5rem 1.5rem;
+    }
+
+    .sheet--cover {
+      justify-content: flex-start;
+      gap: 1.25rem;
+      width: 12rem;
+      padding: 1.2rem 1.1rem;
+      margin-inline-end: -8rem;
+    }
+
+    .sheet__title {
+      font-size: 1.2rem;
+    }
+
+    .sheet__bars,
+    .sheet__rows li[style*='--k:3'] {
+      display: none;
+    }
+
+    .sheet__cover-text {
+      margin-bottom: 0;
+    }
+
+    .sheet__period {
+      display: none;
+    }
+
+    .sheet--inside {
+      width: 14.5rem;
+      padding: 1.1rem 1.15rem;
+      margin-top: 9.25rem;
+    }
+
+    /* the flow runs top to bottom */
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 4.5rem auto 4.5rem auto;
+      justify-items: center;
+      min-height: 0;
+    }
+
+    .flow__in {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: none;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .flow__in li {
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+      min-height: 3.75rem;
+      padding: 0.6rem 0.5rem;
+    }
+
+    .flow__in img {
+      max-width: 100%;
+    }
+
+    .flow__wire {
+      width: 100%;
+    }
+
+    .flow__wire svg {
+      display: none;
+    }
+
+    .flow__wire::before {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: 1.5px;
+      background: rgb(var(--ink-rgb) / 0.35);
+      content: '';
+    }
+
+    .flow__tyll {
+      width: 6rem;
+      height: 6rem;
+      border-radius: 22px;
+    }
+
+    .flow__tyll :global(svg) {
+      width: 3.75rem;
+    }
+
+    .flow__out {
+      grid-template-rows: none;
+      gap: 0.6rem;
+      width: 100%;
+    }
+
+    .flow__out li {
+      width: 100%;
+    }
+
+    /* the inbox: the open email only */
+    .mail__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mail__list {
+      display: none;
+    }
+
+    .mail__read {
+      padding: 1.1rem 1.1rem 1.25rem;
+    }
+  }
+
+  /* Tablets: the two pages drawn larger in the room there is */
+  @media (min-width: 601px) and (max-width: 860px) {
+    .rep {
+      zoom: 1.3;
+    }
+  }
+
+  /* Phones: the calendar keeps Monday to Wednesday */
+  @media (max-width: 600px) {
+    .cal {
+      --gut: 3.25rem;
+    }
+
+    .cal__head,
+    .cal__body {
+      grid-template-columns: var(--gut) repeat(3, minmax(0, 1fr));
+    }
+
+    .cal__head > :nth-child(n + 5),
+    .cal__busy[style*='grid-column: 5'],
+    .cal__busy[style*='grid-column: 6'] {
+      display: none;
+    }
+
+    .cal__pop {
+      grid-column: 3 / span 2 !important;
+      grid-row: 10 / span 10 !important;
+      margin-inline: 8px;
+    }
+  }
+
+  /* Coming alive, once (only when the page has armed it). Every rule below only delays or hides what is drawn above, so
+     without it each picture simply shows finished. */
+  :global(.is-armed) .shot > * {
+    transition:
+      opacity 0.6s var(--ease),
+      translate 0.8s var(--rise);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .shot > * {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  /* 1. the week fills in, the call drops into Tuesday at 11:00, the details open and it is booked */
+  :global(.is-armed) .cal__busy {
+    transition: opacity 0.4s var(--ease) calc(0.3s + var(--k) * 0.05s);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .cal__busy {
+    opacity: 0;
+  }
+
+  :global(.is-armed) .cal__event {
+    transition:
+      opacity 0.3s var(--ease) 0.75s,
+      scale 0.5s var(--rise) 0.75s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .cal__event {
+    opacity: 0;
+    scale: 1.25;
+  }
+
+  :global(.is-armed) .cal__pop {
+    transition:
+      opacity 0.35s var(--ease) 1.05s,
+      translate 0.5s var(--rise) 1.05s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .cal__pop {
+    opacity: 0;
+    translate: 0 10px;
+  }
+
+  :global(.is-armed) .cal__booked {
+    transition: opacity 0.3s var(--ease) 1.4s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .cal__booked {
+    opacity: 0;
+  }
+
+  /* the ticks draw (then the page turns them into plain lines: Safari can leave a dash part drawn) */
+  :global(.is-armed) .tick path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.45s var(--ease) 1.55s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .tick path {
+    stroke-dashoffset: 1;
+  }
+
+  :global(.is-armed .step.is-drawn) .tick path {
+    stroke-dasharray: none;
+  }
+
+  /* 2. the cover lands, the inside page slides out from under it, its bars grow and its rows arrive */
+  :global(.is-armed) .sheet--inside {
+    transition:
+      translate 0.9s var(--rise) 0.35s,
+      rotate 0.9s var(--rise) 0.35s,
+      opacity 0.4s var(--ease) 0.35s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .sheet--inside {
+    opacity: 0;
+    translate: -45% 0;
+    rotate: -3deg;
+  }
+
+  :global([dir='rtl'] .is-armed .step:not(.is-live)) .sheet--inside {
+    translate: 45% 0;
+  }
+
+  :global(.is-armed) .sheet__bars i {
+    transition: scale 0.6s var(--rise) calc(0.8s + var(--k) * 0.06s);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .sheet__bars i {
+    scale: 1 0;
+  }
+
+  :global(.is-armed) .sheet__rows li {
+    transition: opacity 0.4s var(--ease) calc(1s + var(--k) * 0.12s);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .sheet__rows li {
+    opacity: 0;
+  }
+
+  /* 3. the systems come in, their lines run into Tyll, then out to the three answers, one by one */
+  :global(.is-armed) .flow__in li {
+    transition:
+      opacity 0.4s var(--ease) calc(0.2s + var(--k) * 0.1s),
+      translate 0.6s var(--rise) calc(0.2s + var(--k) * 0.1s);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .flow__in li {
+    opacity: 0;
+    translate: -16px 0;
+  }
+
+  :global([dir='rtl'] .is-armed .step:not(.is-live)) .flow__in li {
+    translate: 16px 0;
+  }
+
+  :global(.is-armed) .flow__wire {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.6s var(--ease) var(--at);
+  }
+
+  .flow__wire--in {
+    --at: 0.55s;
+  }
+
+  .flow__wire--out {
+    --at: 1.15s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .flow__wire {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  :global([dir='rtl'] .is-armed .step:not(.is-live)) .flow__wire {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  :global(.is-armed .step.is-live) .flow__tyll {
+    animation: flow-glow 1.2s var(--ease) 0.95s 1 both;
+  }
+
+  @keyframes flow-glow {
+    0% {
+      box-shadow: 0 30px 60px -24px rgb(var(--ink-rgb) / 0.55), 0 0 0 0 rgb(var(--ink-rgb) / 0.3);
+    }
+
+    100% {
+      box-shadow: 0 30px 60px -24px rgb(var(--ink-rgb) / 0.55), 0 0 0 22px rgb(var(--ink-rgb) / 0);
+    }
+  }
+
+  :global(.is-armed) .flow__out li {
+    transition:
+      opacity 0.4s var(--ease) calc(1.45s + var(--k) * 0.15s),
+      translate 0.6s var(--rise) calc(1.45s + var(--k) * 0.15s);
+  }
+
+  :global(.is-armed .step:not(.is-live)) .flow__out li {
+    opacity: 0;
+    translate: 16px 0;
+  }
+
+  :global([dir='rtl'] .is-armed .step:not(.is-live)) .flow__out li {
+    translate: -16px 0;
+  }
+
+  /* 4. the email arrives at the top of the inbox, the others make room, and it opens */
+  :global(.is-armed) .mail__item {
+    transition: translate 0.6s var(--rise) 0.5s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .mail__item {
+    translate: 0 -100%;
+  }
+
+  :global(.is-armed) .mail__item--tyll {
+    transition:
+      opacity 0.4s var(--ease) 0.6s,
+      translate 0.6s var(--rise) 0.5s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .mail__item--tyll {
+    opacity: 0;
+  }
+
+  :global(.is-armed) .mail__read {
+    transition: opacity 0.5s var(--ease) 1.05s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .mail__read {
+    opacity: 0;
+  }
+
+  :global(.is-armed) .mail__brief :global(.morning__rows li) {
+    transition:
+      opacity 0.4s var(--ease),
+      translate 0.5s var(--rise);
+  }
+
+  :global(.is-armed) .mail__brief :global(.morning__rows li:nth-child(1)) {
+    transition-delay: 1.35s;
+  }
+
+  :global(.is-armed) .mail__brief :global(.morning__rows li:nth-child(2)) {
+    transition-delay: 1.5s;
+  }
+
+  :global(.is-armed) .mail__brief :global(.morning__rows li:nth-child(3)) {
+    transition-delay: 1.65s;
+  }
+
+  :global(.is-armed .step:not(.is-live)) .mail__brief :global(.morning__rows li) {
+    opacity: 0;
+    translate: 0 10px;
+  }
+</style>

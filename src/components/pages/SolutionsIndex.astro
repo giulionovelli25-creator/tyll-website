@@ -5,11 +5,13 @@
 // three points and a link to its page; one open at a time, closed again by a second click, another tile or Escape.
 // Then More in Tyll (Revenue and reports, Suppliers, the morning brief, Scan), the In development line, Also in Tyll
 // (collapsed) and the closing Book a demo band.
+import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../PageIntro.astro';
 import SolutionIcon from '../SolutionIcon.astro';
 import SilverWave from '../SilverWave.astro';
+import CloseBand from '../CloseBand.astro';
 import { solutions, sections, moreKeys } from '../../content/solutions';
 import { t, href, type Locale } from '../../i18n';
 
@@ -32,7 +34,7 @@ const more = [
 <Base lang={lang} page="solutions" title={d.meta.solutionsTitle} description={d.meta.solutionsDescription}>
   <div class="index-top">
     <SilverWave phase={0.7} />
-    <PageIntro title={d.solutionPage.indexTitle} />
+    <PageIntro title={d.solutionPage.indexTitle} intro={d.home.tour.text} />
   </div>
   <div class="wrap index">
     {
@@ -131,13 +133,9 @@ const more = [
     </details>
   </div>
 
-  <section class="close on-dark" data-dark aria-labelledby="index-final">
-    <SilverWave phase={0.4} move tone="dark" />
-    <div class="wrap close__inner">
-      <h2 id="index-final" class="display">{d.home.invite.title}</h2>
-      <a class="btn btn--solid btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="solutions-final">{d.cta.book}</a>
-    </div>
-  </section>
+  <NextPages lang={lang} current="solutions" tight />
+
+  <CloseBand lang={lang} from="solutions-final" id="index-final" />
 </Base>
 
 <style>

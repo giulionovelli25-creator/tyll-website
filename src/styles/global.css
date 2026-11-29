@@ -124,13 +124,12 @@
   --hair-light: #eceef1;
   --mist: #f4f5f7;
   --cloud: #fafbfc;
-  --accent: #3b3f9c;
-  --accent-soft: #ececf8;
-  /* The About page (27 Nov 2026, the owner's brief): the indigo's hover, lilac as its accent on dark (6.9:1 on the
-     band), and the milestone band's deep indigo */
-  --accent-hover: #2a2d73;
-  --lilac: #a5a8f0;
-  --indigo-night: #1c1e4a;
+  /* The site's one accent for About us and the deep chapters. Indigo (#3b3f9c, with lilac and a deep indigo band) from
+     27 Nov 2026; on 29 Nov 2026 (the owner: "the blue color is not my favorite") the product's own teal, with sage on
+     dark and the deep teal band (--teal-night) */
+  --accent: #0f5e58;
+  --accent-soft: #e1eeec;
+  --accent-hover: #0a403c;
   --on-dark: #f4f5f7;
   --on-dark-muted: rgb(var(--on-dark-rgb) / 0.74);
   --black: #000000;
@@ -199,6 +198,11 @@
   --teal-hover: #0a403c;
   --sage-mist: #b9d0c4;
   --leaf-faded: #9299a3;
+  /* (29 Nov 2026, the owner: the indigo of the homepage's Why it matters was "not my favorite") a deep teal for that
+     chapter: the product's Stock and waste colour, deepened, for two food-waste figures and money; 12:1 with --on-dark */
+  --teal-night: #0b3431;
+  /* The homepage (29 Nov 2026): the line under the headline on the kitchen photograph, a light grey */
+  --hero-muted: #c3c7cf;
   /* Each solution's own colour (11 Nov 2026, the owner's brief), taken from the colour that feature has in the
      product (Demo-Tyll, MODULE_TONE): Log waste and Stock teal, Predictions violet, Revenue and Reconciliation blue,
      Over pouring rose. For the solution's name, icons, one word of its headline and a soft tinted block; never on

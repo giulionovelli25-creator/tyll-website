@@ -18,11 +18,31 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     mark: t('really', 'wirklich', 'فعلًا', 'davvero'),
     pagePhoto: pageStock,
     pagePhotoFocus: '50% 60%',
-    proof: { kind: 'story', step: 0 },
     name: t('Stock levels', 'Bestand', 'مستويات المخزون', 'Livelli di scorta'),
     menu: t('Know what runs out first.', 'Wissen, was zuerst ausgeht.', 'اعرف ما ينفد أولًا.', 'Sai cosa finisce per primo.'),
     headline: t('What’s really on your shelf?', 'Was steht wirklich im Regal?', 'ما الموجود فعلًا على رفوفك؟', 'Cosa c’è davvero sullo scaffale?'),
     intro: t('See what runs out before the next delivery, and order it from the same screen.', 'Sehen Sie, was vor der nächsten Lieferung ausgeht, und bestellen Sie es auf demselben Bildschirm.', 'اعرف ما ينفد قبل التوريد التالي، واطلبه من الشاشة نفسها.', 'Vedi cosa finisce prima della prossima consegna e ordinalo dalla stessa schermata.'),
+    detail: {
+      figure: t('€159', '159 €', '€159', '159 €'),
+      label: t('at risk before lunch tomorrow', 'gefährdet vor dem Mittagessen morgen', 'معرّضة للخطر قبل غداء الغد', 'a rischio prima del pranzo di domani'),
+      rows: [
+        { k: t('Wagyu beef mince', 'Wagyu-Hackfleisch', 'لحم واغيو المفروم', 'Carne macinata di wagyu'), v: t('Order today', 'Heute bestellen', 'اطلب اليوم', 'Ordina oggi') },
+        { k: t('Items running low', 'Artikel werden knapp', 'أصناف على وشك النفاد', 'Articoli in esaurimento'), v: t('8', '8', '8', '8') },
+        { k: t('Stock on hand, estimated', 'Bestand, geschätzt', 'المخزون المتاح، تقديري', 'Scorte in magazzino, stimate'), v: t('€28,393', '28.393 €', '€28,393', '28.393 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Stock is counted on paper, once a month.', 'Der Bestand wird einmal im Monat auf Papier gezählt.', 'يُجرد المخزون على الورق مرة في الشهر.', 'Le scorte si contano su carta, una volta al mese.'),
+        t('An item runs out before anyone sees it coming.', 'Ein Artikel geht aus, bevor es jemand kommen sieht.', 'ينفد الصنف قبل أن يتوقعه أحد.', 'Un articolo finisce prima che qualcuno se ne accorga.'),
+        t('Nobody knows what the shelves are worth today.', 'Niemand weiß, was die Regale heute wert sind.', 'لا أحد يعرف قيمة الرفوف اليوم.', 'Nessuno sa quanto vale oggi la merce sugli scaffali.'),
+      ],
+      with: [
+        t('Stock worked out every night from sales, deliveries and waste.', 'Der Bestand wird jede Nacht aus Verkäufen, Lieferungen und Abfall berechnet.', 'يُحسب المخزون كل ليلة من المبيعات والتوريدات والهدر.', 'Scorte calcolate ogni notte da vendite, consegne e sprechi.'),
+        t('What runs out before the next delivery shows first.', 'Was vor der nächsten Lieferung ausgeht, steht ganz oben.', 'ما ينفد قبل التوريد التالي يظهر أولًا.', 'Ciò che finisce prima della prossima consegna compare per primo.'),
+        t('Order it from the same screen.', 'Bestellt wird auf demselben Bildschirm.', 'واطلبه من الشاشة نفسها.', 'Lo ordini dalla stessa schermata.'),
+      ],
+    },
     see: [
       { title: t('Critical, low or fine', 'Kritisch, niedrig oder in Ordnung', 'حرج أو منخفض أو جيد', 'Critico, basso o a posto'), text: t('Your whole stock at a glance, worked out every night.', 'Ihr ganzer Bestand auf einen Blick, jede Nacht neu berechnet.', 'مخزونك كله بنظرة واحدة، يُحسب كل ليلة.', 'Tutte le scorte a colpo d’occhio, calcolate ogni notte.') },
       { title: t('Critical items', 'Kritische Artikel', 'الأصناف الحرجة', 'Articoli critici'), text: t('An order placed today would arrive too late.', 'Eine heute aufgegebene Bestellung käme zu spät.', 'طلب يُرسل اليوم سيصل متأخرًا.', 'Un ordine fatto oggi arriverebbe troppo tardi.') },
@@ -31,10 +51,8 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     more: [
       {
         points: [
-          t('Stock worked out every night from sales, deliveries and logged waste.', 'Der Bestand wird jede Nacht aus Verkäufen, Lieferungen und erfasstem Abfall berechnet.', 'يُحسب المخزون كل ليلة من المبيعات والتوريدات والهدر المسجّل.', 'Le scorte calcolate ogni notte da vendite, consegne e sprechi registrati.'),
           t('Food, beverage and inventory, each item with what is left and when it runs out.', 'Speisen, Getränke und Inventar, jeder Artikel mit Restmenge und wann er ausgeht.', 'الأطعمة والمشروبات والمستلزمات، كل صنف مع المتبقي منه وموعد نفاده.', 'Cibo, bevande e inventario, ogni articolo con quanto resta e quando finisce.'),
-          t('Stock valued at the hotel’s chosen method, weighted average cost by default.', 'Bewertet nach der Methode des Hotels, standardmäßig zum gewichteten Durchschnittspreis.', 'يُقيَّم المخزون بالطريقة التي يختارها الفندق، وبمتوسط التكلفة المرجّح افتراضيًا.', 'Scorte valorizzate con il metodo scelto dall’hotel, di norma al costo medio ponderato.'),
-          t('A quick spot check counts a few items between full counts.', 'Eine kurze Stichprobe zählt einige Artikel zwischen zwei Inventuren.', 'فحص سريع يعدّ بضعة أصناف بين جردين كاملين.', 'Un controllo rapido conta alcuni articoli tra due inventari.'),
+          t('Stock valued with the method your hotel chooses.', 'Bewertet nach der Methode, die Ihr Hotel wählt.', 'يُقيَّم المخزون بالطريقة التي يختارها فندقك.', 'Scorte valorizzate con il metodo scelto dal tuo hotel.'),
         ],
       },
     ],
@@ -129,6 +147,27 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     menu: t('Use it before it expires.', 'Verbrauchen, bevor es abläuft.', 'استخدمه قبل أن تنتهي صلاحيته.', 'Usalo prima che scada.'),
     headline: t('What expires before you use it?', 'Was läuft ab, bevor Sie es verbrauchen?', 'ما الذي تنتهي صلاحيته قبل أن تستخدمه؟', 'Cosa scade prima che tu lo usi?'),
     intro: t('Every batch with its use-by date, and what to do with it before it reaches the bin.', 'Jede Charge mit ihrem Verbrauchsdatum, und was damit zu tun ist, bevor sie im Müll landet.', 'كل دفعة مع تاريخ انتهاء صلاحيتها، وما يجب فعله بها قبل أن تصل إلى سلة المهملات.', 'Ogni lotto con la sua data di scadenza, e cosa farne prima che finisca nel bidone.'),
+    detail: {
+      figure: t('€71', '71 €', '€71', '71 €'),
+      label: t('of brioche buns expired on the shelf', 'Brioche-Brötchen, im Regal abgelaufen', 'من خبز البريوش انتهت صلاحيته على الرف', 'di panini brioche scaduti sullo scaffale'),
+      rows: [
+        { k: t('Units left', 'Übrige Stück', 'الوحدات المتبقية', 'Pezzi rimasti'), v: t('56', '56', '56', '56') },
+        { k: t('To use by tomorrow', 'Bis morgen zu verbrauchen', 'للاستخدام قبل الغد', 'Da usare entro domani'), v: t('5', '5', '5', '5') },
+        { k: t('Already expired', 'Bereits abgelaufen', 'منتهية الصلاحية بالفعل', 'Già scaduti'), v: t('3', '3', '3', '3') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Use-by dates sit on labels nobody checks.', 'Verbrauchsdaten stehen auf Etiketten, die niemand prüft.', 'تواريخ الصلاحية على ملصقات لا يراجعها أحد.', 'Le scadenze stanno su etichette che nessuno controlla.'),
+        t('Food is found expired, then thrown away.', 'Ware wird abgelaufen gefunden und weggeworfen.', 'يُكتشف الطعام منتهي الصلاحية ثم يُرمى.', 'Il cibo si trova scaduto, poi si butta.'),
+        t('The loss shows at month end, if at all.', 'Der Verlust zeigt sich am Monatsende, wenn überhaupt.', 'تظهر الخسارة في نهاية الشهر، إن ظهرت.', 'La perdita emerge a fine mese, se emerge.'),
+      ],
+      with: [
+        t('Every batch with its use-by date.', 'Jede Charge mit ihrem Verbrauchsdatum.', 'كل دفعة مع تاريخ انتهاء صلاحيتها.', 'Ogni lotto con la sua data di scadenza.'),
+        t('What normal use won’t finish in time, with its value.', 'Was der normale Verbrauch nicht rechtzeitig schafft, mit seinem Wert.', 'ما لن يُستهلك في الوقت المعتاد، مع قيمته.', 'Ciò che il consumo normale non finirà in tempo, con il suo valore.'),
+        t('What to do with it first, like tonight’s special.', 'Was zuerst damit zu tun ist, etwa das Tagesgericht heute Abend.', 'ما يجب فعله به أولًا، مثل طبق الليلة الخاص.', 'Cosa farne prima, come il piatto speciale di stasera.'),
+      ],
+    },
     see: [
       { title: t('Use today', 'Heute verbrauchen', 'استخدمه اليوم', 'Da usare oggi'), text: t('What expires by tomorrow, and what has already expired.', 'Was bis morgen abläuft, und was schon abgelaufen ist.', 'ما تنتهي صلاحيته بحلول الغد، وما انتهت صلاحيته بالفعل.', 'Cosa scade entro domani, e cosa è già scaduto.') },
       { title: t('What normal use won’t finish', 'Was der normale Verbrauch nicht schafft', 'ما لن يكفي الاستخدام العادي لإنهائه', 'Cosa l’uso normale non finirà'), text: t('With its value, and the quantity to use another way.', 'Mit seinem Wert und der Menge, die anders verwendet werden muss.', 'مع قيمته، والكمية التي يجب استخدامها بطريقة أخرى.', 'Con il suo valore, e la quantità da usare in altro modo.') },
@@ -137,7 +176,6 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     more: [
       {
         points: [
-          t('At risk: what normal use will not finish in time, with its value.', 'Gefährdet: was der normale Verbrauch nicht rechtzeitig aufbraucht, mit seinem Wert.', 'المعرّض للخطر: ما لن يكفي الاستخدام العادي لإنهائه في الوقت المناسب، مع قيمته.', 'A rischio: ciò che l’uso normale non finirà in tempo, con il suo valore.'),
           t('Expired on the shelf is counted apart, to remove and log as waste.', 'Auf dem Regal Abgelaufenes wird getrennt gezählt, zum Entfernen und Erfassen als Abfall.', 'ما انتهت صلاحيته على الرف يُحسب منفصلًا، لإزالته وتسجيله هدرًا.', 'Lo scaduto sullo scaffale è contato a parte, da togliere e registrare come spreco.'),
         ],
       },
@@ -187,6 +225,27 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     menu: t('See what waste costs you.', 'Sehen, was Abfall Sie kostet.', 'اعرف كم يكلّفك الهدر.', 'Vedi quanto ti costano gli sprechi.'),
     headline: t('What did you throw away today?', 'Was haben Sie heute weggeworfen?', 'ماذا رميت اليوم؟', 'Cosa hai buttato oggi?'),
     intro: t('Two taps: the item, then the amount. Add a reason if you want.', 'Zwei Fingertipps: der Artikel, dann die Menge. Ein Grund, wenn Sie möchten.', 'نقرتان: الصنف ثم الكمية. وأضف السبب إن أردت.', 'Due tocchi: l’articolo, poi la quantità. Aggiungi un motivo se vuoi.'),
+    detail: {
+      figure: t('€1,608', '1.608 €', '€1,608', '1.608 €'),
+      label: t('thrown away this week', 'diese Woche weggeworfen', 'رُمي هذا الأسبوع', 'buttati questa settimana'),
+      rows: [
+        { k: t('Top reason: unused or dropped', 'Häufigster Grund: ungenutzt oder fallen gelassen', 'السبب الأكثر: غير مستخدم أو سقط', 'Motivo principale: non usato o caduto'), v: t('€921', '921 €', '€921', '921 €') },
+        { k: t('Top item: banquet dinner menu', 'Häufigster Artikel: Bankett-Abendmenü', 'الصنف الأكثر: قائمة عشاء المأدبة', 'Articolo principale: menu cena di banchetto'), v: t('€620', '620 €', '€620', '620 €') },
+        { k: t('Breakage this week', 'Bruch diese Woche', 'الكسر هذا الأسبوع', 'Rotture questa settimana'), v: t('€155', '155 €', '€155', '155 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Food goes in the bin without a record.', 'Essen landet ohne Eintrag im Müll.', 'يذهب الطعام إلى سلة المهملات دون تسجيل.', 'Il cibo finisce nel bidone senza essere registrato.'),
+        t('Breakage is found at the next count.', 'Bruch fällt erst bei der nächsten Inventur auf.', 'يُكتشف الكسر عند الجرد التالي.', 'Le rotture emergono all’inventario successivo.'),
+        t('Nobody can say what was thrown away, or why.', 'Niemand kann sagen, was weggeworfen wurde, oder warum.', 'لا أحد يستطيع أن يقول ما رُمي، أو لماذا.', 'Nessuno sa dire cosa è stato buttato, né perché.'),
+      ],
+      with: [
+        t('Two taps: the item, then the amount.', 'Zwei Fingertipps: der Artikel, dann die Menge.', 'نقرتان: الصنف ثم الكمية.', 'Due tocchi: l’articolo, poi la quantità.'),
+        t('Each entry with its cost, per outlet.', 'Jeder Eintrag mit seinen Kosten, pro Outlet.', 'كل إدخال مع تكلفته، لكل منفذ.', 'Ogni voce con il suo costo, per punto vendita.'),
+        t('Reasons and a 30 day trend show where it comes from.', 'Gründe und ein 30-Tage-Verlauf zeigen, woher er kommt.', 'الأسباب واتجاه 30 يومًا تُظهر مصدره.', 'Motivi e andamento a 30 giorni mostrano da dove viene.'),
+      ],
+    },
     see: [
       { title: t('What gets thrown away', 'Was weggeworfen wird', 'ما يُرمى', 'Cosa si butta'), text: t('Tap the item, tap the amount. Two taps, with Undo.', 'Artikel antippen, Menge antippen. Zwei Fingertipps, mit Rückgängig.', 'انقر الصنف، ثم الكمية. نقرتان، مع إمكانية التراجع.', 'Tocca l’articolo, tocca la quantità. Due tocchi, con Annulla.') },
       { title: t('What each entry cost', 'Was jeder Eintrag kostet', 'كم كلّف كل إدخال', 'Quanto è costata ogni voce'), text: t('Today’s loss at a glance, and every entry with its cost.', 'Der heutige Verlust auf einen Blick, und jeder Eintrag mit seinen Kosten.', 'خسارة اليوم بنظرة واحدة، وكل إدخال بتكلفته.', 'La perdita di oggi a colpo d’occhio, e ogni voce con il suo costo.') },
@@ -195,8 +254,7 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
     more: [
       {
         points: [
-          t('Food, beverage and inventory (glassware, plates, linen) are logged separately.', 'Speisen, Getränke und Inventar (Gläser, Teller, Wäsche) werden getrennt erfasst.', 'تُسجَّل الأطعمة والمشروبات والمستلزمات (الأكواب والأطباق والبياضات) كلٌّ على حدة.', 'Cibo, bevande e inventario (bicchieri, piatti, biancheria) si registrano separatamente.'),
-          t('Waste and breakage are tracked separately, per outlet.', 'Abfall und Bruch werden getrennt erfasst, pro Outlet.', 'يُتابَع الهدر والكسر بشكل منفصل، لكل منفذ.', 'Sprechi e rotture sono seguiti separatamente, per punto vendita.'),
+          t('Food, drinks and inventory (glassware, plates, linen), waste and breakage, each per outlet.', 'Speisen, Getränke und Inventar (Gläser, Teller, Wäsche), Abfall und Bruch, jeweils pro Outlet.', 'الأطعمة والمشروبات والمستلزمات (الأكواب والأطباق والبياضات)، والهدر والكسر، لكل منفذ.', 'Cibo, bevande e inventario (bicchieri, piatti, biancheria), sprechi e rotture, per punto vendita.'),
           t('Expired is its own reason, so food that passed its date shows apart from spoilage.', 'Abgelaufen ist ein eigener Grund, so erscheint Ware nach dem Datum getrennt von Verderb.', '«منتهي الصلاحية» سبب مستقل، فيظهر الطعام الذي تجاوز تاريخه بمعزل عن التلف.', 'Scaduto è un motivo a sé, così il cibo oltre la data si vede separato dal deterioramento.'),
           t('Late entries are marked, and a correction is added without overwriting the original.', 'Späte Einträge werden markiert, und eine Korrektur wird ergänzt, ohne das Original zu überschreiben.', 'تُعلَّم الإدخالات المتأخرة، ويُضاف التصحيح دون استبدال الأصل.', 'Le voci tardive sono segnate, e una correzione si aggiunge senza sovrascrivere l’originale.'),
         ],

@@ -20,6 +20,8 @@ const en = {
     faq: 'Frequently Asked Questions →',
     faqShort: 'FAQ',
     sustainability: 'Sustainability',
+    // the row of the other main pages at the foot of each (29 Nov 2026, the owner: visitors should want to read on and open the other pages)
+    explore: 'Keep exploring',
     report: 'Free report',
     menu: 'Menu',
     close: 'Close menu',
@@ -35,8 +37,10 @@ const en = {
     comingSoon: 'Coming soon',
   },
   hero: {
-    title: 'Know what your hotel lost last night. And what to buy next week.',
-    sub: 'Every night Tyll updates your stock from sales, deliveries and waste, builds the order and sends routine orders itself. Then it checks bills and invoices.',
+    title: 'Money leaves the kitchen before anyone sees it.',
+    // who Tyll is for, above the headline (28 Nov 2026, the owner: all of hospitality, not hotels only)
+    for: 'For cafés, restaurants, fast food, hotels and chains.',
+    sub: 'Most of it never shows up in a report. Tyll finds it every night, so you can stop it.',
     try: 'Try the demo →',
     watch: 'Watch it work →',
     // Shown on phones under Watch it work (24 Nov 2026, the owner): Tyll is desktop only for now
@@ -52,16 +56,32 @@ const en = {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
     pilot: { more: 'Why food waste matters →' },
     founder: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich, 45 to 60 minutes every night. What leaks never shows in a total. That became Tyll.', link: 'Read the whole story →' },
-    investors: { title: 'Investor enquiries', text: 'We are building Tyll in Berlin, with hotels in Berlin and Zürich. If you invest in hospitality or food-waste software, we would like to hear from you.', name: 'Name', email: 'Email', firm: 'Firm or fund', message: 'Message', required: 'required', send: 'Send enquiry', sending: 'Sending…', thanks: 'Thank you. We’ll reply within two working days.', errName: 'Please enter your name.', errEmail: 'Please enter your email address.', errEmailBad: 'Please enter a valid email address, for example name@fund.com.', failed: 'That did not send. Please try again, or email us at', subject: 'Investor enquiry' },
+    investors: { title: 'Investor enquiries', text: 'We are building Tyll in Berlin, where it is live in cafés, and we are talking with hotel groups. If you invest in hospitality or food-waste software, we would like to hear from you.', name: 'Name', email: 'Email', firm: 'Firm or fund', message: 'Message', required: 'required', send: 'Send enquiry', sending: 'Sending…', thanks: 'Thank you. We’ll reply within two working days.', errName: 'Please enter your name.', errEmail: 'Please enter your email address.', errEmailBad: 'Please enter a valid email address, for example name@fund.com.', failed: 'That did not send. Please try again, or email us at', subject: 'Investor enquiry' },
+    reel: {
+      // The homepage reel (28 Nov 2026): the hotel film as a video, one Tyll card per scene with the demo's own figures
+      cards: [
+        { title: 'Morning brief · 07:00', figure: '€11,228', unit: 'lost in the last 30 days', note: 'Yesterday: €52. Saved so far: €4,634.', next: 'Three things to do today' },
+        { title: 'Stock levels', figure: '€159', unit: 'at risk before lunch tomorrow', note: 'Wagyu beef mince runs short at Mercado', next: 'Order today' },
+        { title: 'Flagged transactions', figure: '€321', unit: 'not accounted for', note: 'Coca-Cola: 238 cans in 30 days, an estimate', next: 'Assign it to the bar manager' },
+        { title: 'Automatic ordering', figure: '06:00', unit: 'today’s order, placed by itself', note: '36 items, worked out from real use', next: 'Nothing to approve: it stayed within your limits' },
+      ],
+      nextLabel: 'Next step',
+      example: 'Example figures from the demo hotel',
+      pause: 'Pause the film',
+      play: 'Play the film',
+      scene: 'Go to {name}',
+    },
     tour: {
-      title: 'Three places your hotel loses money.',
-      text: 'Tyll reads the systems you already use and gives your team a clear answer.',
+      title: 'Three places you lose money.',
+      text: 'Tyll checks all three every night and puts what it finds in one brief at 7 AM.',
       scene: 'A grand hotel, at first only a drawing surrounded by loose invoices, a storeroom in disorder and too much stock outside. Tyll deals with each problem in turn, each part of the building is completed, and the finished hotel opens in the evening with guests coming and going.',
       play: 'Play',
       pause: 'Pause',
       see: ['See stock and waste', 'See purchasing', 'See reconciliation'],
       before: 'The problem',
       after: 'With Tyll',
+      // The film's last screen: the free pilot, the strongest reason to book (28 Nov 2026)
+      offer: 'Free 30 day pilot on your own data. No savings found, nothing to pay.',
       stepOf: 'Step {n} of {t}',
       links: { report: 'See how the free purchasing report works', integrations: 'See the integrations we support' },
       zones: { store: 'Storeroom', bar: 'Bar' },
@@ -79,11 +99,13 @@ const en = {
       heading: 'Why it matters, in three numbers.',
       source: 'Source',
       step: 'Number {n} of 3',
+      // one footnote in place of a hedge on each card (28 Nov 2026)
+      note: '18% and 7× are industry research, not Tyll results. €1,150 was measured in a Tyll pilot.',
       cards: [
         {
           figure: '18%',
           title: 'of everything a kitchen buys is thrown away.',
-          text: 'Across food service, not a Tyll result. Tyll shows where yours goes.',
+          text: 'Across food service. Tyll shows where yours goes.',
           sourceName: 'WRAP, UK Food Waste and Food Surplus Key Facts, July 2025',
           sourceUrl: 'https://www.wrap.ngo/sites/default/files/2025-06/WRAP-UK-Food-Waste-and-Food-Surplus-Key-Facts-July-2025-v5.pdf',
           label: '',
@@ -91,7 +113,7 @@ const en = {
         {
           figure: '7×',
           title: 'return for every euro hotels invested in cutting kitchen waste.',
-          text: 'Independent research across 42 hotels, not a Tyll result. Tyll helps you capture it.',
+          text: 'Across 42 hotels. Tyll helps you capture it.',
           sourceName: 'WRI and WRAP for Champions 12.3, 2018',
           sourceUrl: 'https://champions123.org/the-business-case-for-reducing-food-loss-and-waste-hotels/',
           label: '',
@@ -115,11 +137,11 @@ const en = {
       soon: 'In development: Events and Staffing, Rooms and Guest Experience, Sales and Performance, Tyll Flow and the staff view.',
     },
     works: {
-      title: 'Built for the systems hotels run',
+      title: 'Works with the systems you already run',
       text: 'We start from a sales export. Direct connections are on the way.',
       note: 'Don’t see yours? We also work with data exports.',
     },
-    invite: { title: 'See it on your hotel.' },
+    invite: { title: 'See it on your own numbers.' },
     report: {
       ask: 'Not ready for a call?',
       title: 'Get a free purchasing report.',
@@ -149,13 +171,21 @@ const en = {
   teaser: { steps: ['Book a call', 'Free purchasing report', 'We read your POS', 'Your morning brief'], link: 'See how it works →' },
   // The How it works page (9 Nov 2026)
   howPage: {
-    story: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich: 45 to 60 minutes every night, comparing totals. What leaks never shows in a total. That became Tyll. Today Tyll is live in hotels in Berlin and Zürich.' },
+    story: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich: 45 to 60 minutes every night, comparing totals. What leaks never shows in a total. That became Tyll. Today Tyll is live in cafés in Berlin, and hotels are next.' },
     eyebrow: 'How it works',
-    title: 'Four steps. Then every morning you see what your hotel lost.',
+    title: 'Four steps. Then every morning you see what you lost.',
     // The page's own heading (round 5); `title` stays the homepage teaser's heading
     h1: 'From one call to your first morning brief.',
     sub: 'Read only. Nothing to install. Nothing to replace.',
-    steps: <[string, string][]>[['Book a 15 minute call', 'We look at your outlets together and check that Tyll fits.'], ['Free purchasing report', 'Send one month of POS sales, get a report within 48 hours.'], ['We read your POS', 'Tyll reads last night’s sales from the system you already use.'], ['Your morning brief', 'Every morning at 7 AM, by email to the managers who choose it: yesterday’s loss split into waste, breakage and drinks not billed, yesterday’s revenue and guests, flagged bills still open, the three things to do today, and the last 30 days, lost against saved. Free for 30 days.']],
+    // When each step happens, under its name at the top of How it works (28 Nov 2026)
+    when: <[string, string, string, string]>['15 minutes', 'Within 48 hours', 'Read only, every night', 'Every morning at 7 AM'],
+    // The phone at the top: the morning brief arriving by email at 07:00 (Tyll has no phone app; the brief is an email)
+    phone: { day: 'Tuesday', app: 'Email', from: 'Tyll', things: '3 things to do today', example: 'Example from the demo hotel' },
+    steps: <[string, string][]>[['Book a 15 minute call', 'We look at your outlets together and check that Tyll fits.'], ['Free purchasing report', 'Send one month of POS sales, get a report within 48 hours.'], ['We read your POS', 'Tyll reads last night’s sales from the system you already use.'], ['Your morning brief', 'Every morning at 7 AM, by email to the managers who choose it. Free for 30 days.']],
+    // the morning brief as three points under its one line (28 Nov 2026)
+    briefList: <[string, string, string]>['Yesterday’s loss, split into waste, breakage and drinks not billed', 'Revenue, guests and the flagged bills still open', 'The three things to do today, and the last 30 days, lost against saved'],
+    // the words on the step pictures: the calendar, the report, the inbox (28 Nov 2026)
+    shot: { booked: 'Booked', video: 'Video call', period: 'One month of POS sales', order: 'What to order', missing: 'Where stock goes missing', water: 'Still water: 218 left, runs out in 2 days', inbox: 'Inbox' },
     call: { title: 'Tyll intro · 15 min', day: 'Tuesday', slots: ['09:30', '11:00', '14:30'] },
     readOnly: 'Read only',
     strip: ['Read only', 'Nothing to replace', 'No fee unless the pilot finds real money'],
@@ -178,6 +208,12 @@ const en = {
   },
   solutionPage: {
     seeTitle: 'What you are about to see',
+    // the film's full screen button (28 Nov 2026)
+    full: 'Watch full screen',
+    // the two cards under the film: how it is today, how it is with Tyll (28 Nov 2026)
+    without: 'Without Tyll',
+    with: 'With Tyll',
+    compareTitle: 'What changes with Tyll',
     demoEnglish: '',
     breadcrumb: 'Solutions',
     tryHere: 'Try this in the demo →',
@@ -208,7 +244,7 @@ const en = {
         ['Several hotels', 'A group view, each hotel in its own currency.'],
       ],
     },
-    indexTitle: 'Where is your hotel losing money?',
+    indexTitle: 'Where are you losing money?',
     step: 'Step',
     pause: 'Pause the walkthrough',
     play: 'Play the walkthrough',
@@ -247,7 +283,7 @@ const en = {
   },
   faq: {
     title: 'Frequently asked questions',
-    intro: 'Short answers to the questions hotel teams ask us most.',
+    intro: 'Short answers to the questions hospitality teams ask us most.',
     more: 'Have another question?',
     moreText: 'A 15 minute call, no commitment. We reply within 24 hours.',
     call: 'Book a call →',
@@ -350,9 +386,9 @@ const en = {
     legalDescription: 'Legal notice for the Tyll website: who runs it, how to reach us, who is responsible for the content, and the legal details required for a German website.',
     privacyTitle: 'Privacy policy | Tyll',
     privacyDescription: 'How the Tyll website handles personal data: what is collected when you visit, book a call or send a form, which cookies are used, and your rights over it.',
-    homeTitle: 'Tyll | Hotel Stock, Purchasing and Loss Control',
+    homeTitle: 'Tyll | Find the money that leaves your kitchen',
     homeDescription:
-      'Tyll tells hotels what to order before stock runs out, builds and sends the orders, and shows every morning what was lost in waste, bills and invoices.',
+      'Money leaves the kitchen before anyone sees it. Tyll checks orders, deliveries, stock and sales every night and shows what went missing and what to order next.',
   },
 };
 
