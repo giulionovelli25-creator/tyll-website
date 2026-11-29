@@ -38,9 +38,11 @@ const en = {
   },
   hero: {
     title: 'Money leaves the kitchen before anyone sees it.',
-    // who Tyll is for, above the headline (28 Nov 2026, the owner: all of hospitality, not hotels only)
-    for: 'For cafés, restaurants, fast food, hotels and chains.',
-    sub: 'Most of it never shows up in a report. Tyll finds it every night, so you can stop it.',
+    // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
+    // link down to the first chapter
+    for: 'Stock and purchasing for hotels and restaurants',
+    sub: 'Tyll checks what you bought, stocked and sold every night, and tells you what went missing and what to order next.',
+    how: 'See how it works',
     try: 'Try the demo →',
     watch: 'Watch it work →',
     // Shown on phones under Watch it work (24 Nov 2026, the owner): Tyll is desktop only for now

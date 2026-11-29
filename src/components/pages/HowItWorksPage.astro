@@ -156,22 +156,18 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
 </Base>
 
 <script>
-  // Laptops and larger: each step's picture is drawn small enough (never under 55%) that the whole step, its words and
-  // its picture, fits one screen under the header. Measured at full size, again on resize and once the fonts are in.
+  // Laptops and larger: no step's picture is taller than 520 px (29 Nov 2026, Pavel); a taller one is drawn smaller as a
+  // whole, never cropped. Measured at full size, again on resize and once the fonts are in.
   const wide = matchMedia('(min-width: 861px)');
+  const MAX = 520;
   const fit = () => {
-    const room = innerHeight - (document.getElementById('site-header')?.offsetHeight ?? 72);
     document.querySelectorAll<HTMLElement>('[data-steps] .step').forEach((step) => {
       const shot = step.querySelector<HTMLElement>('.shot')!;
       shot.style.zoom = '';
       if (!wide.matches) return;
-      const cs = getComputedStyle(step);
-      const head = step.querySelector<HTMLElement>('.step__head')!.offsetHeight;
-      const gap = parseFloat(getComputedStyle(step.querySelector('.step__shot')!).marginTop);
-      // (4 px spare, for rounding under zoom)
-      const left = room - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - head - gap - 4;
-      const z = Math.min(1, Math.max(0.55, left / shot.offsetHeight));
-      if (z < 1) shot.style.zoom = z.toFixed(3);
+      // measured exactly and rounded down, with a pixel spare, so the picture never ends a fraction over the cap
+      const z = Math.min(1, Math.floor(((MAX - 1) / shot.getBoundingClientRect().height) * 1000) / 1000);
+      if (z < 1) shot.style.zoom = String(z);
     });
   };
   fit();
@@ -619,9 +615,11 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     list-style: none;
   }
 
+  /* 29 Nov 2026 (Pavel): 64 px above and below each step, 32 px between its heading row and its picture, no step forced
+     to a full screen, and no picture taller than 520 px (the script below scales a taller one down) */
   .step {
     scroll-margin-top: var(--header-h);
-    padding-block: clamp(4rem, 2.5rem + 4.5vw, 7.5rem);
+    padding-block: 64px;
   }
 
   .step + .step {
@@ -705,23 +703,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
   }
 
   .step__shot {
-    margin-top: clamp(2.75rem, 2rem + 2.5vw, 4.5rem);
-  }
-
-  /* Laptops and larger: each step is one screen under the header, its words at the top and its picture drawn small
-     enough to fit the rest (the script below scales it; 28 Nov 2026, the owner: the pictures should fit a full screen) */
-  @media (min-width: 861px) {
-    .step {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: calc(100svh - var(--header-h));
-      padding-block: clamp(1.75rem, 4.5svh, 3.5rem);
-    }
-
-    .step__shot {
-      margin-top: clamp(1.5rem, 4svh, 3rem);
-    }
+    margin-top: 32px;
   }
 
 

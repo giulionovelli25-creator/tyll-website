@@ -61,13 +61,13 @@ for (const lang of locales)
     const rtl = lang === 'ar';
     const edge = (sel: string) => page.locator(sel).first().evaluate((e, r) => (r ? e.getBoundingClientRect().right : e.getBoundingClientRect().left), rtl);
     const footer = await edge('.footer__brand');
-    expect(Math.abs((await edge('.next__card')) - footer), `.next__card at ${width(info)}`).toBeLessThanOrEqual(1);
-    // the two sister pages, then the Solutions page; all before the closing band
-    const cards = page.locator('.next__card');
+    expect(Math.abs((await edge('.rcard')) - footer), `.rcard at ${width(info)}`).toBeLessThanOrEqual(1);
+    // the two sister pages, then the Solutions page; all before the close (solution template, 29 Nov 2026)
+    const cards = page.locator('.rcard');
     await expect(cards).toHaveCount(3);
     expect(await cards.nth(0).getAttribute('href')).toBe(pages.takes[lang]);
     expect(await cards.nth(2).getAttribute('href')).toBe(pages.solutions[lang]);
-    expect(await page.evaluate(() => document.querySelector('.next')!.getBoundingClientRect().top < document.querySelector('.cb')!.getBoundingClientRect().top)).toBe(true);
+    expect(await page.evaluate(() => document.querySelector('.rel')!.getBoundingClientRect().top < document.querySelector('.cta')!.getBoundingClientRect().top)).toBe(true);
     for (const a of await page.locator('.footer__follow a').all()) {
       const off = await a.evaluate((link) => {
         const c = link.getBoundingClientRect();
@@ -293,10 +293,17 @@ for (const lang of locales)
     await page.goto(pages.home[lang]);
     const d = dict[lang];
     const hero = page.locator('[data-hero]');
-    // only the headline, its line and one button (29 Nov 2026, last: "simple with text")
+    // the label, the headline, its line, Book a demo, the way down and the free pilot (29 Nov 2026, the homepage brief)
     expect(d.hero.title).not.toMatch(/hotel|Hotel|فندق/);
-    await expect(hero.locator('h1, p, a')).toHaveCount(3);
+    await expect(hero.locator('.hero__label')).toHaveText(d.hero.for);
+    await expect(hero.locator('h1')).toHaveText(d.hero.title);
+    await expect(hero.locator('a')).toHaveCount(2);
+    await expect(hero.locator('.hero__how')).toHaveAttribute('href', '#chapter-stock');
+    await expect(hero.locator('.hero__offer')).toHaveText(d.home.tour.offer);
     const img = hero.locator('.hero__photo img');
+    // the first image the page needs: loaded at once, at high priority
+    await expect(img).toHaveAttribute('fetchpriority', 'high');
+    await expect(img).toHaveAttribute('loading', 'eager');
     await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
     const src = await img.evaluate((i: HTMLImageElement) => i.currentSrc);
     expect(src).toMatch(width(info) / height(info) < 0.9 ? /kitchen-portrait/ : /kitchen-(1280|1920)/);
@@ -574,22 +581,30 @@ for (const lang of locales)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     });
 
-    test('on laptops and larger each step, its words and its whole picture, fits one screen under the header', async ({ page }, info) => {
-      test.skip(width(info) < 861, 'phones and tablets scroll through each step');
+    test('the steps are compact: 64 px around each, 32 px before its picture, no picture taller than 520 px', async ({ page }, info) => {
+      // 29 Nov 2026 (Pavel): the section was about 3,300 px for four steps
+      test.skip(width(info) < 861, 'the 520 px cap is for laptops and larger');
       await page.goto(pages.how[lang]);
       await page.evaluate(() => document.fonts.ready);
-      const r = await page.evaluate(() => {
-        const room = innerHeight - document.getElementById('site-header')!.offsetHeight;
-        return [...document.querySelectorAll<HTMLElement>('.step')].map((s) => {
-          const top = s.querySelector('.step__head')!.getBoundingClientRect().top;
-          const bottom = s.querySelector('.shot')!.getBoundingClientRect().bottom;
-          return { room, step: s.getBoundingClientRect().height, content: bottom - top };
-        });
-      });
+      const r = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>('.step')].map((s) => {
+          const cs = getComputedStyle(s);
+          return {
+            pad: [cs.paddingTop, cs.paddingBottom],
+            min: cs.minHeight,
+            gap: getComputedStyle(s.querySelector('.step__shot')!).marginTop,
+            shot: s.querySelector('.shot')!.getBoundingClientRect().height,
+          };
+        }),
+      );
       for (const x of r) {
-        expect(x.step).toBeLessThanOrEqual(x.room + 1);
-        expect(x.content).toBeLessThanOrEqual(x.room);
+        expect(x.pad).toEqual(['64px', '64px']);
+        expect(x.gap).toBe('32px');
+        expect(['0px', 'auto']).toContain(x.min);
+        expect(x.shot).toBeLessThanOrEqual(521);
       }
+      const total = await page.locator('[data-steps]').evaluate((e) => e.getBoundingClientRect().height);
+      expect(total).toBeLessThan(3100);
     });
 
     test.describe('reduced motion', () => {
@@ -630,79 +645,14 @@ for (const lang of locales)
 // 28 Nov 2026 (the owner rated every solution page): each says in plain words how it is without Tyll and with Tyll,
 // offers the free pilot right under Book a demo, keeps at most three short points before its rows, and no longer ends
 // on a block that only repeats the problem (the Waste page keeps its sourced 18%)
-for (const lang of locales)
-  test(`solution pages: without and with Tyll, the free pilot, no repeated problem (${lang})`, async ({ page }, info) => {
-    test.skip(!once(info), 'content check, once at 1440');
-    for (const key of solutionKeys) {
-      const s = solutions[key];
-      await page.goto(pages[key][lang]);
-      await expect(page.locator('.sol__offer')).toHaveText(dict[lang].home.tour.offer);
-      const cols = page.locator('.cmp__col');
-      await expect(cols).toHaveCount(2);
-      await expect(cols.nth(0).locator('li')).toHaveText(s.compare.without.map((l) => l[lang]));
-      await expect(cols.nth(1).locator('li')).toHaveText(s.compare.with.map((l) => l[lang]));
-      await expect(page.locator('.proof__ask')).toHaveCount(0);
-      // below the first screen: two plain sections in the site's style, no photograph, no coloured icon squares, and
-      // the way to the demo beside Book a demo (the owner, the same day: "too much information", "messy")
-      await expect(page.locator('.sol__rest .blk')).toHaveCount(2);
-      await expect(page.locator('.sol__rest picture, .sol__rest img, .xrow__icon')).toHaveCount(0);
-      if (demoRoutes[key]) await expect(page.locator('.sol__actions .sol__trylink')).toHaveCount(1);
-      // one figure card with the demo hotel's own number, marked as an example, and a way to watch the film full size
-      await expect(page.locator('.fig__figure')).toHaveText(s.detail.figure[lang]);
-      await expect(page.locator('.fig__rows > div')).toHaveCount(s.detail.rows.length);
-      await expect(page.locator('.fig__note')).toHaveText(dict[lang].home.reel.example);
-      await expect(page.locator('.film__full')).toBeVisible();
-      await expect(page.locator('.proof')).toHaveCount(key === 'waste' ? 1 : 0);
-      for (const g of s.more) expect(g.points.length, key).toBeLessThanOrEqual(3);
-      // the headline speaks to someone who has not bought Tyll yet
-      expect(s.headline[lang]).not.toMatch(/Tyll/);
-    }
-  });
-
-// 28 Nov 2026 (the owner: "What changes with Tyll" on white was "a bit blank and boring"): it is a night band with the
-// silver wave; as it comes into view the old way is struck through, the new way rises in with a drawn tick and the demo
-// hotel's figure counts up to its real value; under reduced motion it simply shows finished
-for (const lang of locales)
-  test.describe(`what changes with Tyll comes alive (${lang})`, () => {
-    test('struck through, ticked, counted up, on deep teal', async ({ page }, info) => {
-      test.skip(width(info) !== 1440 && width(info) !== 390, 'desktop and phone');
-      const key = 'deliveries';
-      await page.goto(pages[key][lang]);
-      const band = page.locator('[data-cmp]');
-      await expect(band).toHaveAttribute('data-dark', '');
-      await expect(band.locator('svg.wave')).toHaveCount(1);
-      // on the deep teal (indigo until 29 Nov 2026), so it stands apart from the black closing band
-      expect(await band.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(11, 52, 49)');
-      await expect(band).toHaveClass(/is-armed/);
-      await expect(band).not.toHaveClass(/is-live/);
-      expect(await band.locator('.cmp__col--with li').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('0');
-      await band.scrollIntoViewIfNeeded();
-      await expect(band).toHaveClass(/is-live/);
-      await expect(band.locator('.cmp__tick')).toHaveCount(solutions[key].compare.with.length);
-      await expect.poll(() => band.locator('[data-count]').textContent(), { timeout: 4000 }).toBe(solutions[key].detail.figure[lang]);
-      await expect.poll(() => band.locator('.cmp__col--with li').last().evaluate((e) => getComputedStyle(e).opacity), { timeout: 4000 }).toBe('1');
-      expect(await band.locator('.cmp__strike').first().evaluate((e) => getComputedStyle(e).backgroundSize)).toBe('100% 1.5px');
-      // the card keeps dark words on its white ground
-      const ink = await band.locator('.fig__label').evaluate((e) => getComputedStyle(e).color);
-      expect(ink).not.toBe('rgb(255, 255, 255)');
-    });
-
-    test.describe('reduced motion', () => {
-      test.use({ reducedMotion: 'reduce' });
-      test('shows finished at once', async ({ page }) => {
-        await page.goto(pages.finance[lang]);
-        const band = page.locator('[data-cmp]');
-        await expect(band).not.toHaveClass(/is-armed/);
-        expect(await band.locator('.cmp__col--with li').first().evaluate((e) => getComputedStyle(e).opacity)).toBe('1');
-        await expect(band.locator('[data-count]')).toHaveText(solutions.finance.detail.figure[lang]);
-      });
-    });
-  });
+// (29 Nov 2026) The previous solution page's tests (without and with Tyll as columns, the figure counting up, on deep
+// teal) were replaced by the solution template's in tests/site.spec.ts.
 
 for (const lang of locales)
   test(`closing band: own numbers, the free pilot, Book a demo and the live demo (${lang})`, async ({ page }) => {
     const d = dict[lang];
-    for (const p of [pages.finance[lang], pages.solutions[lang]]) {
+    // the solution pages have the template's own close since 29 Nov 2026 (tests/site.spec.ts); the Solutions page keeps this band
+    for (const p of [pages.solutions[lang]]) {
       await page.goto(p);
       const band = page.locator('.cb');
       await expect(band.locator('.cb__title')).toHaveText(d.home.invite.title);

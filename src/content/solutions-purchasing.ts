@@ -34,12 +34,12 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
       without: [
         t('Orders are guessed from memory and habit.', 'Bestellungen werden aus Erinnerung und Gewohnheit geschätzt.', 'تُخمَّن الطلبات من الذاكرة والعادة.', 'Gli ordini si indovinano a memoria e per abitudine.'),
         t('Too much spoils, too little runs out.', 'Zu viel verdirbt, zu wenig geht aus.', 'الكثير يفسد، والقليل ينفد.', 'Il troppo si guasta, il troppo poco finisce.'),
-        t('A late supplier is noticed when the shelf is empty.', 'Ein verspäteter Lieferant fällt erst bei leerem Regal auf.', 'لا يُلاحَظ تأخر المورّد إلا حين يفرغ الرف.', 'Un fornitore in ritardo si nota a scaffale vuoto.'),
+        t("Late deliveries show as empty shelves.", "Späte Lieferungen zeigen sich am leeren Regal.", "يظهر التأخير حين يفرغ الرف.", "I ritardi si vedono a scaffale vuoto."),
       ],
       with: [
-        t('One order, built from bookings, events and real use.', 'Eine Bestellung aus Reservierungen, Events und echtem Verbrauch.', 'طلب واحد مبني على الحجوزات والفعاليات والاستهلاك الفعلي.', 'Un solo ordine, da prenotazioni, eventi e consumi reali.'),
-        t('Each item with its order-by date and cost.', 'Jeder Artikel mit Bestellfrist und Kosten.', 'كل صنف مع موعد طلبه وتكلفته.', 'Ogni articolo con la data entro cui ordinarlo e il costo.'),
-        t('Deliveries at risk show before they are late.', 'Gefährdete Lieferungen zeigen sich, bevor sie zu spät sind.', 'التوريدات المعرّضة للتأخير تظهر قبل أن تتأخر.', 'Le consegne a rischio emergono prima del ritardo.'),
+        t("One order from bookings, events and real use.", "Eine Bestellung aus Reservierungen, Events und Verbrauch.", "طلب واحد من الحجوزات والفعاليات والاستهلاك الفعلي.", "Un ordine da prenotazioni, eventi e consumi reali."),
+        t("Each item with its order-by date.", "Jeder Artikel mit Bestellfrist.", "كل صنف مع موعد طلبه.", "Ogni articolo con la sua data d’ordine."),
+        t("Late deliveries show in advance.", "Verspätungen zeigen sich vorher.", "يظهر التأخير مسبقًا.", "I ritardi si vedono in anticipo."),
       ],
     },
     see: [
@@ -131,14 +131,14 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     },
     compare: {
       without: [
-        t('Someone writes the orders by hand every morning.', 'Jemand schreibt jeden Morgen die Bestellungen von Hand.', 'يكتب أحدهم الطلبات يدويًا كل صباح.', 'Qualcuno scrive gli ordini a mano ogni mattina.'),
-        t('Every supplier gets a call, an email or a message.', 'Jeder Lieferant bekommt einen Anruf, eine E-Mail oder eine Nachricht.', 'كل مورّد يتلقى اتصالًا أو بريدًا أو رسالة.', 'Ogni fornitore riceve una chiamata, un’email o un messaggio.'),
-        t('Big orders go out with nobody checking them.', 'Große Bestellungen gehen raus, ohne dass jemand prüft.', 'تُرسل الطلبات الكبيرة دون أن يراجعها أحد.', 'Gli ordini grandi partono senza che nessuno li controlli.'),
+        t("Orders written by hand every morning.", "Jeden Morgen Bestellungen von Hand.", "طلبات تُكتب يدويًا كل صباح.", "Ordini scritti a mano ogni mattina."),
+        t("A call or message to every supplier.", "Ein Anruf oder eine Nachricht an jeden Lieferanten.", "اتصال أو رسالة لكل مورّد.", "Una chiamata o un messaggio a ogni fornitore."),
+        t("Big orders go out unchecked.", "Große Bestellungen gehen ungeprüft raus.", "تُرسل الطلبات الكبيرة دون مراجعة.", "Gli ordini grandi partono senza controllo."),
       ],
       with: [
-        t('Routine orders go out at 06:00, one per supplier.', 'Routinebestellungen gehen um 06:00 raus, eine pro Lieferant.', 'تُرسل الطلبات الروتينية الساعة 06:00، طلب لكل مورّد.', 'Gli ordini di routine partono alle 06:00, uno per fornitore.'),
-        t('Anything above your limits waits for a manager.', 'Alles über Ihren Grenzen wartet auf eine Führungskraft.', 'ما يتجاوز حدودك ينتظر المدير.', 'Tutto ciò che supera i tuoi limiti aspetta un responsabile.'),
-        t('Each supplier gets it their way: email or WhatsApp.', 'Jeder Lieferant bekommt sie auf seinem Weg: E-Mail oder WhatsApp.', 'يتلقاها كل مورّد بطريقته: البريد الإلكتروني أو واتساب.', 'Ogni fornitore lo riceve a modo suo: email o WhatsApp.'),
+        t("Routine orders go out at 06:00.", "Routinebestellungen gehen um 06:00 raus.", "تُرسل الطلبات الروتينية الساعة 06:00.", "Gli ordini di routine partono alle 06:00."),
+        t("Above your limits, a manager approves.", "Über Ihren Grenzen gibt eine Führungskraft frei.", "ما يتجاوز حدودك يوافق عليه المدير.", "Oltre i tuoi limiti, approva un responsabile."),
+        t("Each supplier by email or WhatsApp.", "Jeder Lieferant per E-Mail oder WhatsApp.", "كل مورّد بالبريد أو واتساب.", "Ogni fornitore via email o WhatsApp."),
       ],
     },
     see: [
@@ -238,9 +238,9 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
         t('Money suppliers owe back is never chased.', 'Geld, das Lieferanten schulden, wird nie eingefordert.', 'المال الذي يدين به المورّدون لا يُطالَب به أبدًا.', 'I soldi che i fornitori devono non si chiedono mai.'),
       ],
       with: [
-        t('Photograph the note. Tyll sets it against the order.', 'Lieferschein fotografieren. Tyll gleicht ihn mit der Bestellung ab.', 'صوّر الإشعار. يقارنه Tyll بالطلب.', 'Fotografa la bolla. Tyll la confronta con l’ordine.'),
+        t("Each note checked against the order.", "Jeder Lieferschein gegen die Bestellung geprüft.", "كل إشعار يُقارَن بالطلب.", "Ogni bolla confrontata con l’ordine."),
         t('Every difference in units and money.', 'Jede Abweichung in Mengen und Geld.', 'كل فرق بالوحدات وبالمال.', 'Ogni differenza in unità e in denaro.'),
-        t('Credit requests sent to the supplier, and chased.', 'Gutschriftsanfragen an den Lieferanten, und nachgefasst.', 'طلبات الإشعار الدائن تُرسل إلى المورّد وتُتابَع.', 'Richieste di nota di credito inviate al fornitore, e sollecitate.'),
+        t("Credit requests sent and chased.", "Gutschriftsanfragen gesendet und nachgefasst.", "طلبات الإشعار الدائن تُرسل وتُتابَع.", "Note di credito richieste e sollecitate."),
       ],
     },
     see: [

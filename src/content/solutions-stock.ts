@@ -160,12 +160,12 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
       without: [
         t('Use-by dates sit on labels nobody checks.', 'Verbrauchsdaten stehen auf Etiketten, die niemand prüft.', 'تواريخ الصلاحية على ملصقات لا يراجعها أحد.', 'Le scadenze stanno su etichette che nessuno controlla.'),
         t('Food is found expired, then thrown away.', 'Ware wird abgelaufen gefunden und weggeworfen.', 'يُكتشف الطعام منتهي الصلاحية ثم يُرمى.', 'Il cibo si trova scaduto, poi si butta.'),
-        t('The loss shows at month end, if at all.', 'Der Verlust zeigt sich am Monatsende, wenn überhaupt.', 'تظهر الخسارة في نهاية الشهر، إن ظهرت.', 'La perdita emerge a fine mese, se emerge.'),
+        t("The loss shows at month end.", "Der Verlust zeigt sich am Monatsende.", "تظهر الخسارة في نهاية الشهر.", "La perdita emerge a fine mese."),
       ],
       with: [
         t('Every batch with its use-by date.', 'Jede Charge mit ihrem Verbrauchsdatum.', 'كل دفعة مع تاريخ انتهاء صلاحيتها.', 'Ogni lotto con la sua data di scadenza.'),
-        t('What normal use won’t finish in time, with its value.', 'Was der normale Verbrauch nicht rechtzeitig schafft, mit seinem Wert.', 'ما لن يُستهلك في الوقت المعتاد، مع قيمته.', 'Ciò che il consumo normale non finirà in tempo, con il suo valore.'),
-        t('What to do with it first, like tonight’s special.', 'Was zuerst damit zu tun ist, etwa das Tagesgericht heute Abend.', 'ما يجب فعله به أولًا، مثل طبق الليلة الخاص.', 'Cosa farne prima, come il piatto speciale di stasera.'),
+        t("What won’t be used in time.", "Was nicht rechtzeitig verbraucht wird.", "ما لن يُستهلك في الوقت.", "Ciò che non si userà in tempo."),
+        t("Use it first, like tonight’s special.", "Zuerst verbrauchen, etwa als Tagesgericht.", "استخدمه أولًا، كطبق الليلة الخاص.", "Usalo prima, come piatto del giorno."),
       ],
     },
     see: [
@@ -238,12 +238,12 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
       without: [
         t('Food goes in the bin without a record.', 'Essen landet ohne Eintrag im Müll.', 'يذهب الطعام إلى سلة المهملات دون تسجيل.', 'Il cibo finisce nel bidone senza essere registrato.'),
         t('Breakage is found at the next count.', 'Bruch fällt erst bei der nächsten Inventur auf.', 'يُكتشف الكسر عند الجرد التالي.', 'Le rotture emergono all’inventario successivo.'),
-        t('Nobody can say what was thrown away, or why.', 'Niemand kann sagen, was weggeworfen wurde, oder warum.', 'لا أحد يستطيع أن يقول ما رُمي، أو لماذا.', 'Nessuno sa dire cosa è stato buttato, né perché.'),
+        t("Nobody knows what was binned, or why.", "Niemand weiß, was weggeworfen wurde, oder warum.", "لا أحد يعرف ما رُمي أو لماذا.", "Nessuno sa cosa si butta, né perché."),
       ],
       with: [
         t('Two taps: the item, then the amount.', 'Zwei Fingertipps: der Artikel, dann die Menge.', 'نقرتان: الصنف ثم الكمية.', 'Due tocchi: l’articolo, poi la quantità.'),
         t('Each entry with its cost, per outlet.', 'Jeder Eintrag mit seinen Kosten, pro Outlet.', 'كل إدخال مع تكلفته، لكل منفذ.', 'Ogni voce con il suo costo, per punto vendita.'),
-        t('Reasons and a 30 day trend show where it comes from.', 'Gründe und ein 30-Tage-Verlauf zeigen, woher er kommt.', 'الأسباب واتجاه 30 يومًا تُظهر مصدره.', 'Motivi e andamento a 30 giorni mostrano da dove viene.'),
+        t("Reasons and a 30 day trend.", "Gründe und ein 30-Tage-Verlauf.", "الأسباب واتجاه 30 يومًا.", "Motivi e andamento a 30 giorni."),
       ],
     },
     see: [

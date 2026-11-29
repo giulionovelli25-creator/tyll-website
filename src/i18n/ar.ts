@@ -37,9 +37,11 @@ const ar: Dict = {
   },
   hero: {
     title: 'المال يغادر المطبخ قبل أن يراه أحد.',
-    // who Tyll is for, above the headline (28 Nov 2026, the owner: all of hospitality, not hotels only)
-    for: 'للمقاهي والمطاعم والوجبات السريعة والفنادق والسلاسل.',
-    sub: 'معظمه لا يظهر في أي تقرير. يجده Tyll كل ليلة، لتتمكن من إيقافه.',
+    // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
+    // link down to the first chapter
+    for: 'المخزون والمشتريات للفنادق والمطاعم',
+    sub: 'يفحص Tyll كل ليلة ما اشتريته وما خزّنته وما بعته، ويخبرك بما فُقد وبما يجب طلبه بعد ذلك.',
+    how: 'اكتشف كيف يعمل',
     try: 'جرّب العرض التوضيحي ←',
     watch: 'شاهده يعمل ←',
     // Shown on phones under Watch it work (24 Nov 2026, the owner): Tyll is desktop only for now

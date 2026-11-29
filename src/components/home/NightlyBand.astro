@@ -1,0 +1,330 @@
+---
+// The nightly check band (29 Nov 2026, the owner's brief), in place of the separate white integrations section; white
+// since the same night (the owner: "I prefer this part being white"; it was the band indigo with white words). Centred:
+// the indigo mono label, the heading in ink, three light pills with an indigo tick (stock counted, tomorrow's order
+// ready, expiring stock flagged), one small line, then the makers' own logos in their own colours
+// (src/config/integrations.ts, the files in public/logos/integrations/; the few published only in white are darkened)
+// as one row that scrolls by itself (60 s a loop, the list twice for a seamless loop, its edges faded), and under it the
+// way to Security. The site's silver wave moves faintly behind it. The row runs the other way in Arabic. Under reduced
+// motion the wave and the row stand still and the logos wrap into lines. Rises in as it comes into view where the
+// browser ties animation to the scroll. Copy: `band` in src/content/home-page.ts; the security link is
+// `security[lang].teaser.link`.
+import SilverWave from '../SilverWave.astro';
+import { band as c } from '../../content/home-page';
+import { security } from '../../content/security';
+import { logos, logoBox } from '../../config/integrations';
+import { href, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="nb" aria-labelledby="nb-title">
+  <div class="nb__wave" aria-hidden="true">
+    <SilverWave phase={0.35} move opacity={0.5} />
+  </div>
+  <div class="wrap nb__in reveal">
+    <p class="nb__label">{c.label[lang]}</p>
+    <h2 id="nb-title" class="nb__title">{c.title[lang]}</h2>
+    <ul class="nb__pills" role="list">
+      {
+        c.pills.map((p) => (
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            {p[lang]}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="nb__small">{c.small[lang]}</p>
+  </div>
+
+  <div class="nb__row" dir="ltr" role="group" aria-label={c.systems[lang]}>
+    <div class="nb__track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="nb__set" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {logos.map((l) => {
+              const b = logoBox(l);
+              return (
+                <li class="nb__logo">
+                  <img
+                    class:list={[l.whiteFile && 'is-white']}
+                    src={`/logos/integrations/${l.file}`}
+                    alt={copy === 1 ? '' : l.name}
+                    style={`--w:${b.width};--h:${b.height};--mt:${b.top};--mr:${b.right};--mb:${b.bottom};--ml:${b.left}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {l.text && <span aria-hidden="true">{l.text}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="wrap nb__safe">
+    {c.safe[lang]} <a href={href('security', lang)}>{security[lang].teaser.link}</a>
+  </p>
+</section>
+
+<style>
+  .nb {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 3.5rem + 4vw, 7rem);
+    background: var(--paper);
+    color: var(--ink);
+    isolation: isolate;
+  }
+
+  .nb__wave {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .nb__in {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .nb__label {
+    margin: 0;
+    color: var(--home-accent);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  :global([dir='rtl']) .nb__label {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .nb__title {
+    max-width: 22ch;
+    margin: 1rem 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 4.6vw, 3.875rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .nb__title {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .nb__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nb__pills li {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 1.25rem;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--page-deep);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .nb__pills svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: var(--home-accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nb__small {
+    max-width: 40rem;
+    margin: 1.5rem 0 0;
+    color: var(--steel);
+    font-size: 1rem;
+  }
+
+  /* ── The systems: one row that scrolls by itself, its edges faded ── */
+  .nb__row {
+    --logo-scale: 0.72;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+  }
+
+  .nb__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .nb__set {
+    display: flex;
+    flex: none;
+    gap: 3.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.75rem 1.75rem;
+    list-style: none;
+  }
+
+  .nb__logo {
+    display: flex;
+    flex: none;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  /* every logo in its maker's own colours */
+  .nb__logo img {
+    flex: none;
+    width: calc(var(--w) * var(--logo-scale) * 1px);
+    max-width: none;
+    height: calc(var(--h) * var(--logo-scale) * 1px);
+    margin: calc(var(--mt) * var(--logo-scale) * 1px) calc(var(--mr) * var(--logo-scale) * 1px) calc(var(--mb) * var(--logo-scale) * 1px) calc(var(--ml) * var(--logo-scale) * 1px);
+  }
+
+  /* the maker publishes these only in white, so they are darkened on the white band */
+  .nb__logo img.is-white {
+    filter: brightness(0);
+  }
+
+  /* the product name beside a company logo */
+  .nb__logo span {
+    color: var(--steel);
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .nb__safe {
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    color: var(--steel);
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  .nb__safe a {
+    color: var(--home-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--home-accent) 35%, transparent);
+    text-underline-offset: 4px;
+  }
+
+  .nb__safe a:hover {
+    color: var(--home-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .nb__safe a:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .nb__pills {
+      display: grid;
+      justify-items: stretch;
+      width: 100%;
+    }
+
+    .nb__pills li {
+      justify-content: center;
+    }
+
+    .nb__row {
+      --logo-scale: 0.6;
+    }
+
+    .nb__set {
+      gap: 2.5rem;
+    }
+  }
+
+  /* ── Motion: the row loops in 60 s (the other way in Arabic), the words rise in as they come into view ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .nb__track {
+      animation: nb-loop 60s linear infinite;
+    }
+
+    :global([dir='rtl']) .nb__track {
+      animation-direction: reverse;
+    }
+  }
+
+  @keyframes nb-loop {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* reduced motion: still, the logos in lines, the copy hidden */
+  @media (prefers-reduced-motion: reduce) {
+    .nb__row {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .nb__track {
+      width: auto;
+      justify-content: center;
+    }
+
+    .nb__set {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.5rem;
+    }
+
+    .nb__set[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: nb-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes nb-in {
+    from {
+      opacity: 0;
+      translate: 0 24px;
+    }
+  }
+</style>

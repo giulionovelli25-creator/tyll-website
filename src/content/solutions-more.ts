@@ -36,9 +36,9 @@ export const moreInTyll: Record<'revenue' | 'suppliers', Solution> = {
         t('Reports are built by hand at month end.', 'Berichte werden am Monatsende von Hand gebaut.', 'تُعدّ التقارير يدويًا في نهاية الشهر.', 'I report si costruiscono a mano a fine mese.'),
       ],
       with: [
-        t('Revenue and estimated cost by outlet, by day.', 'Umsatz und geschätzte Kosten pro Outlet, pro Tag.', 'الإيرادات والتكلفة التقديرية لكل منفذ، يومًا بيوم.', 'Ricavi e costi stimati per punto vendita, giorno per giorno.'),
+        t("Revenue and estimated cost, per outlet.", "Umsatz und geschätzte Kosten, pro Outlet.", "الإيرادات والتكلفة التقديرية لكل منفذ.", "Ricavi e costi stimati, per punto vendita."),
         t('What each dish sells and earns.', 'Was jedes Gericht verkauft und einbringt.', 'ما يبيعه كل طبق وما يحققه.', 'Cosa vende e rende ogni piatto.'),
-        t('Budget against actual, and every report in one place.', 'Budget gegen Ist, und jeder Bericht an einem Ort.', 'الميزانية مقابل الفعلي، وكل تقرير في مكان واحد.', 'Budget contro consuntivo, e ogni report in un unico posto.'),
+        t("Budget against actual, in one place.", "Budget gegen Ist, an einem Ort.", "الميزانية مقابل الفعلي، في مكان واحد.", "Budget contro consuntivo, in un unico posto."),
       ],
     },
     see: [
@@ -124,7 +124,7 @@ export const moreInTyll: Record<'revenue' | 'suppliers', Solution> = {
       without: [
         t('Terms are buried in emails and contracts.', 'Konditionen stecken in E-Mails und Verträgen.', 'الشروط مدفونة في الرسائل والعقود.', 'Le condizioni sono sepolte tra email e contratti.'),
         t('Invoices above the agreed price get paid.', 'Rechnungen über dem vereinbarten Preis werden bezahlt.', 'تُدفع الفواتير التي تتجاوز السعر المتفق عليه.', 'Le fatture sopra il prezzo concordato vengono pagate.'),
-        t('There is no backup when a supplier lets you down.', 'Es gibt keinen Ersatz, wenn ein Lieferant ausfällt.', 'لا بديل حين يخذلك مورّد.', 'Non c’è un’alternativa quando un fornitore ti delude.'),
+        t("No backup when a supplier fails.", "Kein Ersatz, wenn ein Lieferant ausfällt.", "لا بديل حين يخذلك مورّد.", "Nessuna alternativa se un fornitore manca."),
       ],
       with: [
         t('Every agreed price on file, item by item.', 'Jeder vereinbarte Preis hinterlegt, Artikel für Artikel.', 'كل سعر متفق عليه مسجّل، صنفًا صنفًا.', 'Ogni prezzo concordato registrato, articolo per articolo.'),

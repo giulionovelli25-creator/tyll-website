@@ -35,9 +35,11 @@ const de: Dict = {
   },
   hero: {
     title: 'Geld verlässt die Küche, bevor es jemand bemerkt.',
-    // who Tyll is for, above the headline (28 Nov 2026, the owner: all of hospitality, not hotels only)
-    for: 'Für Cafés, Restaurants, Fast Food, Hotels und Ketten.',
-    sub: 'Das meiste taucht in keinem Bericht auf. Tyll findet es jede Nacht, damit Sie es stoppen können.',
+    // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
+    // link down to the first chapter
+    for: 'Bestand und Einkauf für Hotels und Restaurants',
+    sub: 'Tyll prüft jede Nacht, was Sie eingekauft, gelagert und verkauft haben, und sagt Ihnen, was fehlt und was Sie als Nächstes bestellen sollten.',
+    how: 'So funktioniert’s',
     try: 'Demo ausprobieren →',
     watch: 'So sieht es aus →',
     // Shown on phones under Watch it work (24 Nov 2026, the owner): Tyll is desktop only for now

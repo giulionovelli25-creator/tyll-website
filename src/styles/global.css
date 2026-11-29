@@ -201,8 +201,25 @@
   /* (29 Nov 2026, the owner: the indigo of the homepage's Why it matters was "not my favorite") a deep teal for that
      chapter: the product's Stock and waste colour, deepened, for two food-waste figures and money; 12:1 with --on-dark */
   --teal-night: #0b3431;
-  /* The homepage (29 Nov 2026): the line under the headline on the kitchen photograph, a light grey */
-  --hero-muted: #c3c7cf;
+  /* The homepage (29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage", exact colours): its own indigo, the
+     only accent there (labels, links, the fix cards' top rule), with its hover and soft ground; the indigo of the nightly
+     check band; lilac for mono labels and ticks on dark and a muted lilac for system names on the indigo; the muted texts
+     on dark; the cards' border; the line under the headline; the line under the 18%. Only on the homepage: the rest of
+     the site keeps the teal --accent. Indigo on white 8.6:1, on --page-deep 7.9:1. Since the same night the solution
+     pages wear the same palette too (the owner's solution template brief: "one brand colour (indigo)"), with the
+     struck "without" lines on the band in --struck-on-dark (6.2:1 on --home-band). */
+  --home-accent: #3b3f9c;
+  --home-accent-hover: #2a2d7a;
+  --home-accent-soft: #ececf8;
+  --home-band: #1c1e4a;
+  --lilac: #b9bcef;
+  --lilac-muted: #a9acd0;
+  --on-dark-soft: #c9ccd6;
+  --on-band-muted: #c9cbe8;
+  --card-border: #e3e5ea;
+  --hero-muted: #b8bcc8;
+  --stat-muted: #d6d8e2;
+  --struck-on-dark: #9ea3c4;
   /* Each solution's own colour (11 Nov 2026, the owner's brief), taken from the colour that feature has in the
      product (Demo-Tyll, MODULE_TONE): Log waste and Stock teal, Predictions violet, Revenue and Reconciliation blue,
      Over pouring rose. For the solution's name, icons, one word of its headline and a soft tinted block; never on

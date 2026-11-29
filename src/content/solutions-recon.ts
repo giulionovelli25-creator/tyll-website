@@ -33,14 +33,14 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     },
     compare: {
       without: [
-        t('Counts go on paper and are typed up days later.', 'Gezählt wird auf Papier, abgetippt Tage später.', 'يُكتب الجرد على الورق ويُطبع بعد أيام.', 'Si conta su carta e si trascrive giorni dopo.'),
-        t('Nobody can explain why more was used than sold.', 'Niemand kann erklären, warum mehr verbraucht als verkauft wurde.', 'لا أحد يستطيع تفسير لماذا استُهلك أكثر مما بيع.', 'Nessuno sa spiegare perché si è usato più di quanto venduto.'),
+        t("Counts on paper, typed up days later.", "Gezählt auf Papier, Tage später abgetippt.", "جرد على الورق يُطبع بعد أيام.", "Conteggi su carta, trascritti giorni dopo."),
+        t("Gaps nobody can explain.", "Lücken, die niemand erklären kann.", "فروقات لا يفسرها أحد.", "Scarti che nessuno sa spiegare."),
         t('Month end closes on a guess.', 'Der Monatsabschluss beruht auf einer Schätzung.', 'يُقفل آخر الشهر على تخمين.', 'Il fine mese si chiude su una stima a occhio.'),
       ],
       with: [
-        t('Count the storeroom in Tyll, shelf by shelf.', 'Das Lager in Tyll zählen, Regal für Regal.', 'اجرد المخزن في Tyll، رفًا رفًا.', 'Conta il magazzino in Tyll, scaffale per scaffale.'),
-        t('Every gap with its value and its possible causes.', 'Jede Lücke mit ihrem Wert und möglichen Ursachen.', 'كل فرق مع قيمته وأسبابه المحتملة.', 'Ogni scarto con il suo valore e le possibili cause.'),
-        t('Approved counts go straight into the month-end report.', 'Freigegebene Zählungen gehen direkt in den Monatsbericht.', 'يذهب الجرد المعتمد مباشرة إلى تقرير نهاية الشهر.', 'Gli inventari approvati vanno dritti nel report di fine mese.'),
+        t("Counted in Tyll, shelf by shelf.", "In Tyll gezählt, Regal für Regal.", "يُجرد في Tyll، رفًا رفًا.", "Contato in Tyll, scaffale per scaffale."),
+        t("Each gap, its value and possible causes.", "Jede Lücke mit Wert und möglichen Ursachen.", "كل فرق مع قيمته وأسبابه المحتملة.", "Ogni scarto con valore e possibili cause."),
+        t("Approved counts flow into month end.", "Freigegebene Zählungen gehen in den Monatsabschluss.", "الجرد المعتمد يدخل تقرير نهاية الشهر.", "Gli inventari approvati entrano nel fine mese."),
       ],
     },
     see: [
@@ -139,9 +139,9 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
         t('Nobody knows on which shift it happens.', 'Niemand weiß, in welcher Schicht es passiert.', 'لا أحد يعرف في أي وردية يحدث ذلك.', 'Nessuno sa in quale turno succede.'),
       ],
       with: [
-        t('Photograph the crate. Tyll counts the bottles by label.', 'Kiste fotografieren. Tyll zählt die Flaschen nach Etikett.', 'صوّر الصندوق. يعدّ Tyll الزجاجات حسب الملصق.', 'Fotografa la cassa. Tyll conta le bottiglie per etichetta.'),
-        t('The gap by outlet, shift and item, from closed days only.', 'Die Lücke pro Outlet, Schicht und Artikel, nur aus abgeschlossenen Tagen.', 'الفرق لكل منفذ ووردية وصنف، من الأيام المغلقة فقط.', 'Lo scarto per punto vendita, turno e articolo, solo dai giorni chiusi.'),
-        t('Who stands out beyond chance, with a suggested fix.', 'Wer über den Zufall hinaus auffällt, mit einem Lösungsvorschlag.', 'من يبرز بما يتجاوز الصدفة، مع حل مقترح.', 'Chi spicca oltre il caso, con una soluzione suggerita.'),
+        t("Bottles counted by label from a photo.", "Flaschen per Foto nach Etikett gezählt.", "تُعدّ الزجاجات حسب الملصق من صورة.", "Bottiglie contate per etichetta da una foto."),
+        t("The gap by outlet, shift and item.", "Die Lücke pro Outlet, Schicht und Artikel.", "الفرق لكل منفذ ووردية وصنف.", "Lo scarto per punto vendita, turno e articolo."),
+        t("Who stands out, beyond chance.", "Wer über den Zufall hinaus auffällt.", "من يبرز بما يتجاوز الصدفة.", "Chi spicca oltre il caso."),
       ],
     },
     see: [
@@ -216,13 +216,13 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     },
     compare: {
       without: [
-        t('Bills, tickets and bookings sit in separate systems.', 'Rechnungen, Bons und Reservierungen liegen in getrennten Systemen.', 'الفواتير والتذاكر والحجوزات في أنظمة منفصلة.', 'Conti, comande e prenotazioni stanno in sistemi separati.'),
+        t("Bills, tickets and bookings sit apart.", "Rechnungen, Bons und Reservierungen liegen getrennt.", "الفواتير والتذاكر والحجوزات متفرقة.", "Conti, comande e prenotazioni stanno separati."),
         t('Nobody can check every discount and refund.', 'Niemand kann jeden Rabatt und jede Erstattung prüfen.', 'لا أحد يستطيع فحص كل خصم واسترداد.', 'Nessuno può controllare ogni sconto e rimborso.'),
         t('A pattern under one till login goes unseen.', 'Ein Muster unter einem Kassen-Login bleibt unbemerkt.', 'نمط متكرر تحت حساب صندوق واحد يمر دون ملاحظة.', 'Uno schema ripetuto sotto un login di cassa passa inosservato.'),
       ],
       with: [
         t('Every bill checked against tickets and bookings.', 'Jede Rechnung gegen Bons und Reservierungen geprüft.', 'كل فاتورة تُفحص مقابل التذاكر والحجوزات.', 'Ogni conto controllato contro comande e prenotazioni.'),
-        t('Only the bills that break a rule are flagged.', 'Nur Rechnungen, die eine Regel brechen, werden markiert.', 'لا تُعلَّم إلا الفواتير التي تخالف قاعدة.', 'Si segnalano solo i conti che violano una regola.'),
+        t("Only rule breaks are flagged.", "Nur Regelverstöße werden markiert.", "لا تُعلَّم إلا المخالفات.", "Si segnalano solo le violazioni."),
         t('Every flag followed up to an outcome.', 'Jede Markierung bis zu einem Ergebnis verfolgt.', 'كل تنبيه يُتابَع حتى نتيجته.', 'Ogni segnalazione seguita fino a un esito.'),
       ],
     },

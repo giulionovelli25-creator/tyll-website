@@ -1,0 +1,235 @@
+---
+// Chapter 03 of the homepage (29 Nov 2026, the owner's brief): full bleed and dark, at least 760 px tall. A photograph of
+// a professional kitchen (chefs at the pass under heat lamps) under a shade that runs from the start side (night at 92%)
+// to the end side (25%), and a second, round shade at the foot of the end side so the white 18% always reads. On the
+// start side (at most 540 px): the lilac mono label, the heading, one line and the white "How Tyll fixes it" card; on the
+// end side, at the foot: "18%" large, its sentence and the source link (WRAP, as on the rest of the site). Mirrored in
+// Arabic. On phones the words come first and the figure under them. Rises in as it comes into view where the browser
+// ties animation to the scroll; never under reduced motion. Copy: `waste` in src/content/home-page.ts.
+import { Picture } from 'astro:assets';
+import FixCard from './FixCard.astro';
+import { waste as c } from '../../content/home-page';
+import type { Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+// TODO(photo): the owner will add the professional kitchen photograph from the pitch deck as
+// src/assets/home/pro-kitchen.jpg. It is picked up here as soon as it exists; until then the hero's kitchen photograph
+// (public/media/hero/kitchen-*.webp) stands in.
+const found = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/pro-kitchen.jpg', { eager: true });
+const pro = Object.values(found)[0]?.default;
+---
+
+<section class="waste on-dark" data-dark id={`chapter-${c.id}`} aria-labelledby="chapter-waste-title">
+  {
+    pro ? (
+      <Picture class="waste__photo" src={pro} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[960, 1440, 1920]} sizes="100vw" loading="lazy" decoding="async" />
+    ) : (
+      <img
+        class="waste__photo"
+        src="/media/hero/kitchen-1920.webp"
+        srcset="/media/hero/kitchen-1280.webp 1280w, /media/hero/kitchen-1920.webp 1920w"
+        sizes="100vw"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  <div class="waste__shade" aria-hidden="true"></div>
+  <div class="wrap waste__in">
+    <div class="waste__text reveal">
+      <p class="waste__label">{c.label[lang]}</p>
+      <h2 id="chapter-waste-title" class="waste__title">{c.title[lang]}</h2>
+      <p class="waste__line">{c.line[lang]}</p>
+      <FixCard lang={lang} fix={c.fix[lang]} page={c.page} />
+    </div>
+    <p class="waste__stat reveal">
+      <strong>{c.stat.figure[lang]}</strong>
+      <span class="waste__stattext">{c.stat.text[lang]}</span>
+      <a class="waste__source" href={c.stat.url} target="_blank" rel="noopener">
+        {c.stat.source[lang]}
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .waste {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 760px;
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+    overflow: hidden;
+    scroll-margin-top: var(--header-h);
+    background: var(--night-1);
+    color: var(--paper);
+    isolation: isolate;
+  }
+
+  .waste :global(picture),
+  .waste__photo,
+  .waste__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .waste :global(.waste__photo) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* from the words' side to the far side, and a round shade at the foot of the far side for the figure */
+  .waste__shade {
+    background:
+      radial-gradient(ellipse 42% 55% at 88% 82%, rgb(var(--night-rgb) / 0.72), transparent 72%),
+      linear-gradient(90deg, rgb(var(--night-rgb) / 0.92) 0%, rgb(var(--night-rgb) / 0.75) 45%, rgb(var(--night-rgb) / 0.25) 100%);
+  }
+
+  :global([dir='rtl']) .waste__shade {
+    background:
+      radial-gradient(ellipse 42% 55% at 12% 82%, rgb(var(--night-rgb) / 0.72), transparent 72%),
+      linear-gradient(270deg, rgb(var(--night-rgb) / 0.92) 0%, rgb(var(--night-rgb) / 0.75) 45%, rgb(var(--night-rgb) / 0.25) 100%);
+  }
+
+  .waste__in {
+    display: grid;
+    grid-template-columns: minmax(0, 540px) auto;
+    gap: 3rem;
+    align-items: end;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .waste__label {
+    margin: 0;
+    color: var(--lilac);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  :global([dir='rtl']) .waste__label {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .waste__title {
+    margin: 1rem 0 0;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .waste__title {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .waste__line {
+    max-width: 32rem;
+    margin: 1rem 0 0;
+    color: var(--on-dark-soft);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  /* the size of it, at the foot of the far side */
+  .waste__stat {
+    display: grid;
+    justify-items: end;
+    max-width: 22rem;
+    margin: 0;
+    text-align: end;
+  }
+
+  .waste__stat strong {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(6.875rem, 13vw, 11.25rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+  }
+
+  .waste__stattext {
+    margin-top: 0.75rem;
+    color: var(--stat-muted);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .waste__source {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    color: var(--lilac);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .waste__source:hover {
+    color: var(--paper);
+  }
+
+  .waste__source:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+
+  /* phones and small tablets: the words, then the figure */
+  @media (max-width: 860px) {
+    .waste {
+      min-height: 0;
+    }
+
+    .waste__shade,
+    :global([dir='rtl']) .waste__shade {
+      background: linear-gradient(180deg, rgb(var(--night-rgb) / 0.88) 0%, rgb(var(--night-rgb) / 0.8) 60%, rgb(var(--night-rgb) / 0.9) 100%);
+    }
+
+    .waste__in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+
+    .waste__stat {
+      justify-items: start;
+      text-align: start;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: waste-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+
+  @keyframes waste-in {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+</style>
