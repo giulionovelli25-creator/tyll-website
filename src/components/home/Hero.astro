@@ -9,6 +9,7 @@
 // buttons rise in one after another (0, 0.15, 0.3 and 0.5 s); none of it under reduced motion. About 820 px tall on
 // laptops and desktops, one screen on phones.
 import { href } from '../../i18n/routes';
+import { heroFast } from '../../content/home-page';
 import { t, type Locale } from '../../i18n';
 
 interface Props {
@@ -45,10 +46,17 @@ const d = t(lang);
         {d.hero.how} <span aria-hidden="true">↓</span>
       </a>
     </div>
-    <p class="hero__offer rise" style="--d:0.5s">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-      {d.home.tour.offer}
-    </p>
+    <!-- the free pilot, and since 30 Nov 2026 how fast and how easy it is to start (the FAQ's own promises) -->
+    <ul class="hero__promises rise" style="--d:0.5s" role="list">
+      <li class="hero__offer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        {d.home.tour.offer}
+      </li>
+      <li class="hero__fast">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        {heroFast[lang]}
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -209,18 +217,28 @@ const d = t(lang);
     text-decoration-color: currentColor;
   }
 
-  .hero__offer {
+  .hero__promises {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__offer,
+  .hero__fast {
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
     max-width: none;
-    margin: 1.25rem 0 0;
     color: var(--on-dark-soft);
     font-size: 0.9375rem;
     line-height: 1.45;
   }
 
-  .hero__offer svg {
+  .hero__offer svg,
+  .hero__fast svg {
     flex: none;
     width: 1.05rem;
     height: 1.05rem;
@@ -260,13 +278,19 @@ const d = t(lang);
       justify-content: center;
     }
 
-    .hero__offer {
+    .hero__promises {
+      justify-items: start;
+    }
+
+    .hero__offer,
+    .hero__fast {
       align-items: flex-start;
       font-size: 0.875rem;
       text-align: start;
     }
 
-    .hero__offer svg {
+    .hero__offer svg,
+    .hero__fast svg {
       margin-top: 0.15rem;
     }
   }

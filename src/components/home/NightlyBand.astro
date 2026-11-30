@@ -1,8 +1,10 @@
 ---
 // The nightly check band (29 Nov 2026, the owner's brief), in place of the separate white integrations section; white
-// since the same night (the owner: "I prefer this part being white"; it was the band indigo with white words). Centred:
-// the indigo mono label, the heading in ink, three light pills with an indigo tick (stock counted, tomorrow's order
-// ready, expiring stock flagged), one small line, then the makers' own logos in their own colours
+// since the same night (the owner: "I prefer this part being white"; it was the band indigo with white words). Since
+// 30 Nov 2026 (to make the homepage a 10: readers never saw what they get) two columns from 1024 px: the indigo mono
+// label, the heading in ink, one line on the 7 AM email and the small line on the start side, and on the end side the
+// morning brief itself (`MorningCard`, the demo hotel's figures as on How it works, labelled as an example; it replaced
+// four pills that repeated the chapters' fixes). Then the makers' own logos in their own colours
 // (src/config/integrations.ts, the files in public/logos/integrations/; the few published only in white are darkened)
 // as one row that scrolls by itself (60 s a loop, the list twice for a seamless loop, its edges faded), and under it the
 // way to Security. The site's silver wave moves faintly behind it. The row runs the other way in Arabic. Under reduced
@@ -10,38 +12,36 @@
 // browser ties animation to the scroll. Copy: `band` in src/content/home-page.ts; the security link is
 // `security[lang].teaser.link`.
 import SilverWave from '../SilverWave.astro';
+import MorningCard from '../MorningCard.astro';
 import { band as c } from '../../content/home-page';
 import { security } from '../../content/security';
 import { logos, logoBox } from '../../config/integrations';
-import { href, type Locale } from '../../i18n';
+import { t, href, type Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
+const d = t(lang);
 ---
 
 <section class="nb" aria-labelledby="nb-title">
   <div class="nb__wave" aria-hidden="true">
     <SilverWave phase={0.35} move opacity={0.5} />
   </div>
-  <div class="wrap nb__in reveal">
-    <p class="nb__label">{c.label[lang]}</p>
-    <h2 id="nb-title" class="nb__title">{c.title[lang]}</h2>
-    <ul class="nb__pills" role="list">
-      {
-        c.pills.map((p) => (
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12.5l4.5 4.5L19 7.5" />
-            </svg>
-            {p[lang]}
-          </li>
-        ))
-      }
-    </ul>
-    <p class="nb__small">{c.small[lang]}</p>
+  <div class="wrap nb__in">
+    <div class="nb__text reveal">
+      <p class="nb__label">{c.label[lang]}</p>
+      <h2 id="nb-title" class="nb__title">{c.title[lang]}</h2>
+      <p class="nb__line">{c.brief.line[lang]}</p>
+      <p class="nb__small">{c.small[lang]}</p>
+    </div>
+    <!-- what arrives at 7 AM: the demo hotel's morning brief, as on How it works (30 Nov 2026, in place of the pills) -->
+    <div class="nb__brief reveal">
+      <MorningCard lang={lang} title={c.brief.title[lang]} cta={false} />
+      <p class="nb__example">{d.howPage.phone.example}</p>
+    </div>
   </div>
 
   <div class="nb__row" dir="ltr" role="group" aria-label={c.systems[lang]}>
@@ -94,8 +94,35 @@ const { lang } = Astro.props;
 
   .nb__in {
     display: grid;
-    justify-items: center;
+    gap: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .nb__in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    }
+  }
+
+  .nb__brief {
+    width: 100%;
+    max-width: 27rem;
+    justify-self: center;
+  }
+
+  .nb__example {
+    margin: 0.85rem 0 0;
+    color: var(--steel);
+    font-size: 0.8125rem;
     text-align: center;
+  }
+
+  .nb__line {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    color: var(--ink);
+    font-size: 1.1875rem;
+    line-height: 1.5;
   }
 
   .nb__label {
@@ -115,11 +142,11 @@ const { lang } = Astro.props;
   }
 
   .nb__title {
-    max-width: 22ch;
+    max-width: 18ch;
     margin: 1rem 0 0;
     color: var(--ink);
     font-family: var(--font-display);
-    font-size: clamp(2.375rem, 4.6vw, 3.875rem);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
     font-weight: 300;
     line-height: 1.08;
     letter-spacing: -0.01em;
@@ -131,44 +158,9 @@ const { lang } = Astro.props;
     letter-spacing: 0;
   }
 
-  .nb__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    justify-content: center;
-    margin: 2.25rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nb__pills li {
-    display: inline-flex;
-    gap: 0.55rem;
-    align-items: center;
-    min-height: 52px;
-    padding: 0 1.25rem;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    background: var(--page-deep);
-    color: var(--ink);
-    font-size: 1rem;
-    font-weight: 500;
-  }
-
-  .nb__pills svg {
-    flex: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    fill: none;
-    stroke: var(--home-accent);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .nb__small {
     max-width: 40rem;
-    margin: 1.5rem 0 0;
+    margin: 0.75rem 0 0;
     color: var(--steel);
     font-size: 1rem;
   }
@@ -252,14 +244,8 @@ const { lang } = Astro.props;
   }
 
   @media (max-width: 640px) {
-    .nb__pills {
-      display: grid;
-      justify-items: stretch;
-      width: 100%;
-    }
-
-    .nb__pills li {
-      justify-content: center;
+    .nb__line {
+      font-size: 1.0625rem;
     }
 
     .nb__row {

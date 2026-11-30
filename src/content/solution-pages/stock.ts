@@ -26,11 +26,8 @@ export const page: PageSource = {
       without: t("Items run out without warning.", "Artikel gehen ohne Vorwarnung aus.", "تنفد الأصناف دون إنذار.", "Gli articoli finiscono senza preavviso."),
       with: t('What runs out first, shows first.', 'Was zuerst ausgeht, steht zuerst da.', 'ما ينفد أولًا يظهر أولًا.', 'Ciò che finisce per primo, compare per primo.'),
     },
-    {
-      label: t('Money', 'Geld', 'المال', 'Denaro'),
-      without: t('Nobody knows what the shelves are worth.', 'Niemand weiß, was die Regale wert sind.', 'لا أحد يعرف قيمة الرفوف.', 'Nessuno sa quanto vale la merce sugli scaffali.'),
-      with: t('Valued every morning, your way.', 'Jeden Morgen bewertet, nach Ihrer Methode.', 'تُقيَّم كل صباح بطريقتك.', 'Valorizzate ogni mattina, a modo tuo.'),
-    },
+    // 30 Nov 2026: Stock takes is part of this page, so its gap takes the third row
+    { label: t('Missing stock', 'Fehlbestand', 'المخزون المفقود', 'Merce mancante'), from: 'takes', pair: [1, 1] },
   ],
   features: [
     {
@@ -38,12 +35,6 @@ export const page: PageSource = {
       title: t('Requisitions and transfers', 'Anforderungen und Umbuchungen', 'طلبات الصرف والتحويلات', 'Richieste e trasferimenti'),
       line: t("Outlets order from the main store.", "Outlets bestellen beim Hauptlager.", "تطلب المنافذ من المخزن الرئيسي.", "I punti vendita ordinano dal magazzino centrale."),
       chip: t("Mercado slip: 10 kg potatoes, 12 issued", "Mercado-Zettel: 10 kg Kartoffeln, 12 ausgegeben", "ورقة Mercado: 10 كغ بطاطس، صُرف 12", "Foglio di Mercado: 10 kg di patate, 12 consegnati"),
-    },
-    {
-      id: 'expected',
-      title: t('Counted against expected', 'Gezählt gegen Soll', 'المعدود مقابل المتوقع', 'Contato contro atteso'),
-      line: t("Expected stock against the count.", "Soll-Bestand gegen die Zählung.", "المخزون المتوقع مقابل الجرد.", "Scorte attese contro il conteggio."),
-      chip: t("Lamb rack: 1.8 kg less than expected", "Lammkarree: 1,8 kg weniger als erwartet", "ضلع الضأن: أقل من المتوقع بـ 1.8 كغ", "Carré d’agnello: 1,8 kg meno dell’atteso"),
     },
     {
       id: 'recipes',

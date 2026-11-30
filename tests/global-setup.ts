@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 
 export default function globalSetup() {
   const out = buildSync({
-    stdin: { contents: "export { solutions, sections, moreKeys } from './src/content/solutions'; export { sustainability } from './src/content/sustainability'; export { about, linkedin } from './src/content/about'; export { demoRoutes } from './src/config/demo'; export { icons } from './src/config/icons';", resolveDir: process.cwd(), loader: 'ts' },
+    stdin: { contents: "export { solutions, sections, moreKeys, solutionPages } from './src/content/solutions'; export { sustainability } from './src/content/sustainability'; export { about, linkedin } from './src/content/about'; export { demoRoutes } from './src/config/demo'; export { icons } from './src/config/icons';", resolveDir: process.cwd(), loader: 'ts' },
     bundle: true,
     write: false,
     format: 'cjs',

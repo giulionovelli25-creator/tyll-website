@@ -5,9 +5,13 @@ import Chapter from './Chapter.astro';
 import WasteChapter from './WasteChapter.astro';
 import NightlyBand from './NightlyBand.astro';
 import BookDemo from './BookDemo.astro';
+import NextPages from '../NextPages.astro';
+import lobby from '../../assets/photos/book-lobby.jpg';
+import { mainPages } from '../../content/next-pages';
 import jars from '../../assets/photos/how-count-jars.jpg';
 import delivery from '../../assets/photos/predictions-delivery.jpg';
-import { chapters } from '../../content/home-page';
+import tickets from '../../assets/photos/reconciliation-tickets.jpg';
+import { chapters, bills } from '../../content/home-page';
 import { site } from '../../config/site';
 import { t, type Locale } from '../../i18n';
 
@@ -17,6 +21,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const d = t(lang);
+// Keep exploring (30 Nov 2026): Solutions, How it works and About us, the page that answers "who are these people?".
+// How it works takes the lobby here, as its own photograph (the order tickets) is the bills chapter's.
+const explore = mainPages(lang)
+  .filter((p) => p.key === 'solutions' || p.key === 'how' || p.key === 'about')
+  .map((p) => (p.key === 'how' ? { ...p, photo: lobby, focus: '50% 50%' } : p));
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -51,14 +60,16 @@ const schema = {
 
 <Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription} overHero>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
-  <!-- 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage": the kitchen at night with the headline, three
+  <!-- 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage": the kitchen at night with the headline, four
        chapters (01 Stock and 02 Purchasing on light grounds, 02 mirrored; 03 Waste full bleed and dark with the sourced
-       18%), each with its always open "How Tyll fixes it" card, the nightly check band on the indigo with the systems
-       Tyll reads, and the close. No product screenshots, demo images or demo videos on this page. -->
+       18%; since 29 Nov 2026 late 04 Reconciliation, the bills, on the light grey), each with its always open "How Tyll
+       fixes it" panel, the nightly check band with the systems Tyll reads, and the close. No product screenshots, demo images or demo videos on this page. -->
   <Hero lang={lang} />
   <Chapter lang={lang} ch={chapters[0]} photo={jars} focus="50% 50%" tone="deep" />
   <Chapter lang={lang} ch={chapters[1]} photo={delivery} focus="55% 45%" tone="white" mirrored />
   <WasteChapter lang={lang} />
+  <Chapter lang={lang} ch={bills} photo={tickets} focus="50% 38%" tone="deep" />
   <NightlyBand lang={lang} />
+  <NextPages lang={lang} current="home" items={explore} tight />
   <BookDemo lang={lang} />
 </Base>

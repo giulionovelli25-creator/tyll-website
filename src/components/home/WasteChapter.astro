@@ -48,7 +48,7 @@ const pro = Object.values(found)[0]?.default;
       <p class="waste__label">{c.label[lang]}</p>
       <h2 id="chapter-waste-title" class="waste__title">{c.title[lang]}</h2>
       <p class="waste__line">{c.line[lang]}</p>
-      <FixCard lang={lang} fix={c.fix[lang]} page={c.page} />
+      <FixCard lang={lang} fix={c.fix[lang]} page={c.page} tone="dark" />
     </div>
     <p class="waste__stat reveal">
       <strong>{c.stat.figure[lang]}</strong>

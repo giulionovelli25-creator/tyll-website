@@ -4,13 +4,13 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 import { test, expect, type Page } from '@playwright/test';
-import { pages, locales, solutionKeys, type Locale, type PageKey } from '../src/i18n/routes';
+import { pages, locales, solutionKeys, featureHref, type Locale, type PageKey } from '../src/i18n/routes';
 import { dict } from '../src/i18n';
 import type { Solution } from '../src/content/solutions';
 import type { SustainabilityCopy } from '../src/content/sustainability';
 
 const content = JSON.parse(fs.readFileSync('tests/tmp/content.json', 'utf8')) as {
-  solutions: Record<(typeof solutionKeys)[number], Solution>;
+  solutions: Record<string, Solution>;
   sections: { id: string; keys: (typeof solutionKeys)[number][] }[];
   moreKeys: (typeof solutionKeys)[number][];
   sustainability: Record<Locale, SustainabilityCopy>;
@@ -62,11 +62,10 @@ for (const lang of locales)
     const edge = (sel: string) => page.locator(sel).first().evaluate((e, r) => (r ? e.getBoundingClientRect().right : e.getBoundingClientRect().left), rtl);
     const footer = await edge('.footer__brand');
     expect(Math.abs((await edge('.rcard')) - footer), `.rcard at ${width(info)}`).toBeLessThanOrEqual(1);
-    // the two sister pages, then the Solutions page; all before the close (solution template, 29 Nov 2026)
+    // the other three solution pages (30 Nov 2026: four pages), all before the close
     const cards = page.locator('.rcard');
     await expect(cards).toHaveCount(3);
-    expect(await cards.nth(0).getAttribute('href')).toBe(pages.takes[lang]);
-    expect(await cards.nth(2).getAttribute('href')).toBe(pages.solutions[lang]);
+    expect(await cards.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(solutionKeys.filter((k) => k !== 'finance').map((k) => pages[k][lang]));
     expect(await page.evaluate(() => document.querySelector('.rel')!.getBoundingClientRect().top < document.querySelector('.cta')!.getBoundingClientRect().top)).toBe(true);
     for (const a of await page.locator('.footer__follow a').all()) {
       const off = await a.evaluate((link) => {
@@ -86,7 +85,7 @@ test('the icon table: no two features share an icon', async ({}, info) => {
   test.skip(!once(info), 'content check, once per browser');
   const used = new Map<string, string[]>();
   const add = (icon: string, what: string) => used.set(icon, [...(used.get(icon) ?? []), what]);
-  for (const k of solutionKeys) {
+  for (const k of Object.keys(solutions) as (keyof typeof solutions)[]) {
     add(solutions[k].icon, k);
     for (const r of solutions[k].rows ?? []) add(r.icon, `${k}#${r.id}`);
   }
@@ -158,9 +157,10 @@ for (const lang of locales)
       expect(order).toEqual(['hero', 'less', 'world', 'back', 'close']);
       const text = await page.locator('section.hero, section.less, section.world, section.back, section.close').allInnerTexts();
       expect(text.join('\n')).not.toMatch(/[—–]|\s-\s/);
-      // the three solution pages, by their own names, each with its drawing; the chain's four steps
+      // the three tools, by their own names, each with its drawing (since 30 Nov 2026 on the Waste and Purchasing
+      // pages, Waste and breakage at its entry); the chain's four steps
       for (const key of ['waste', 'expiry', 'forecasting'] as const)
-        await expect(page.locator(`.cols a[href="${pages[key][lang]}"]`)).toContainText(solutions[key].name[lang]);
+        await expect(page.locator(`.cols a[href="${featureHref(key, lang)}"]`)).toContainText(solutions[key].name[lang]);
       await expect(page.locator('.col__art svg.art')).toHaveCount(3);
       await expect(page.locator('.flow li')).toHaveText(c.less.chain);
       // the bigger picture is three figures, not a paragraph; the hotels' four figures sit on one board
@@ -318,7 +318,8 @@ for (const lang of locales)
 for (const lang of locales)
   test(`Try this in the demo links (${lang})`, async ({ page }, info) => {
     test.skip(!once(info), 'link check, once per browser');
-    for (const [key, route] of Object.entries(demoRoutes)) {
+    // the four solution pages (30 Nov 2026), each into its own story
+    for (const [key, route] of Object.entries(demoRoutes).filter(([k]) => (solutionKeys as readonly string[]).includes(k))) {
       await page.goto(pages[key as PageKey][lang]);
       const a = page.locator('a', { hasText: dict[lang].solutionPage.tryHere.replace(/\s*[→←]$/, '') });
       await expect(a, key).toHaveCount(1);

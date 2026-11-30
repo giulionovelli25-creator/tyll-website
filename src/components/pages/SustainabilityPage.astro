@@ -21,7 +21,7 @@ import SilverWave from '../SilverWave.astro';
 import Tree from '../SustainabilityTree.astro';
 import { sustainability } from '../../content/sustainability';
 import { solutions } from '../../content/solutions';
-import { t, href, type Locale } from '../../i18n';
+import { t, href, featureHref, type Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
@@ -115,7 +115,7 @@ const flowArt = [
           <h1 id="sus-title" class="display rise" style={`--i:1;--h1-fit:${h1Fit.toFixed(2)}`}><span>{c.hero.title[0]}</span> <span>{c.hero.title[1]}</span></h1>
           <p class="hero__text rise" style="--i:2">{c.hero.text}</p>
           <div class="actions rise" style="--i:3">
-            <a class="btn btn--solid btn--lg" href={href('waste', lang)}>{c.hero.cta}</a>
+            <a class="btn btn--solid btn--lg" href={href('expiry', lang)}>{c.hero.cta}</a>
             <a class="btn btn--line btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="sustainability-hero">{bookPlain}</a>
           </div>
         </div>
@@ -144,7 +144,7 @@ const flowArt = [
                     ))}
                   </svg>
                 </div>
-                <a class="col__link" href={href(it.page, lang)}>
+                <a class="col__link" href={featureHref(it.page, lang)}>
                   {solutions[it.page].name[lang]} <span class="flip-rtl" aria-hidden="true">→</span>
                 </a>
                 <p class="col__text">{it.text}</p>
@@ -326,7 +326,7 @@ const flowArt = [
         <h2 id="sus-final" class="display h2">{c.close.title}</h2>
         <p class="close__text">{c.close.text}</p>
         <div class="actions actions--center">
-          <a class="btn btn--solid btn--lg" href={href('waste', lang)}>{c.close.waste}</a>
+          <a class="btn btn--solid btn--lg" href={href('expiry', lang)}>{c.close.waste}</a>
           <a class="btn btn--line btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="sustainability-final">{d.cta.book}</a>
         </div>
       </div>

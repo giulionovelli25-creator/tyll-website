@@ -7,6 +7,7 @@
 // wave stands still and the check is drawn at once under reduced motion. Copy: `close` in src/content/home-page.ts.
 import SilverWave from '../SilverWave.astro';
 import Logo from '../Logo.astro';
+import ReportForm from './ReportForm.astro';
 import { close as c } from '../../content/home-page';
 import { href } from '../../i18n/routes';
 import { t, type Locale } from '../../i18n';
@@ -32,6 +33,19 @@ const d = t(lang);
       </a>
     </div>
     <p class="demo__small">{c.small[lang]}</p>
+    <!-- 30 Nov 2026: the second offer, for visitors not ready for a call (until then Book a demo was the page's only next
+         step): the free purchasing report, what they send, what they get, how soon, and the form that opens in three
+         short steps (ReportForm, as on the homepage's close before 29 Nov 2026). #report opens it. -->
+    <div class="offer" id="report">
+      <p class="offer__ask">{d.home.report.ask}</p>
+      <h3 class="offer__title">{d.home.report.title}</h3>
+      <ul class="offer__points" role="list">
+        {d.home.report.points.map((point) => <li>{point}</li>)}
+      </ul>
+      <div class="offer__form">
+        <ReportForm lang={lang} />
+      </div>
+    </div>
   </div>
 </section>
 
@@ -128,6 +142,74 @@ const d = t(lang);
     margin: 1.1rem 0 0;
     color: var(--on-dark-soft);
     font-size: 0.9375rem;
+  }
+
+  /* ── The second offer: a quiet frame under the call to action ── */
+  .offer {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    max-width: 40rem;
+    margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.5rem) clamp(1.25rem, 0.75rem + 2.5vw, 2.5rem);
+    position: relative;
+    border: 1px solid rgb(var(--on-dark-rgb) / 0.16);
+    border-radius: 24px;
+    /* solid enough that the moving wave never runs through the form's fields */
+    background: rgb(var(--night-rgb) / 0.86);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .offer__ask {
+    margin: 0;
+    color: var(--on-dark-soft);
+    font-size: 1rem;
+  }
+
+  .offer__title {
+    margin: 0.4rem 0 0;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  /* what they send, what they get, how soon: three short lines with a tick */
+  .offer__points {
+    display: grid;
+    gap: 0.55rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+
+  .offer__points li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    color: var(--on-dark);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .offer__points li::before {
+    position: absolute;
+    top: 0.42em;
+    inset-inline-start: 0.15rem;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-bottom: 1.5px solid var(--lilac);
+    border-left: 1.5px solid var(--lilac);
+    content: '';
+    rotate: -45deg;
+  }
+
+  .offer__form {
+    width: 100%;
+    margin-top: 1.5rem;
   }
 
   @media (max-width: 640px) {

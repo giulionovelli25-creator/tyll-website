@@ -210,6 +210,7 @@
      struck "without" lines on the band in --struck-on-dark (6.2:1 on --home-band). */
   --home-accent: #3b3f9c;
   --home-accent-hover: #2a2d7a;
+  --home-accent-rgb: 59 63 156;
   --home-accent-soft: #ececf8;
   --home-band: #1c1e4a;
   --lilac: #b9bcef;

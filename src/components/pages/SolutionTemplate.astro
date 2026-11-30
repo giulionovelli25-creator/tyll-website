@@ -196,7 +196,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
                 {allFeatures.length > 0 && (
                   <ul class="every__list" role="list">
                     {allFeatures.map((f) => (
-                      <li id={f.id} class="every__item">
+                      <li id={f.id} class:list={['every__item', f.group && 'every__item--group']}>
                         <details>
                           <summary>
                             <span class="every__name">{f.title}</span>
@@ -1007,6 +1007,18 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     font-weight: 600;
   }
 
+  /* a page folded into this one (30 Nov 2026): its entry opens a group, in the serif, with room above it */
+  .every__item--group {
+    margin-top: 1.25rem;
+    border-top-color: var(--ink);
+  }
+
+  .every__item--group .every__name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+  }
+
   .every__line {
     color: var(--steel);
     font-size: 0.9375rem;
@@ -1281,6 +1293,52 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
 
     .rcard {
       height: 280px;
+    }
+  }
+
+  /* The first screen on laptops and desktops (30 Nov 2026, the owner: the question, the film and How it works fit in
+     one screen): the spacing, the title and the film follow the screen's height as well as its width. On tall
+     screens every value reaches the size it had before; on a 1280 x 720 laptop the steps end above the fold. */
+  @media (min-width: 861px) {
+    .sh {
+      padding-block: calc(var(--header-h) + clamp(1rem, 4.5svh, 4rem)) clamp(1.5rem, 4.5svh, 5rem);
+    }
+
+    .sh__title {
+      margin-top: clamp(0.75rem, 2svh, 1.25rem);
+      font-size: clamp(2.25rem, min(5.6vw, 7.6svh), 4.75rem);
+    }
+
+    .sh__line {
+      margin-top: clamp(0.75rem, 2svh, 1.25rem);
+      font-size: clamp(1.0625rem, 2.4svh, 1.25rem);
+    }
+
+    .sh__actions {
+      margin-top: clamp(1rem, 3svh, 2rem);
+    }
+
+    .sh__offer {
+      margin-top: clamp(0.75rem, 1.8svh, 1.25rem);
+    }
+
+    /* the film no taller than the screen leaves it: its width follows the height left over (16:10 under a 38 px bar) */
+    .sh__film {
+      width: min(100%, calc((100svh - var(--header-h) - 22rem) * 1.6));
+      justify-self: end;
+    }
+
+    .sh__how {
+      margin-top: clamp(1.5rem, 5svh, 4.5rem);
+    }
+
+    .sh__how .how__steps {
+      margin-top: clamp(0.6rem, 1.6svh, 1.25rem);
+      padding-top: clamp(1rem, 2.8svh, 1.75rem);
+    }
+
+    .how__text {
+      font-size: clamp(1.0625rem, min(1.1rem + 0.45vw, 2.6svh), 1.4375rem);
     }
   }
 

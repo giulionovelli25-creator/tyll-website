@@ -72,7 +72,7 @@ const de: Dict = {
     },
     tour: {
       title: 'Drei Stellen, an denen Sie Geld verlieren.',
-      text: 'Tyll prüft alle drei jede Nacht und fasst das Ergebnis um 7 Uhr in einem Bericht zusammen.',
+      text: 'Tyll prüft alle vier jede Nacht und fasst das Ergebnis um 7 Uhr in einem Bericht zusammen.',
       scene: 'Ein Grandhotel, zunächst nur eine Zeichnung, umgeben von losen Rechnungen, einem unordentlichen Lager und zu viel Ware vor der Tür. Tyll löst ein Problem nach dem anderen, jeder Teil des Gebäudes wird fertig, und das vollendete Hotel öffnet am Abend mit ankommenden und abreisenden Gästen.',
       play: 'Abspielen',
       pause: 'Pause',

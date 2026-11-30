@@ -7,6 +7,8 @@ export const tpl = {
   everything: t('Also in {name}', 'Auch in {name}', 'أيضًا في {name}', 'Anche in {name}'),
   seeEvery: t('See every feature', 'Alle Funktionen ansehen', 'اعرض كل الميزات', 'Vedi tutte le funzioni'),
   inDemo: t('In the demo', 'In der Demo', 'في العرض التوضيحي', 'Nella demo'),
+  // what a page holds besides its own feature, on the Solutions page's tile (30 Nov 2026)
+  holds: t('Also here: {list}.', 'Auch hier: {list}.', 'وهنا أيضًا: {list}.', 'Anche qui: {list}.'),
   questions: t('Questions kitchens ask', 'Fragen aus der Küche', 'أسئلة تطرحها المطابخ', 'Domande delle cucine'),
   simulated: t('Demo hotel, simulated data', 'Demo-Hotel, simulierte Daten', 'فندق تجريبي، بيانات محاكاة', 'Hotel demo, dati simulati'),
   exampleNote: t('Example figures from the demo hotel', 'Beispielzahlen aus dem Demo-Hotel', 'أرقام توضيحية من الفندق التجريبي', 'Cifre di esempio dall’hotel demo'),

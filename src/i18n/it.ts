@@ -73,7 +73,7 @@ const it: Dict = {
     },
     tour: {
       title: 'Tre punti in cui perdi denaro.',
-      text: 'Tyll controlla tutti e tre ogni notte e alle 7 ti manda tutto in un solo brief.',
+      text: 'Tyll controlla tutti e quattro ogni notte e alle 7 ti manda tutto in un solo brief.',
       scene: 'Un grand hotel, all’inizio solo un disegno circondato da fatture sparse, un magazzino in disordine e troppa merce fuori. Tyll risolve un problema dopo l’altro, ogni parte dell’edificio viene completata e l’hotel finito apre la sera con ospiti che arrivano e partono.',
       play: 'Riproduci',
       pause: 'Pausa',

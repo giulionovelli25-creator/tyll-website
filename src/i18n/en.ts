@@ -75,7 +75,7 @@ const en = {
     },
     tour: {
       title: 'Three places you lose money.',
-      text: 'Tyll checks all three every night and puts what it finds in one brief at 7 AM.',
+      text: 'Tyll checks all four every night and puts what it finds in one brief at 7 AM.',
       scene: 'A grand hotel, at first only a drawing surrounded by loose invoices, a storeroom in disorder and too much stock outside. Tyll deals with each problem in turn, each part of the building is completed, and the finished hotel opens in the evening with guests coming and going.',
       play: 'Play',
       pause: 'Pause',
