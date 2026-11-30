@@ -298,7 +298,7 @@ for (const lang of locales)
     await expect(hero.locator('.hero__label')).toHaveText(d.hero.for);
     await expect(hero.locator('h1')).toHaveText(d.hero.title);
     await expect(hero.locator('a')).toHaveCount(2);
-    await expect(hero.locator('.hero__how')).toHaveAttribute('href', '#chapter-stock');
+    await expect(hero.locator('.hero__how')).toHaveAttribute('href', '#leaks');
     await expect(hero.locator('.hero__offer')).toHaveText(d.home.tour.offer);
     const img = hero.locator('.hero__photo img');
     // the first image the page needs: loaded at once, at high priority

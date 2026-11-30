@@ -7,6 +7,7 @@
 // Arabic. On phones the words come first and the figure under them. Rises in as it comes into view where the browser
 // ties animation to the scroll; never under reduced motion. Copy: `waste` in src/content/home-page.ts.
 import { Picture } from 'astro:assets';
+import bin from '../../assets/photos/waste-bin.jpg';
 import FixCard from './FixCard.astro';
 import { waste as c } from '../../content/home-page';
 import type { Locale } from '../../i18n';
@@ -18,30 +19,28 @@ interface Props {
 const { lang } = Astro.props;
 
 // TODO(photo): the owner will add the professional kitchen photograph from the pitch deck as
-// src/assets/home/pro-kitchen.jpg. It is picked up here as soon as it exists; until then the hero's kitchen photograph
-// (public/media/hero/kitchen-*.webp) stands in.
+// src/assets/home/pro-kitchen.jpg. It is picked up here as soon as it exists. Until 30 Nov 2026 the hero's kitchen
+// photograph stood in, which repeated the opening (an independent review: it read as a placeholder); since then the
+// site's own Pexels photograph of trimmings going into the bin (waste-bin.jpg, in CREDITS.md) stands in.
 const found = import.meta.glob<{ default: ImageMetadata }>('../../assets/home/pro-kitchen.jpg', { eager: true });
 const pro = Object.values(found)[0]?.default;
+const photo = pro ?? bin;
+const focus = pro ? '50% 50%' : '50% 42%';
 ---
 
 <section class="waste on-dark" data-dark id={`chapter-${c.id}`} aria-labelledby="chapter-waste-title">
-  {
-    pro ? (
-      <Picture class="waste__photo" src={pro} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[960, 1440, 1920]} sizes="100vw" loading="lazy" decoding="async" />
-    ) : (
-      <img
-        class="waste__photo"
-        src="/media/hero/kitchen-1920.webp"
-        srcset="/media/hero/kitchen-1280.webp 1280w, /media/hero/kitchen-1920.webp 1920w"
-        sizes="100vw"
-        alt=""
-        width="1920"
-        height="1080"
-        loading="lazy"
-        decoding="async"
-      />
-    )
-  }
+  <Picture
+    class="waste__photo"
+    src={photo}
+    alt=""
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    widths={[960, 1440, 1920]}
+    sizes="100vw"
+    loading="lazy"
+    decoding="async"
+    style={`object-position: ${focus}`}
+  />
   <div class="waste__shade" aria-hidden="true"></div>
   <div class="wrap waste__in">
     <div class="waste__text reveal">

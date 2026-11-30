@@ -39,7 +39,7 @@ export const chapters: Chapter[] = [
     ),
     fix: t(
       'Tyll works out your stock every night from sales, deliveries and waste. You only spot check a few items.',
-      'Tyll berechnet Ihren Bestand jede Nacht aus Verkäufen, Lieferungen und Abfall. Sie prüfen nur noch wenige Artikel stichprobenartig.',
+      'Tyll berechnet den Bestand jede Nacht aus Verkäufen, Lieferungen und Abfall. Sie prüfen nur noch Stichproben.',
       'يحسب Tyll مخزونك كل ليلة من المبيعات والتوريدات والهدر. ولا تفحص إلا أصنافًا قليلة.',
       'Tyll calcola le tue scorte ogni notte da vendite, consegne e sprechi. Controlli a campione solo pochi articoli.',
     ),
@@ -57,13 +57,23 @@ export const chapters: Chapter[] = [
     ),
     fix: t(
       'Tomorrow’s order is ready for every supplier each morning, based on what you actually sell. No more extra, just in case.',
-      'Jeden Morgen liegt für jeden Lieferanten die Bestellung für morgen bereit, berechnet aus dem, was Sie wirklich verkaufen. Schluss mit dem Extra für alle Fälle.',
+      'Jeden Morgen steht die Bestellung für jeden Lieferanten bereit, nach dem, was Sie wirklich verkaufen. Kein Extra mehr für alle Fälle.',
       'كل صباح يكون طلب الغد جاهزًا لكل مورّد، بناءً على ما تبيعه فعلًا. لا مزيد من الطلب الزائد احتياطًا.',
       'Ogni mattina l’ordine di domani è pronto per ogni fornitore, in base a ciò che vendi davvero. Basta ordinare in più per sicurezza.',
     ),
     page: 'forecasting',
   },
 ];
+
+/** The four places in one section (30 Nov 2026, the owner chose "four on one screen" from five mockups: the four
+    chapters, picture beside text in a box, felt boxy and repeated one template four times). Its heading and line; the
+    four cards use the chapters' own words below (`chapters`, `waste`, `bills`), and the sourced 18% sits beside the
+    heading. */
+export const leaks = {
+  // 30 Nov 2026: "Where money leaves the kitchen." repeated the hero's headline under it
+  title: t('Four places money slips away.', 'Wo das Geld verschwindet.', 'أربعة مواضع يتسرّب منها المال.', 'Quattro punti in cui si perde denaro.'),
+  line: t('Tyll checks all four every night.', 'Tyll prüft alle vier jede Nacht.', 'يفحصها Tyll كلها كل ليلة.', 'Tyll li controlla tutti e quattro ogni notte.'),
+};
 
 /** Chapter 04 (29 Nov 2026 late, the owner: "Yes, add it"): the third place money leaves, the bills, after the waste
     chapter, on the light grey with its photograph on the end side. Built only from what the Flagged transactions and
@@ -80,7 +90,7 @@ export const bills: Chapter = {
   ),
   fix: t(
     'Tyll checks every bill overnight against what the kitchen and bar sent, and shows you only the ones worth a look.',
-    'Tyll prüft jede Rechnung über Nacht gegen das, was Küche und Bar geschickt haben, und zeigt Ihnen nur die, die einen Blick wert sind.',
+    'Tyll prüft nachts jede Rechnung gegen das, was Küche und Bar geschickt haben, und zeigt nur, was einen Blick wert ist.',
     'يفحص Tyll كل فاتورة ليلًا مقابل ما أرسله المطبخ والبار، ويعرض عليك فقط ما يستحق النظر.',
     'Tyll controlla ogni conto durante la notte con ciò che cucina e bar hanno mandato, e ti mostra solo quelli che meritano uno sguardo.',
   ),
@@ -119,31 +129,40 @@ export const waste = {
   },
 };
 
-/** The nightly check band, on the indigo, with the systems Tyll reads */
+/** The morning brief band, with the systems Tyll reads. Since 30 Nov 2026 right after the hero (an independent review:
+    the product showed up only on the fifth screen), so its words no longer repeat the hero's line: it says what the
+    reader gets at 7 AM. */
 export const band = {
-  label: t('One check, every night', 'Eine Prüfung, jede Nacht', 'فحص واحد كل ليلة', 'Un controllo, ogni notte'),
+  label: t('Every morning at 7', 'Jeden Morgen um 7', 'كل صباح في السابعة', 'Ogni mattina alle 7'),
   title: t(
-    'While you close, Tyll checks what was bought, stocked and sold.',
-    'Während Sie schließen, prüft Tyll, was eingekauft, gelagert und verkauft wurde.',
-    'بينما تُغلق، يفحص Tyll ما اشتُري وما خُزّن وما بيع.',
-    'Mentre chiudi, Tyll controlla cosa è stato comprato, immagazzinato e venduto.',
+    'One email tells you what to fix today.',
+    'Eine E-Mail sagt Ihnen, was heute zu tun ist.',
+    'رسالة واحدة تخبرك بما يجب إصلاحه اليوم.',
+    'Un’email ti dice cosa sistemare oggi.',
   ),
   // 30 Nov 2026: the morning brief itself in place of the four pills, which repeated the chapters' fixes
   brief: {
     title: t('Morning brief · 07:00', 'Morgenbericht · 07:00', 'الموجز الصباحي · 07:00', 'Brief del mattino · 07:00'),
     line: t(
-      'By 7 AM, one email tells you what you lost yesterday and the three things to do today.',
-      'Um 7 Uhr sagt Ihnen eine E-Mail, was Sie gestern verloren haben, und die drei Dinge, die heute zu tun sind.',
-      'في السابعة صباحًا، تخبرك رسالة واحدة بما خسرته أمس وبالأمور الثلاثة التي يجب فعلها اليوم.',
-      'Alle 7, un’email ti dice cosa hai perso ieri e le tre cose da fare oggi.',
+      'What you lost and where, then the three things to do first, each with what it is worth.',
+      'Was Sie verloren haben und wo, dann die drei Dinge, die zuerst zu tun sind, jeweils mit ihrem Wert.',
+      'ما خسرته وأين، ثم الأمور الثلاثة التي يجب فعلها أولًا، ولكلٍّ منها قيمته.',
+      'Cosa hai perso e dove, poi le tre cose da fare per prime, ciascuna con il suo valore.',
     ),
+    // the card's lead: the demo hotel's last 30 days (its own month line), in place of yesterday's €52
+    lead: {
+      lost: t('Lost in the last 30 days', 'In den letzten 30 Tagen verloren', 'خسارة آخر 30 يومًا', 'Perso negli ultimi 30 giorni'),
+      total: t('€11,228', '11.228 €', '€11,228', '11.228 €'),
+      split: t(
+        'Yesterday: €52 lost. Saved so far: €4,634.',
+        'Gestern: 52 € verloren. Bisher gespart: 4.634 €.',
+        'أمس: خسارة €52. التوفير حتى الآن: €4,634.',
+        'Ieri: 52 € persi. Risparmiati finora: 4.634 €.',
+      ),
+    },
   },
-  small: t(
-    'Read only. Nothing to install. Works with the systems you already run.',
-    'Nur lesend. Nichts zu installieren. Arbeitet mit den Systemen, die Sie schon nutzen.',
-    'للقراءة فقط. لا شيء للتثبيت. يعمل مع الأنظمة التي تستخدمها بالفعل.',
-    'Sola lettura. Niente da installare. Funziona con i sistemi che usi già.',
-  ),
+  // 30 Nov 2026: "Works with the systems you already run" is now the caption over the logos (`home.works.title`)
+  small: t('Read only. Nothing to install.', 'Nur lesend. Nichts zu installieren.', 'للقراءة فقط. لا شيء للتثبيت.', 'Sola lettura. Niente da installare.'),
   safe: t('Encrypted and hosted in the EU.', 'Verschlüsselt und in der EU gehostet.', 'مشفّرة ومستضافة في الاتحاد الأوروبي.', 'Cifrati e ospitati nell’UE.'),
   // the screen reader name of the moving row of logos
   systems: t('Systems Tyll works with', 'Systeme, mit denen Tyll arbeitet', 'الأنظمة التي يعمل معها Tyll', 'Sistemi con cui funziona Tyll'),
@@ -158,6 +177,4 @@ export const close = {
     'مكالمة مدتها 15 دقيقة عن مطبخك ومنافذك ومشترياتك، ثم تجربة مجانية لمدة 30 يومًا على بياناتك أنت.',
     'Una chiamata di 15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Poi un pilota gratuito di 30 giorni sui tuoi dati.',
   ),
-  more: t('See how it works', 'So funktioniert’s', 'اكتشف كيف يعمل', 'Scopri come funziona'),
-  small: t('No savings found, nothing to pay.', 'Keine Einsparung, nichts zu zahlen.', 'إن لم نجد توفيرًا، فلا تدفع شيئًا.', 'Nessun risparmio trovato, niente da pagare.'),
 };

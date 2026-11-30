@@ -11,7 +11,6 @@
 // motion the wave and the row stand still and the logos wrap into lines. Rises in as it comes into view where the
 // browser ties animation to the scroll. Copy: `band` in src/content/home-page.ts; the security link is
 // `security[lang].teaser.link`.
-import SilverWave from '../SilverWave.astro';
 import MorningCard from '../MorningCard.astro';
 import { band as c } from '../../content/home-page';
 import { security } from '../../content/security';
@@ -27,23 +26,28 @@ const d = t(lang);
 ---
 
 <section class="nb" aria-labelledby="nb-title">
-  <div class="nb__wave" aria-hidden="true">
-    <SilverWave phase={0.35} move opacity={0.5} />
-  </div>
   <div class="wrap nb__in">
     <div class="nb__text reveal">
       <p class="nb__label">{c.label[lang]}</p>
       <h2 id="nb-title" class="nb__title">{c.title[lang]}</h2>
       <p class="nb__line">{c.brief.line[lang]}</p>
       <p class="nb__small">{c.small[lang]}</p>
+      <!-- 30 Nov 2026: Book a demo where the reader first sees what they get (until then only in the hero and the close) -->
+      <a class="nb__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="home-brief">{d.cta.book}</a>
     </div>
     <!-- what arrives at 7 AM: the demo hotel's morning brief, as on How it works (30 Nov 2026, in place of the pills) -->
     <div class="nb__brief reveal">
-      <MorningCard lang={lang} title={c.brief.title[lang]} cta={false} />
+      <MorningCard
+        lang={lang}
+        title={c.brief.title[lang]}
+        cta={false}
+        lead={{ lost: c.brief.lead.lost[lang], total: c.brief.lead.total[lang], split: c.brief.lead.split[lang] }}
+      />
       <p class="nb__example">{d.howPage.phone.example}</p>
     </div>
   </div>
 
+  <p class="wrap nb__works">{d.home.works.title}</p>
   <div class="nb__row" dir="ltr" role="group" aria-label={c.systems[lang]}>
     <div class="nb__track">
       {
@@ -86,11 +90,6 @@ const d = t(lang);
     isolation: isolate;
   }
 
-  .nb__wave {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
 
   .nb__in {
     display: grid;
@@ -165,10 +164,43 @@ const d = t(lang);
     font-size: 1rem;
   }
 
+  .nb__book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    margin-top: 1.75rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .nb__book:hover {
+    background: var(--home-accent-hover);
+  }
+
+  .nb__book:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  /* the caption over the logos: why they are there */
+  .nb__works {
+    margin: clamp(3rem, 2.5rem + 2vw, 4.5rem) auto 0;
+    color: var(--steel);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
   /* ── The systems: one row that scrolls by itself, its edges faded ── */
   .nb__row {
     --logo-scale: 0.72;
-    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    margin-top: 1.25rem;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
     mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);

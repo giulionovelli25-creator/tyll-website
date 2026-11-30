@@ -14,9 +14,12 @@ interface Props {
   title?: string;
   /** false leaves the button at the foot out (the homepage band, 30 Nov 2026) */
   cta?: boolean;
+  /** a lead in place of yesterday's loss: the last 30 days, the demo's own month line (the homepage, 30 Nov 2026: the
+      €52 lead was smaller than every task under it); the month line at the foot is then left out */
+  lead?: { lost: string; total: string; split: string };
 }
 
-const { lang, float = false, link = true, title, cta: showCta = true } = Astro.props;
+const { lang, float = false, link = true, title, cta: showCta = true, lead } = Astro.props;
 const h = t(lang).hero;
 const cta = h.card.cta.replace(/\s*[→←]\s*$/, '');
 const arrow = lang === 'ar' ? '←' : '→';
@@ -25,10 +28,10 @@ const arrow = lang === 'ar' ? '←' : '→';
 <figure class:list={['morning', float && 'is-float']}>
   <figcaption class="morning__title">{title ?? h.card.title}</figcaption>
   <p class="morning__sum">
-    <span>{h.card.lost}</span>
-    <b dir="ltr">{h.card.total}</b>
+    <span>{lead?.lost ?? h.card.lost}</span>
+    <b dir="ltr">{lead?.total ?? h.card.total}</b>
   </p>
-  <p class="morning__split">{h.card.split}</p>
+  <p class="morning__split">{lead?.split ?? h.card.split}</p>
   <ul class="morning__day" role="list">
     {h.card.yesterday.map((line) => <li>{line}</li>)}
   </ul>
@@ -47,7 +50,7 @@ const arrow = lang === 'ar' ? '←' : '→';
       ))
     }
   </ol>
-  <p class="morning__month">{h.card.month}</p>
+  {!lead && <p class="morning__month">{h.card.month}</p>}
   {
     !showCta ? null : link ? (
       <a class="morning__cta" href={href('finance', lang)}>
@@ -106,6 +109,8 @@ const arrow = lang === 'ar' ? '←' : '→';
   .morning__sum b {
     color: var(--ink);
     font-weight: 400;
+    /* the figure and its currency on one line (German writes "11.228 €") */
+    white-space: nowrap;
   }
 
   .morning__split {

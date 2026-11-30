@@ -287,27 +287,35 @@ for (const lang of locales)
       const d = dict[lang];
       await page.goto(pages.home[lang]);
       const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((e) => e.className.split(' ')[0]));
-      expect(order).toEqual(['hero', 'ch', 'ch', 'waste', 'ch', 'nb', 'next', 'demo']);
+      // 30 Nov 2026: the four places on one screen (the owner's pick of five mockups), the morning brief, who builds
+      // Tyll, the close
+      expect(order).toEqual(['hero', 'lk', 'nb', 'fd', 'demo']);
       // nothing that came before, and no product screenshots, demo images or demo videos
       await expect(page.locator('.problem, .pc, .works, [data-places], [data-nums], .today, .where__panel, video')).toHaveCount(0);
       // under the hero's buttons: the free pilot and, since 30 Nov 2026, the first brief within 48 hours with no setup fee
       await expect(page.locator('.hero__promises li')).toHaveCount(2);
       await expect(page.locator('.hero__fast')).toContainText('48');
       expect(await page.evaluate(() => [...document.images].map((i) => i.getAttribute('src') ?? '').filter((s) => /film|demo|screen|reel/.test(s)))).toEqual([]);
-      // four chapters (the bills since 29 Nov 2026 late), each with its "How Tyll fixes it" panel and its way to the page that shows it
-      const cards = page.locator('.fixcard');
+      // the four places, each a photograph with its problem (the card's link, to the page that shows it) and how Tyll fixes it
+      const cards = page.locator('.lk__item');
       await expect(cards).toHaveCount(4);
       const leads = ['stock', 'forecasting', 'expiry', 'finance'] as const;
       for (let i = 0; i < 4; i++) {
-        await expect(cards.nth(i).locator('.fixcard__link')).toHaveAttribute('href', pages[leads[i]][lang]);
-        expect((await cards.nth(i).locator('.fixcard__text').innerText()).length).toBeGreaterThan(30);
+        await expect(cards.nth(i).locator('.lk__problem a')).toHaveAttribute('href', pages[leads[i]][lang]);
+        expect((await cards.nth(i).locator('.lk__fix p').innerText()).length).toBeGreaterThan(30);
       }
-      await expect(page.locator('#chapter-stock')).toHaveCount(1);
-      await expect(page.locator('#chapter-bills .ch__label')).toContainText('04 / 04');
-      // the chapters' photographs load lazily, below the hero
-      for (const img of await page.locator('.ch__photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
-      // the waste chapter's sourced figure
-      await expect(page.locator('.waste__source')).toHaveAttribute('href', /wrap\.ngo/);
+      // the old chapter anchors still land (on their cards), and the hero's link down goes to the four
+      for (const id of ['stock', 'purchasing', 'waste', 'bills']) await expect(page.locator(`#chapter-${id}`)).toHaveCount(1);
+      await expect(page.locator('.hero__how')).toHaveAttribute('href', '#leaks');
+      // the photographs load lazily, below the hero; the sourced figure beside the heading
+      for (const img of await page.locator('.lk__photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
+      await expect(page.locator('.lk__source')).toHaveAttribute('href', /wrap\.ngo/);
+      // on laptops and desktops the four fit one screen under the header, in a row
+      if (info.project.name.endsWith('1440')) {
+        expect((await page.locator('#leaks').boundingBox())!.height).toBeLessThanOrEqual(900 - 72);
+        const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+        expect(new Set(tops).size).toBe(1);
+      }
       // the band: the 7 AM morning brief itself, labelled as an example (30 Nov 2026, in place of four pills), the
       // systems twice for the loop (the second hidden from screen readers), the way to Security
       await expect(page.locator('.nb__pills')).toHaveCount(0);
@@ -317,28 +325,30 @@ for (const lang of locales)
       await expect(page.locator('.nb__set')).toHaveCount(2);
       await expect(page.locator('.nb__set').nth(1)).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('.nb__safe a')).toHaveAttribute('href', pages.security[lang]);
-      // keep exploring: Solutions, How it works and About us, no photograph twice on the page
-      await expect(page.locator('.next a')).toHaveCount(3);
-      for (const [i, key] of (['solutions', 'how', 'about'] as const).entries()) await expect(page.locator('.next a').nth(i)).toHaveAttribute('href', pages[key][lang]);
+      // Book a demo beside the brief, and the logos captioned (30 Nov 2026)
+      await expect(page.locator('.nb__book')).toHaveAttribute('href', pages.book[lang]);
+      await expect(page.locator('.nb__works')).toHaveText(d.home.works.title);
+      // who builds Tyll: the four founders with their photos, and the way to About us; no photograph twice on the page
+      await expect(page.locator('.fd__person')).toHaveCount(4);
+      await expect(page.locator('.fd__person img')).toHaveCount(4);
+      await expect(page.locator('.fd__link')).toHaveAttribute('href', pages.about[lang]);
+      // the brief leads with the last 30 days, not yesterday's smaller figure
+      await expect(page.locator('.nb__brief .morning__sum b')).toHaveText(/11[.,]228/);
       const photos = await page.evaluate(() =>
         [...document.querySelectorAll('main picture img')].flatMap((i) => decodeURIComponent((i as HTMLImageElement).src).match(/(?:photos\/|_astro\/)([\w-]+)/)?.[1] ?? []),
       );
-      expect(photos.length).toBeGreaterThan(4);
+      // the four chapters' photographs (jars, delivery, the bin since 30 Nov 2026, the order tickets)
+      expect(photos.length).toBeGreaterThanOrEqual(4);
       expect(new Set(photos).size, photos.join(' ')).toBe(photos.length);
-      // the close: Book a demo and How it works, then the free report for visitors not ready for a call (#report opens it)
+      // the close: one action, Book a demo, then the free report for visitors not ready for a call (#report opens it);
+      // "No savings found" is said once on the page, in the hero's pilot line
       await expect(page.locator('.demo__book')).toHaveAttribute('href', pages.book[lang]);
-      await expect(page.locator('.demo__more')).toHaveAttribute('href', pages.how[lang]);
+      await expect(page.locator('.demo__more, .demo__small, .next')).toHaveCount(0);
       await expect(page.locator('#report .offer__title')).toHaveText(d.home.report.title);
       await expect(page.locator('#report [data-report-open]')).toBeVisible();
       // nothing runs off the page sideways; buttons and links at least 44 px tall
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const sel of ['.hero__book', '.hero__how', '.fixcard__link', '.demo__book', '.demo__more']) expect((await page.locator(sel).first().boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
-      // on laptops chapter 02 is mirrored: its photograph comes first in reading order
-      if (info.project.name.endsWith('1440')) {
-        const [photo, text] = await Promise.all(['#chapter-purchasing .ch__photo', '#chapter-purchasing .ch__text'].map((sel) => page.locator(sel).boundingBox()));
-        if (lang === 'ar') expect(photo!.x).toBeGreaterThan(text!.x);
-        else expect(photo!.x).toBeLessThan(text!.x);
-      }
+      for (const sel of ['.hero__book', '.hero__how', '.demo__book', '.fd__link']) expect((await page.locator(sel).first().boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
     });
 
     test('the systems row loops by itself and stands still under reduced motion', async ({ page, browser }) => {

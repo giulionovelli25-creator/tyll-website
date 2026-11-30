@@ -146,7 +146,9 @@ const arrow = lang === 'ar' ? '←' : '→';
     transition: transform 0.25s var(--ease);
   }
 
+  /* two lines' room for every headline, so the names above them line up across the row (30 Nov 2026) */
   .next__line {
+    min-height: 2.4em;
     max-width: 22ch;
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);

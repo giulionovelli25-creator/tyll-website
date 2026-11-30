@@ -42,7 +42,7 @@ const d = t(lang);
     <p class="hero__sub rise" style="--d:0.3s">{d.hero.sub}</p>
     <div class="hero__actions rise" style="--d:0.5s">
       <a class="hero__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="hero">{d.cta.book}</a>
-      <a class="hero__how" href="#chapter-stock">
+      <a class="hero__how" href="#leaks">
         {d.hero.how} <span aria-hidden="true">↓</span>
       </a>
     </div>
@@ -101,11 +101,12 @@ const d = t(lang);
       linear-gradient(180deg, rgb(var(--night-rgb) / 0.55) 0%, rgb(var(--night-rgb) / 0.62) 55%, rgb(var(--night-rgb) / 0.92) 100%);
   }
 
+  /* upright screens: the shade's foot lighter (0.92 until 30 Nov 2026 read as a dead band under the words) */
   @media (max-aspect-ratio: 9/10) {
     .hero__shade {
       background:
         radial-gradient(ellipse 90% 46% at 50% 50%, rgb(var(--night-rgb) / 0.66), transparent 82%),
-        linear-gradient(180deg, rgb(var(--night-rgb) / 0.55) 0%, rgb(var(--night-rgb) / 0.62) 55%, rgb(var(--night-rgb) / 0.92) 100%);
+        linear-gradient(180deg, rgb(var(--night-rgb) / 0.55) 0%, rgb(var(--night-rgb) / 0.62) 55%, rgb(var(--night-rgb) / 0.72) 100%);
     }
   }
 
@@ -217,13 +218,17 @@ const d = t(lang);
     text-decoration-color: currentColor;
   }
 
+  /* the two promises as one block: their ticks share an edge, the block is centred (30 Nov 2026) */
   .hero__promises {
     display: grid;
     gap: 0.35rem;
-    justify-items: center;
-    margin: 1.25rem 0 0;
+    justify-items: start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.25rem auto 0;
     padding: 0;
     list-style: none;
+    text-align: start;
   }
 
   .hero__offer,
@@ -264,6 +269,10 @@ const d = t(lang);
   }
 
   @media (max-width: 640px) {
+    .hero {
+      padding-bottom: 2rem;
+    }
+
     .hero__sub {
       font-size: 1.0625rem;
     }

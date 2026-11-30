@@ -113,9 +113,10 @@ const { lang, fix, page, tone = 'light' } = Astro.props;
   /* over the waste chapter's photograph: dark glass, white words, the check in lilac */
   .fixcard--dark {
     border: 1px solid rgb(var(--paper-rgb) / 0.14);
-    background: rgb(var(--night-rgb) / 0.55);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    /* dense enough that the lamp behind it no longer shows as a streak (30 Nov 2026) */
+    background: rgb(var(--night-rgb) / 0.8);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
   }
 
   .fixcard--dark .fixcard__mark,
