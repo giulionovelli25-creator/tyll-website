@@ -289,7 +289,10 @@ for (const lang of locales)
       const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((e) => e.className.split(' ')[0]));
       // 30 Nov 2026: the four places on one screen (the owner's pick of five mockups), the morning brief, who builds
       // Tyll, the close
-      expect(order).toEqual(['hero', 'lk', 'nb', 'fd', 'demo']);
+      // (the same evening: the brief on the night as the page's second moment, the systems in a strip of their own)
+      expect(order).toEqual(['hero', 'lk', 'nb', 'sys', 'fd', 'demo']);
+      await expect(page.locator('.nb')).toHaveAttribute('data-dark', '');
+      await expect(page.locator('.nb__window .morning')).toHaveCount(1);
       // nothing that came before, and no product screenshots, demo images or demo videos
       await expect(page.locator('.problem, .pc, .works, [data-places], [data-nums], .today, .where__panel, video')).toHaveCount(0);
       // under the hero's buttons: the free pilot and, since 30 Nov 2026, the first brief within 48 hours with no setup fee
