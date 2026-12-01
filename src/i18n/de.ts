@@ -38,7 +38,7 @@ const de: Dict = {
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
     for: 'Bestand und Einkauf für Hotels und Restaurants',
-    sub: 'Tyll prüft jede Nacht, was Sie eingekauft, gelagert und verkauft haben, und sagt Ihnen, was fehlt und was Sie als Nächstes bestellen sollten.',
+    sub: 'Tyll prüft jede Nacht, was Sie eingekauft, gelagert und verkauft haben, und sagt Ihnen, was fehlt.',
     how: 'So funktioniert’s',
     try: 'Demo ausprobieren →',
     watch: 'So sieht es aus →',
@@ -49,7 +49,7 @@ const de: Dict = {
     play: 'Hintergrundvideo abspielen',
     // The flagged receipt lines' labels and the example morning card (fictional data, as the footer says)
     flags: ['Entfernt, ohne Grund', 'Ausschank nicht berechnet', 'Nicht auf der Zimmerrechnung', 'Doppelt berechnet', 'Kein Lieferschein'],
-    card: { title: 'Morgenbericht · Grand Hotel Lumière', lost: 'Gestern verloren', total: '52 €', split: '38 € Abfall, 0 € Bruch, 14 € nicht berechnete Getränke', yesterday: ['Umsatz 7.342 € mit 205 Gästen', '12 markierte Rechnungen noch offen, 1.245 € bis zur Prüfung'], todo: 'Drei Dinge für heute', rows: <[string, string, string][]>[['Wagyu-Hackfleisch morgen vor dem Mittagessen knapp', 'Mercado, gefährdet', '159 €'], ['Coca-Cola, 238 Dosen nicht nachvollziehbar', '30-Tage-Prüfung, geschätzt', '321 €'], ['Ausschank prüfen in der Bar Azulejo, Freitag Spätschicht', 'Bar Azulejo, nicht berechnet', '333 €']], month: 'Letzte 30 Tage: 11.228 € verloren, 4.634 € gespart, 41,3 % des Verlusts', cta: 'Morgenbericht öffnen →' },
+    card: { title: 'Morgenbericht · Grand Hotel Lumière', lost: 'Gestern verloren', total: '52 €', split: '38 € Abfall, 0 € Bruch, 14 € nicht berechnete Getränke', yesterday: ['Umsatz 7.342 € mit 205 Gästen', '13 markierte Rechnungen noch offen, 1.237 € gefährdet'], todo: 'Drei Dinge für heute', rows: <[string, string, string][]>[['Wagyu-Hackfleisch morgen vor dem Mittagessen knapp', 'Mercado, gefährdet', '159 €'], ['Coca-Cola, 375 Dosen nicht nachvollziehbar', '30-Tage-Prüfung, geschätzt', '506 €'], ['Ausschank prüfen in der Bar Azulejo, Freitag Spätschicht', 'Bar Azulejo, nicht berechnet', '333 €']], month: 'Letzte 30 Tage: 11.228 € verloren, 4.634 € gespart, 41,3 % des Verlusts', cta: 'Morgenbericht öffnen →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
@@ -61,7 +61,7 @@ const de: Dict = {
       cards: [
         { title: 'Morgenbericht · 07:00', figure: '11.228 €', unit: 'verloren in den letzten 30 Tagen', note: 'Gestern: 52 €. Bisher gespart: 4.634 €.', next: 'Drei Dinge für heute' },
         { title: 'Lagerbestand', figure: '159 €', unit: 'gefährdet vor dem Mittagessen morgen', note: 'Wagyu-Hackfleisch wird im Mercado knapp', next: 'Heute bestellen' },
-        { title: 'Markierte Transaktionen', figure: '321 €', unit: 'nicht nachvollziehbar', note: 'Coca-Cola: 238 Dosen in 30 Tagen, geschätzt', next: 'Dem Barmanager zuweisen' },
+        { title: 'Markierte Transaktionen', figure: '506 €', unit: 'nicht nachvollziehbar', note: 'Coca-Cola: 375 Dosen in 30 Tagen, geschätzt', next: 'Dem Barmanager zuweisen' },
         { title: 'Automatische Bestellung', figure: '06:00', unit: 'heutige Bestellung, automatisch aufgegeben', note: '36 Artikel, aus echtem Verbrauch berechnet', next: 'Nichts freizugeben: innerhalb Ihrer Limits' },
       ],
       nextLabel: 'Nächster Schritt',
@@ -260,7 +260,8 @@ const de: Dict = {
   },
   book: {
     title: 'Buchen Sie Ihre Demo.',
-    intro: 'Wir zeigen Ihnen Tyll und beantworten Ihre Fragen.',
+    intro: 'Ein Videogespräch von 15 Minuten über Ihre Küche, Ihre Outlets und Ihren Einkauf. Wir zeigen Ihnen Tyll an Ihrer heutigen Arbeitsweise.',
+    next: { title: 'Wie es weitergeht', steps: <[string, string][]>[['Das Gespräch', 'Wir sehen uns Ihre Outlets gemeinsam an und prüfen, ob Tyll passt.'], ['Innerhalb von 48 Stunden', 'Ihr erster Morgenbericht, aus Lesezugriff oder einem Umsatzexport.'], ['30 Tage kostenlos', 'Der Pilot läuft mit Ihren eigenen Daten. Findet er keine Einsparung, zahlen Sie nichts.']] },
     consentTitle: 'Wählen Sie einen Termin in unserem Buchungskalender',
     consentText:
       'Der Kalender wird von Calendly bereitgestellt. Wenn Sie ihn öffnen, verbindet sich Ihr Browser mit Calendly; dabei können Daten in den USA verarbeitet werden, und Calendly nutzt eigene Dienste, etwa für Statistik und Spam-Schutz. Ihre Eingaben gehen direkt an Calendly, um den Termin zu vereinbaren.',
@@ -283,7 +284,7 @@ const de: Dict = {
     title: 'Häufige Fragen',
     intro: 'Kurze Antworten auf die Fragen, die Gastronomie- und Hotelteams uns am häufigsten stellen.',
     more: 'Noch eine Frage?',
-    moreText: 'Ein Gespräch von 15 Minuten, unverbindlich. Wir antworten innerhalb von 24 Stunden.',
+    moreText: 'Ein Gespräch von 15 Minuten, unverbindlich. Oder schreiben Sie uns: Wir antworten innerhalb von 24 Stunden.',
     call: 'Gespräch buchen →',
     final: 'Noch unentschlossen? Sehen Sie es mit Ihren eigenen Zahlen.',
     groups: [

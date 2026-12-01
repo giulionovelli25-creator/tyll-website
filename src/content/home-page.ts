@@ -9,16 +9,6 @@ import type { Locale, SolutionKey } from '../i18n/routes';
 type Text = Record<Locale, string>;
 const t = (en: string, de: string, ar: string, it: string): Text => ({ en, de, ar, it });
 
-/** Under the hero's buttons, beside the free pilot (30 Nov 2026, to make the page a 10: how fast and how easy it is to
-    start). Word for word what the FAQ already promises (setup: "first morning brief within 48 hours, no visit and no IT
-    project"; cost: "there is no setup fee"). */
-export const heroFast = t(
-  'First morning brief within 48 hours. No setup fee, no IT project.',
-  'Erster Morgenbericht innerhalb von 48 Stunden. Keine Einrichtungsgebühr, kein IT-Projekt.',
-  'أول موجز صباحي خلال 48 ساعة. لا رسوم إعداد ولا مشروع تقنية معلومات.',
-  'Primo brief del mattino entro 48 ore. Nessun costo di attivazione, nessun progetto IT.',
-);
-
 /** The white card under each chapter's line, always shown */
 export const fixLabel = t('How Tyll fixes it', 'So löst Tyll das', 'كيف يحل Tyll ذلك', 'Come lo risolve Tyll');
 export const seeHow = t('See how', 'So geht’s', 'اكتشف كيف', 'Scopri come');
@@ -166,6 +156,195 @@ export const band = {
   safe: t('Encrypted and hosted in the EU.', 'Verschlüsselt und in der EU gehostet.', 'مشفّرة ومستضافة في الاتحاد الأوروبي.', 'Cifrati e ospitati nell’UE.'),
   // the screen reader name of the moving row of logos
   systems: t('Systems Tyll works with', 'Systeme, mit denen Tyll arbeitet', 'الأنظمة التي يعمل معها Tyll', 'Sistemi con cui funziona Tyll'),
+};
+
+/** The four cards after the hero (1 Dec 2026, the owner: keep the display of the four photo cards, but not "the 4 ways
+    you lose money", which looked too much like the solution pages; "switch it to something like we said before"). Where a
+    kitchen's answers live, in the order a kitchen works (it buys, stores, sells and throws away): each card the place's
+    name, what it knows, and where it sits and what it cannot tell you. Then one line on what Tyll does with all four. No
+    links to the solution pages. */
+export const sources = {
+  title: t(
+    'The answers are already in your kitchen. Just not in one place.',
+    'Die Antworten liegen schon in Ihrer Küche. Nur nicht an einem Ort.',
+    'الإجابات موجودة بالفعل في مطبخك، لكنها ليست في مكان واحد.',
+    'Le risposte sono già nella tua cucina. Solo non in un unico posto.',
+  ),
+  line: t(
+    'Tyll puts all four side by side every night, so what goes missing between them shows up the next morning.',
+    'Tyll legt alle vier jede Nacht nebeneinander. So zeigt sich am nächsten Morgen, was dazwischen verloren geht.',
+    'يضع Tyll الأربعة جنبًا إلى جنب كل ليلة، فيظهر في الصباح التالي ما يضيع بينها.',
+    'Tyll li mette tutti e quattro uno accanto all’altro ogni notte, così ciò che si perde nel mezzo emerge la mattina dopo.',
+  ),
+  // the lead-in to the 18% under the cards (it follows the last card, the bin)
+  close: t('And what ends up in the bin adds up.', 'Und was im Müll landet, summiert sich.', 'وما ينتهي في سلة المهملات يتراكم.', 'E ciò che finisce nel bidone si accumula.'),
+  items: [
+    {
+      label: t('01 · Deliveries', '01 · Lieferungen', '01 · التوريدات', '01 · Consegne'),
+      title: t('What you bought.', 'Was Sie gekauft haben.', 'ما اشتريته.', 'Cosa hai comprato.'),
+      text: t(
+        'On supplier invoices, with every price. They don’t say what was used.',
+        'Auf den Lieferantenrechnungen, mit jedem Preis. Was verbraucht wurde, steht dort nicht.',
+        'في فواتير الموردين، بكل سعر. لكنها لا تقول ما الذي استُخدم.',
+        'Sulle fatture dei fornitori, con ogni prezzo. Non dicono cosa è stato usato.',
+      ),
+    },
+    {
+      label: t('02 · Stock', '02 · Bestand', '02 · المخزون', '02 · Scorte'),
+      title: t('What you have.', 'Was Sie haben.', 'ما لديك.', 'Cosa hai.'),
+      text: t(
+        'On a clipboard, counted when someone has time. Out of date by the next delivery.',
+        'Auf dem Klemmbrett, gezählt, wenn jemand Zeit hat. Mit der nächsten Lieferung schon veraltet.',
+        'على لوح الجرد، يُعدّ حين يتوفر الوقت. ويصبح قديمًا مع التوريد التالي.',
+        'Su un foglio di inventario, contato quando qualcuno ha tempo. Già superato alla consegna successiva.',
+      ),
+    },
+    {
+      label: t('03 · Sales', '03 · Verkäufe', '03 · المبيعات', '03 · Vendite'),
+      title: t('What you sold.', 'Was Sie verkauft haben.', 'ما بعته.', 'Cosa hai venduto.'),
+      text: t(
+        'In the till, bill by bill. It doesn’t know what the kitchen sent out.',
+        'In der Kasse, Rechnung für Rechnung. Was die Küche herausgegeben hat, weiß sie nicht.',
+        'في الكاشير، فاتورة بفاتورة. لكنه لا يعرف ما الذي أخرجه المطبخ.',
+        'Nella cassa, conto per conto. Non sa cosa è uscito dalla cucina.',
+      ),
+    },
+    {
+      label: t('04 · Waste', '04 · Abfall', '04 · الهدر', '04 · Sprechi'),
+      title: t('What you threw away.', 'Was Sie weggeworfen haben.', 'ما رميته.', 'Cosa hai buttato.'),
+      text: t(
+        'In the bin, rarely written down. So it shows up nowhere else.',
+        'Im Mülleimer, selten notiert. Deshalb taucht es nirgends sonst auf.',
+        'في سلة المهملات، ونادرًا ما يُسجَّل. لذلك لا يظهر في أي مكان آخر.',
+        'Nel bidone, raramente annotato. Per questo non compare da nessun’altra parte.',
+      ),
+    },
+  ],
+};
+
+/** The problem and how Tyll helps, as one short animated scene (1 Dec 2026, the owner: the paragraph and its "How Tyll
+    helps" were "not nice"; "make a professional and visually appealing animation or effect that paraphrases it in a short
+    and thoughtful and level up way", on white). The headline, the four places a kitchen keeps its numbers (each a word
+    and where it lives), and one sentence for what Tyll does with them. */
+export const scattered = {
+  title: t(
+    'The answers are already in your kitchen. Just not in one place.',
+    'Die Antworten liegen schon in Ihrer Küche. Nur nicht an einem Ort.',
+    'الإجابات موجودة بالفعل في مطبخك، لكنها ليست في مكان واحد.',
+    'Le risposte sono già nella tua cucina. Solo non in un unico posto.',
+  ),
+  places: [
+    { word: t('Sales', 'Verkäufe', 'المبيعات', 'Vendite'), where: t('in the till', 'in der Kasse', 'في الكاشير', 'nella cassa') },
+    {
+      word: t('Deliveries', 'Lieferungen', 'التوريدات', 'Consegne'),
+      where: t('on supplier invoices', 'auf Lieferantenrechnungen', 'في فواتير الموردين', 'sulle fatture dei fornitori'),
+    },
+    { word: t('Stock', 'Bestand', 'المخزون', 'Scorte'), where: t('on a clipboard', 'auf dem Klemmbrett', 'على لوح الجرد', 'su un foglio di inventario') },
+    { word: t('Waste', 'Abfall', 'الهدر', 'Sprechi'), where: t('in the bin', 'im Mülleimer', 'في سلة المهملات', 'nel bidone') },
+  ],
+  then: t(
+    'Tyll puts them side by side every night. At 7 AM you know what was lost, where, and what to fix first.',
+    'Tyll legt sie jede Nacht nebeneinander. Um 7 Uhr wissen Sie, was verloren ging, wo, und was Sie zuerst angehen.',
+    'يضعها Tyll جنبًا إلى جنب كل ليلة. في السابعة صباحًا تعرف ما الذي ضاع، وأين، وما الذي تصلحه أولًا.',
+    'Tyll li mette uno accanto all’altro ogni notte. Alle 7 sai cosa si è perso, dove e cosa sistemare per primo.',
+  ),
+  more: t('See how it works', 'So funktioniert es', 'اكتشف كيف يعمل', 'Scopri come funziona'),
+};
+
+/** The three numbers (30 Nov 2026, the owner's brief; kept on 1 Dec 2026, "these are good numbers", in a new layout). Each
+    was opened at its source: WRAP's 18% (UK hospitality and food service, `waste.stat`), the Statistisches Bundesamt's
+    1.9 million tonnes for Germany's out-of-home catering (Außer-Haus-Verpflegung, reference year 2020, in the BMEL's "Zu gut
+    für die Tonne" sheet), and the hotel study behind the site's 7× (WRI and WRAP for Champions 12.3, 2018: 42 hotels, a
+    benefit-cost ratio of "nearly 7:1 over a three-year time frame", kitchen food waste). `value` counts up; `before` and
+    `unit` sit beside it, smaller (a word unit smaller still, on up to two lines); `said` is what a screen reader hears. */
+export const stats = {
+  title: t('The cost nobody puts on the menu.', 'Die Kosten, die auf keiner Karte stehen.', 'التكلفة التي لا تظهر في أي قائمة طعام.', 'Il costo che nessuno mette nel menu.'),
+  items: [
+    {
+      value: 18,
+      decimals: 0,
+      before: t('', '', '', ''),
+      unit: t('%', '%', '%', '%'),
+      words: false,
+      said: t('18%', '18 %', '18%', '18%'),
+      text: t(
+        'of the food bought by UK hospitality and food service is thrown away.',
+        'der in Hotellerie und Gastronomie in Großbritannien gekauften Lebensmittel werden weggeworfen.',
+        'من الطعام الذي يشتريه قطاع الضيافة وخدمات الطعام في المملكة المتحدة يُرمى.',
+        'del cibo acquistato da ospitalità e ristorazione nel Regno Unito viene buttato.',
+      ),
+      source: t('WRAP, 2025', 'WRAP, 2025', 'WRAP، 2025', 'WRAP, 2025'),
+      url: 'https://www.wrap.ngo/sites/default/files/2025-06/WRAP-UK-Food-Waste-and-Food-Surplus-Key-Facts-July-2025-v5.pdf',
+    },
+    {
+      value: 1.9,
+      decimals: 1,
+      before: t('', '', '', ''),
+      unit: t('million tonnes', 'Millionen Tonnen', 'مليون طن', 'milioni di tonnellate'),
+      words: true,
+      said: t('1.9 million tonnes', '1,9 Millionen Tonnen', '1.9 مليون طن', '1,9 milioni di tonnellate'),
+      text: t(
+        'of food thrown away every year by restaurants, canteens and caterers in Germany.',
+        'Lebensmittel werfen Restaurants, Kantinen und Caterer in Deutschland jedes Jahr weg.',
+        'من الطعام ترميها المطاعم والمقاصف وشركات التموين في ألمانيا كل عام.',
+        'di cibo buttate ogni anno da ristoranti, mense e catering in Germania.',
+      ),
+      source: t('Statistisches Bundesamt, 2020', 'Statistisches Bundesamt, 2020', 'Statistisches Bundesamt، 2020', 'Statistisches Bundesamt, 2020'),
+      url: 'https://zugutfuerdietonne.de/fileadmin/zgfdt/inhalt/Service/Materialdatein/7700_web_Juli_2023.pdf',
+    },
+    {
+      value: 7,
+      decimals: 0,
+      before: t('~', '~', 'نحو ', '~'),
+      unit: t('×', '×', '×', '×'),
+      words: false,
+      said: t('about 7 times', 'etwa das 7-Fache', 'نحو 7 أضعاف', 'circa 7 volte'),
+      text: t(
+        'back for every euro 42 hotels invested in cutting kitchen food waste, over three years.',
+        'Rendite auf jeden Euro, den 42 Hotels über drei Jahre in weniger Küchenabfall investiert haben.',
+        'عائدًا على كل يورو استثمره 42 فندقًا في خفض هدر المطبخ خلال ثلاث سنوات.',
+        'il ritorno su ogni euro che 42 hotel hanno investito in tre anni per ridurre lo spreco in cucina.',
+      ),
+      source: t('WRI and WRAP for Champions 12.3, 2018', 'WRI und WRAP für Champions 12.3, 2018', 'WRI وWRAP لصالح Champions 12.3، عام 2018', 'WRI e WRAP per Champions 12.3, 2018'),
+      url: 'https://champions123.org/the-business-case-for-reducing-food-loss-and-waste-hotels/',
+    },
+  ],
+};
+
+/** The systems section (1 Dec 2026): what works today, said as a way to start, from the FAQ's own promises (a sales
+    export to start, the first morning brief within 48 hours) and the Security page's status (direct connections on the
+    way) */
+export const systems = {
+  line: t(
+    'Start with a sales export and get your first brief within 48 hours. Direct connections are on the way.',
+    'Sie starten mit einem Verkaufsexport und erhalten Ihren ersten Morgenbericht innerhalb von 48 Stunden. Direkte Anbindungen folgen.',
+    'ابدأ بتصدير المبيعات واحصل على أول موجز خلال 48 ساعة. الربط المباشر في الطريق.',
+    'Si parte da un export delle vendite e il primo brief arriva entro 48 ore. Le connessioni dirette sono in arrivo.',
+  ),
+};
+
+/** The final section (30 Nov 2026, the owner's brief): book a demo, the three promises, the free report behind a quiet
+    link, and the founders' line with the way to About us */
+export const finale = {
+  title: t('Book a personalised demo.', 'Buchen Sie eine persönliche Demo.', 'احجز عرضًا توضيحيًا مخصصًا لك.', 'Prenota una demo personalizzata.'),
+  line: t(
+    '15 minutes about your kitchen, outlets and purchasing. Then a free 30 day pilot on your own data.',
+    '15 Minuten über Ihre Küche, Ihre Outlets und Ihren Einkauf. Danach ein kostenloser Pilot über 30 Tage mit Ihren eigenen Daten.',
+    '15 دقيقة عن مطبخك ومنافذك ومشترياتك، ثم تجربة مجانية لمدة 30 يومًا على بياناتك أنت.',
+    '15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Poi un pilota gratuito di 30 giorni sui tuoi dati.',
+  ),
+  ticks: [
+    t('Free 30 day pilot', 'Kostenloser Pilot über 30 Tage', 'تجربة مجانية لمدة 30 يومًا', 'Pilota gratuito di 30 giorni'),
+    t('First brief within 48 hours', 'Erster Morgenbericht in 48 Stunden', 'أول موجز صباحي خلال 48 ساعة', 'Primo brief del mattino entro 48 ore'),
+    t('No savings found, nothing to pay', 'Keine Einsparung, nichts zu zahlen', 'إن لم نجد توفيرًا، فلا تدفع شيئًا', 'Nessun risparmio trovato, niente da pagare'),
+  ],
+  report: t(
+    'Not ready for a call? Get a free purchasing report',
+    'Noch nicht bereit für ein Gespräch? Holen Sie sich einen kostenlosen Einkaufsbericht',
+    'لست مستعدًا لمكالمة بعد؟ احصل على تقرير مشتريات مجاني',
+    'Non sei pronto per una chiamata? Ricevi un report acquisti gratuito',
+  ),
+  story: t('Our story', 'Unsere Geschichte', 'قصتنا', 'La nostra storia'),
 };
 
 /** The closing call to action, on the night with the wave */

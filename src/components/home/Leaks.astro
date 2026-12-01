@@ -6,51 +6,43 @@
 // check and how Tyll fixes it, "See how" to the solution page that shows it. The problem is the card's link, stretched
 // over the whole card. Two in a row on tablets; on phones a row to swipe, the next card peeking in. The cards rise in
 // one after another as they come into view where the browser ties animation to the scroll; never under reduced motion.
-// Copy: `leaks` for the heading and line, and the chapters' own words (`chapters`, `waste`, `bills`) in
-// src/content/home-page.ts.
+// Since 1 Dec 2026 (the owner: keep this display, but not "the 4 ways you lose money", which read like the solution
+// pages): the four places a kitchen's answers live, in the order a kitchen works (deliveries, stock, sales, waste), each
+// with what it knows over its photograph and, under it, where it sits and what it cannot tell you; the heading says the
+// answers are already there, just not in one place, and the line what Tyll does with all four. No links to the solution
+// pages, no checks. Copy: `sources` in src/content/home-page.ts; the figure is `waste.stat`.
 import { Picture } from 'astro:assets';
-import Logo from '../Logo.astro';
 import jars from '../../assets/photos/how-count-jars.jpg';
 import delivery from '../../assets/photos/predictions-delivery.jpg';
 import bin from '../../assets/photos/waste-bin.jpg';
 import tickets from '../../assets/photos/reconciliation-tickets.jpg';
-import { leaks, chapters, waste, bills, seeHow } from '../../content/home-page';
-import { href, type Locale } from '../../i18n';
+import { sources, waste } from '../../content/home-page';
+import type { Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const items = [
-  { c: chapters[0], photo: jars, focus: '50% 50%' },
-  { c: chapters[1], photo: delivery, focus: '55% 45%' },
-  { c: waste, photo: bin, focus: '50% 40%' },
-  { c: bills, photo: tickets, focus: '62% 40%' },
+const photos = [
+  { photo: delivery, focus: '55% 45%' },
+  { photo: jars, focus: '50% 50%' },
+  { photo: tickets, focus: '62% 40%' },
+  { photo: bin, focus: '50% 40%' },
 ];
-// "01 / 04 · Stock" reads "01 · Stock" on a card
-const short = (label: string) => label.replace(/\s*\/\s*04/, '');
+const items = sources.items.map((c, i) => ({ c, ...photos[i] }));
 ---
 
 <section class="lk" id="leaks" aria-labelledby="lk-title">
   <div class="wrap">
     <div class="lk__head reveal">
-      <div>
-        <h2 id="lk-title" class="lk__title">{leaks.title[lang]}</h2>
-        <p class="lk__line">{leaks.line[lang]}</p>
-      </div>
-      <p class="lk__stat">
-        <strong>{waste.stat.figure[lang]}</strong>
-        <span>
-          {waste.stat.text[lang]}
-          <a class="lk__source" href={waste.stat.url} target="_blank" rel="noopener">{waste.stat.source[lang]}</a>
-        </span>
-      </p>
+      <h2 id="lk-title" class="lk__title">{sources.title[lang]}</h2>
+      <p class="lk__line">{sources.line[lang]}</p>
     </div>
     <ol class="lk__row" role="list">
       {
         items.map(({ c, photo, focus }, i) => (
-          <li class="lk__item" id={`chapter-${c.id}`} style={`--i:${i}`}>
+          <li class="lk__item" style={`--i:${i}`}>
             <div class="lk__photo">
               <Picture
                 src={photo}
@@ -58,114 +50,84 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
                 formats={['avif', 'webp']}
                 fallbackFormat="jpg"
                 widths={[320, 480, 640]}
-                sizes="(max-width: 700px) 78vw, (max-width: 1100px) 45vw, 290px"
+                sizes="(max-width: 700px) 120px, (max-width: 860px) 45vw, 290px"
                 loading="lazy"
                 decoding="async"
                 style={`object-position: ${focus}`}
               />
               <span class="lk__shade" aria-hidden="true" />
               <div class="lk__over">
-                <span class="lk__label">{short(c.label[lang])}</span>
-                <h3 class="lk__problem">
-                  <a href={href(c.page, lang)}>{c.title[lang]}</a>
-                </h3>
+                <span class="lk__label">{c.label[lang]}</span>
+                <h3 class="lk__problem">{c.title[lang]}</h3>
               </div>
             </div>
-            <div class="lk__fix">
-              <span class="lk__check" aria-hidden="true">
-                <Logo mark label="" />
-              </span>
-              <p>{c.fix[lang]}</p>
-            </div>
-            <span class="lk__see" aria-hidden="true">
-              {seeHow[lang]} <span class="flip-rtl">→</span>
-            </span>
+            <p class="lk__text">{c.text[lang]}</p>
           </li>
         ))
       }
     </ol>
+    <!-- (1 Dec 2026, the owner: the 18% "does not fit in" beside the heading) the sourced figure as the section's close,
+         under the cards -->
+    <p class="lk__lead reveal">{sources.close[lang]}</p>
+    <div class="lk__fact reveal">
+      <p class="lk__fig">{waste.stat.figure[lang]}</p>
+      <p class="lk__fact-text">
+        {waste.stat.text[lang]}
+        <a class="lk__source" href={waste.stat.url} target="_blank" rel="noopener">{waste.stat.source[lang]}</a>
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
+  /* (1 Dec 2026, the owner: "the information is a bit too condensed") the section is no longer squeezed into one screen:
+     more room above and below, the heading and its line on their own, taller photographs, more space between the cards
+     and under each, and the 18% as a quiet close under the cards */
   .lk {
-    padding-block: clamp(3rem, 2rem + 4vw, 6.5rem);
-    background: var(--page-deep);
+    padding-block: var(--home-section-y);
+    /* white (1 Dec 2026, the owner: never a tinted ground, "keep with white"; it was the light grey) */
+    background: var(--paper);
     color: var(--ink);
     scroll-margin-top: var(--header-h);
   }
 
   .lk__head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem 2rem;
-    align-items: flex-end;
-    justify-content: space-between;
+    max-width: 46rem;
   }
 
   .lk__title {
-    max-width: 14ch;
+    max-width: 24ch;
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.375rem, 1.6rem + 2.8vw, 3.75rem);
+    font-size: clamp(2.25rem, 1.5rem + 2.3vw, 3.375rem);
     font-weight: 300;
-    line-height: 1.04;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
   :global([dir='rtl']) .lk__title {
-    line-height: 1.3;
+    line-height: 1.35;
+  }
+
+  :global(html[lang='de']) .lk__title,
+  :global(html[lang='it']) .lk__title {
+    max-width: 28ch;
   }
 
   .lk__line {
-    margin: 0.9rem 0 0;
+    max-width: 38rem;
+    margin: 1.25rem 0 0;
     color: var(--graphite);
     font-size: 1.1875rem;
-  }
-
-  /* the sourced figure, as a quiet second voice beside the heading */
-  .lk__stat {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 1.1rem;
-    align-items: center;
-    max-width: 24rem;
-    margin: 0;
-  }
-
-  .lk__stat strong {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem);
-    font-weight: 300;
-    line-height: 1;
-  }
-
-  .lk__stat span {
-    color: var(--graphite);
-    font-size: 0.875rem;
-    line-height: 1.45;
-  }
-
-  .lk__source {
-    display: inline-block;
-    /* at least 24 px to tap */
-    padding-block: 0.2rem;
-    margin-inline-start: 0.35rem;
-    color: var(--steel);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .lk__source:hover {
-    color: var(--ink);
+    line-height: 1.55;
   }
 
   /* the four places */
   .lk__row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1rem, 0.5rem + 1vw, 1.5rem);
-    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    gap: 2.5rem clamp(1.25rem, 0.5rem + 1.4vw, 2rem);
+    margin: clamp(3rem, 2rem + 3vw, 4.5rem) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -181,7 +143,7 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: 18px;
     background: var(--night-1);
@@ -202,21 +164,21 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
     z-index: -2;
   }
 
-  /* one grade for the four photographs, as on the site's other photo cards, so they read as one set */
+  /* one colour treatment for the four photographs, so the green crate, the dark shelf, the warm receipts and the white
+     kitchen read as one set: less colour, a touch more contrast */
   .lk__photo :global(img) {
     object-fit: cover;
-    filter: var(--photo-grade);
-    transition: scale 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: saturate(0.62) contrast(1.06) brightness(0.97);
   }
 
   .lk__shade {
     z-index: -1;
-    /* deep enough up the card that a three line problem and its label (German) stay readable over bright paper */
-    background: linear-gradient(0deg, rgb(var(--night-rgb) / 0.92) 0%, rgb(var(--night-rgb) / 0.8) 45%, rgb(var(--night-rgb) / 0.35) 75%, transparent 100%);
+    /* deep enough up the card that a two line title and its label (German) stay readable over bright paper */
+    background: linear-gradient(0deg, rgb(var(--night-rgb) / 0.92) 0%, rgb(var(--night-rgb) / 0.8) 38%, rgb(var(--night-rgb) / 0.3) 66%, transparent 88%);
   }
 
   .lk__over {
-    padding: 1.4rem 1.4rem 1.5rem;
+    padding: 1.5rem;
   }
 
   .lk__label {
@@ -235,88 +197,79 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
   }
 
   .lk__problem {
-    margin: 0.55rem 0 0;
+    margin: 0.6rem 0 0;
+    color: var(--paper);
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1.12;
   }
 
   :global([dir='rtl']) .lk__problem {
     line-height: 1.35;
   }
 
-  /* the problem is the card's link, stretched over the whole card */
-  .lk__problem a {
-    color: var(--paper);
-    text-decoration: none;
+  /* under the card: where it sits and what it cannot tell you */
+  .lk__text {
+    margin: 1.25rem 0 0;
+    color: var(--graphite);
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  .lk__problem a::after {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: 18px;
-    content: '';
+  /* the close: a short lead-in in the serif, then the sourced figure, centred under the cards after a hairline */
+  .lk__lead {
+    max-width: none;
+    margin: clamp(4rem, 3rem + 3vw, 5.5rem) 0 0;
+    padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    border-top: 1px solid var(--card-border);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.3;
+    text-align: center;
   }
 
-  .lk__problem a:focus-visible {
-    outline: none;
+  .lk__fact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
   }
 
-  .lk__problem a:focus-visible::after {
-    outline: 2px solid var(--home-accent);
-    outline-offset: 4px;
+  .lk__fig {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    font-weight: 300;
+    line-height: 1;
   }
 
-  .lk__fix {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr);
-    gap: 0.75rem;
-    align-items: start;
-    margin-top: 1.1rem;
-  }
-
-  .lk__check {
-    display: block;
-    width: 22px;
-    margin-top: 0.2rem;
-    color: var(--home-accent);
-  }
-
-  .lk__check :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .lk__fix p {
+  .lk__fact-text {
+    max-width: 24rem;
     margin: 0;
     color: var(--graphite);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
-  .lk__see {
-    display: inline-flex;
-    gap: 0.35rem;
-    margin-top: 0.75rem;
-    margin-inline-start: calc(22px + 0.75rem);
-    color: var(--home-accent);
-    font-weight: 600;
+  .lk__source {
+    display: inline-block;
+    /* at least 24 px to tap */
+    padding-block: 0.2rem;
+    margin-inline-start: 0.35rem;
+    color: var(--steel);
+    font-size: 0.9375rem;
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--home-accent) 35%, transparent);
-    text-underline-offset: 4px;
+    text-underline-offset: 3px;
   }
 
-  .lk__item:hover .lk__see {
-    text-decoration-color: currentColor;
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .lk__item:hover .lk__photo :global(img) {
-      scale: 1.04;
-    }
+  .lk__source:hover {
+    color: var(--ink);
   }
 
   /* the cards rise in one after another as they come into view */
@@ -333,56 +286,22 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
   @keyframes lk-rise {
     from {
       opacity: 0;
-      translate: 0 32px;
+      translate: 0 20px;
     }
   }
 
-  /* laptops and desktops: the four on one screen. The heading on one line beside the figure, and the spacing and the
-     photographs' height follow the screen's height (a 3:4 photograph where there is room, shorter on short screens) */
-  @media (min-width: 861px) {
-    .lk {
-      padding-block: clamp(2.5rem, 7svh, 6.5rem);
-    }
-
-    .lk__title {
-      max-width: none;
-      font-size: clamp(2.25rem, min(1.4rem + 2.2vw, 6.5svh), 3.25rem);
-    }
-
-    .lk__line {
-      margin-top: clamp(0.4rem, 1.2svh, 0.9rem);
-    }
-
-    .lk__row {
-      margin-top: clamp(1.5rem, 4.5svh, 3.5rem);
-    }
-
-    .lk__photo {
-      height: clamp(15rem, 38svh, 26rem);
-      aspect-ratio: auto;
-    }
-
-    .lk__fix p {
-      font-size: clamp(0.9375rem, 2.1svh, 1rem);
-    }
-  }
-
-  /* small laptops and tablets in landscape: four narrow columns, so the photographs a little shorter and the room tighter */
+  /* small laptops and tablets in landscape: four narrow columns */
   @media (min-width: 861px) and (max-width: 1100px) {
-    .lk {
-      padding-block: clamp(2rem, 5svh, 4rem);
-    }
-
-    .lk__photo {
-      height: clamp(12rem, 31svh, 20rem);
-    }
-
     .lk__over {
-      padding: 1rem 1rem 1.1rem;
+      padding: 1.1rem;
     }
 
     .lk__problem {
       font-size: 1.375rem;
+    }
+
+    .lk__text {
+      font-size: 1rem;
     }
   }
 
@@ -390,7 +309,7 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
   @media (min-width: 701px) and (max-width: 860px) {
     .lk__row {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 2.5rem;
+      row-gap: 3rem;
     }
 
     .lk__photo {
@@ -398,35 +317,86 @@ const short = (label: string) => label.replace(/\s*\/\s*04/, '');
     }
   }
 
-  /* phones: a row to swipe, the next card peeking in */
+  /* phones (1 Dec 2026): a list, so all four show without a swipe. Each place is a row under a hairline: a small
+     photograph on the start side, and beside it its name, what it knows and what it cannot tell you */
   @media (max-width: 700px) {
-    .lk__row {
-      grid-template-columns: none;
-      grid-auto-columns: 80%;
-      grid-auto-flow: column;
-      gap: 1rem;
-      margin-inline: calc(var(--gut) * -1);
-      padding-inline: var(--gut);
-      overflow-x: auto;
-      scroll-padding-inline: var(--gut);
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+    .lk__line {
+      font-size: 1.125rem;
     }
 
-    .lk__row::-webkit-scrollbar {
-      display: none;
+    .lk__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--card-border);
     }
 
     .lk__item {
-      scroll-snap-align: start;
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      column-gap: 1.125rem;
+      align-content: start;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--card-border);
     }
 
     .lk__photo {
-      aspect-ratio: 4 / 5;
+      display: contents;
     }
 
-    .lk__stat {
-      max-width: none;
+    .lk__photo :global(picture) {
+      position: relative;
+      z-index: auto;
+      grid-row: 1 / span 2;
+      grid-column: 1;
+      width: 6.5rem;
+      height: 8.25rem;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--night-1);
+    }
+
+    .lk__photo :global(img) {
+      position: absolute;
+      inset: 0;
+      z-index: auto;
+    }
+
+    .lk__shade {
+      display: none;
+    }
+
+    .lk__over {
+      grid-column: 2;
+      padding: 0;
+    }
+
+    .lk__label {
+      color: var(--home-accent);
+    }
+
+    .lk__problem {
+      margin-top: 0.35rem;
+      color: var(--ink);
+      font-size: 1.5rem;
+    }
+
+    .lk__text {
+      grid-column: 2;
+      margin-top: 0.5rem;
+      font-size: 1.0625rem;
+    }
+
+    .lk__lead {
+      margin-top: 2.5rem;
+      padding-top: 0;
+      border-top: 0;
+      text-align: start;
+    }
+
+    .lk__fact {
+      justify-content: flex-start;
+      margin-top: 1rem;
     }
   }
 </style>

@@ -4,7 +4,6 @@ import Hero from './Hero.astro';
 import Leaks from './Leaks.astro';
 import NightlyBand from './NightlyBand.astro';
 import BookDemo from './BookDemo.astro';
-import Founders from './Founders.astro';
 import { site } from '../../config/site';
 import { t, type Locale } from '../../i18n';
 
@@ -55,9 +54,18 @@ const schema = {
   <!-- 30 Nov 2026: the four places where money leaves the kitchen on one screen (the owner chose it from five mockups;
        until then four chapters, a picture beside text in a box), then the 7 AM morning brief with the systems Tyll
        reads, who builds Tyll, and the close. The four chapter components stay in the project, unused. -->
+  <!-- 30 Nov 2026, the owner's brief "Improve the tyll.ai homepage": more room and fewer words, then the statistics
+       (Stats) between the morning brief and the systems (Systems, split from NightlyBand), and a new final section that
+       books the demo, keeps the free report behind a quiet link and ends on the founders' line with the way to About us
+       (so the founders' block, Founders.astro, is off the homepage; the file stays). -->
+  <!-- 1 Dec 2026 (the owner: keep the hero and the final section, "scrap every single design choice" in between and start
+       over): the problem told once as a paragraph with how Tyll helps (Field), the three numbers in a new layout (Stats),
+       and the original systems banner (Systems, restored). Leaks.astro and NightlyBand.astro stay in the project, unused. -->
+  <!-- 1 Dec 2026, last (the owner: "i like the original tyll.ai one more ... put it back"): the homepage as live on
+       tyll.ai (the four places, the morning brief with the systems strip), ending on the new "Book a personalised demo."
+       section without the founders' faces; the founders' block is off the page. The approved hero stays. -->
   <Hero lang={lang} />
   <Leaks lang={lang} />
   <NightlyBand lang={lang} />
-  <Founders lang={lang} />
   <BookDemo lang={lang} />
 </Base>

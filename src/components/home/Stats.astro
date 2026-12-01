@@ -1,0 +1,299 @@
+---
+// The three numbers (1 Dec 2026, the owner: "these are good numbers ... but I don't like the way that you are writing them
+// down, I want something more pleasing to look at"; until then a giant 18% beside two rows). On the band's indigo with
+// the site's wave faintly behind. The heading centred, then the three numbers as equals in three columns divided by
+// hairlines (one under another on phones): each a large light number in the serif, its sign or unit beside it (% and ×
+// at half size, a word unit small on up to two lines), one sentence and its source. Each number counts up once as the
+// row comes into view (about 1.2 s); a screen reader hears the real figure from a visually hidden twin, and without
+// JavaScript or under reduced motion the figures simply show. Copy and sources: `stats` in src/content/home-page.ts.
+import SilverWave from '../SilverWave.astro';
+import { stats as c } from '../../content/home-page';
+import type { Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+// Western digits in every language, as the site writes them; a decimal comma in German and Italian
+const numLocale = lang === 'ar' ? 'en' : lang;
+const fmt = (v: number, decimals: number) => new Intl.NumberFormat(numLocale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(v);
+---
+
+<section class="num on-dark" data-dark aria-labelledby="num-title" data-num>
+  <SilverWave phase={0.6} move tone="dark" opacity={0.25} />
+  <div class="wrap num__in">
+    <h2 id="num-title" class="num__title">{c.title[lang]}</h2>
+    <ul class="num__list" role="list">
+      {
+        c.items.map((s) => (
+          <li class="num__item">
+            <p class="num__fig">
+              <span class="visually-hidden">{s.said[lang]}</span>
+              <span class="num__show" aria-hidden="true">
+                {s.before[lang] && <span class="num__before">{s.before[lang].trim()}</span>}
+                <span class="num__core" dir={s.words ? undefined : 'ltr'}>
+                  <span class="num__value" data-value={s.value} data-decimals={s.decimals} data-locale={numLocale}>
+                    {fmt(s.value, s.decimals)}
+                  </span>
+                  <span class:list={['num__unit', s.words && 'num__unit--words']}>{s.unit[lang]}</span>
+                </span>
+              </span>
+            </p>
+            <p class="num__text">{s.text[lang]}</p>
+            <p class="num__source">
+              <a href={s.url} target="_blank" rel="noopener">
+                {s.source[lang]}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .num {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--home-section-y);
+    background: var(--home-band);
+    color: var(--on-dark);
+    isolation: isolate;
+  }
+
+  .num__in {
+    position: relative;
+    z-index: 1;
+  }
+
+  .num__title {
+    max-width: 22ch;
+    margin: 0 auto;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(2.125rem, 1.5rem + 2vw, 3.25rem);
+    font-weight: 300;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .num__title {
+    line-height: 1.35;
+  }
+
+  /* three equals, divided by hairlines */
+  .num__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: clamp(3.5rem, 2.5rem + 3vw, 5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .num__item {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    padding: 0.5rem clamp(1.25rem, 0.5rem + 2vw, 3rem);
+    text-align: center;
+  }
+
+  .num__item + .num__item {
+    border-inline-start: 1px solid rgb(var(--paper-rgb) / 0.18);
+  }
+
+  /* a flex row, so a small sign before the figure ("~") never sets the line's baseline */
+  .num__fig {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 2.5rem + 5.6vw, 8.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .num__show,
+  .num__core {
+    display: inline-flex;
+    gap: 0.06em;
+    align-items: flex-start;
+  }
+
+  .num__show {
+    gap: 0.05em;
+  }
+
+  .num__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* % and × at half size, at the top of the figures; "~" or "about" small before them */
+  .num__unit,
+  .num__before {
+    margin-top: 0.1em;
+    font-size: 0.45em;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  .num__before {
+    color: var(--stat-muted);
+  }
+
+  /* a word unit (million tonnes) small, on up to two lines, beside the figure */
+  .num__unit--words {
+    max-width: 5.5em;
+    margin-top: 0.42em;
+    margin-inline-start: 0.12em;
+    color: var(--stat-muted);
+    font-size: 0.2em;
+    line-height: 1.15;
+    text-align: start;
+  }
+
+  :global([dir='rtl']) .num__fig {
+    letter-spacing: 0;
+  }
+
+  .num__text {
+    max-width: 21rem;
+    margin: 1.5rem 0 0;
+    color: var(--stat-muted);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  .num__source {
+    margin: 1rem 0 0;
+    color: var(--struck-on-dark);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .num__source a {
+    display: inline-block;
+    /* at least 24 px to tap */
+    padding-block: 0.25rem;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--paper-rgb) / 0.35);
+    text-underline-offset: 3px;
+  }
+
+  .num__source a:hover {
+    color: var(--on-dark);
+    text-decoration-color: currentColor;
+  }
+
+  .num__source a:focus-visible {
+    border-radius: 2px;
+    outline: 2px solid var(--lilac);
+    outline-offset: 3px;
+  }
+
+  /* tablets: the figures a step smaller so three fit side by side */
+  @media (max-width: 1023px) {
+    .num__fig {
+      font-size: clamp(3.75rem, 1.5rem + 6vw, 5.5rem);
+    }
+
+    .num__unit--words {
+      font-size: 0.24em;
+    }
+  }
+
+  /* phones: one under another, a hairline between */
+  @media (max-width: 700px) {
+    .num__list {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 2.5rem;
+    }
+
+    .num__item {
+      padding: 2.25rem 0;
+    }
+
+    .num__item:first-child {
+      padding-top: 0.5rem;
+    }
+
+    .num__item + .num__item {
+      border-inline-start: 0;
+      border-top: 1px solid rgb(var(--paper-rgb) / 0.18);
+    }
+
+    .num__fig {
+      font-size: 5rem;
+    }
+
+    .num__text {
+      margin-top: 1rem;
+    }
+  }
+
+  /* the heading and the row rise 20 px as they come into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .num__title,
+      .num__list {
+        animation: num-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+
+  @keyframes num-in {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+</style>
+
+<script>
+  // Each figure counts up once, from 0 to its value, as the row comes into view (about 1.2 s, easing out). The real
+  // figure stays in the page for screen readers and when this does not run.
+  const section = document.querySelector<HTMLElement>('[data-num]');
+  const values = [...(section?.querySelectorAll<HTMLElement>('.num__value') ?? [])];
+  if (section && values.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const show = (el: HTMLElement, v: number) => {
+      const d = Number(el.dataset.decimals);
+      el.textContent = new Intl.NumberFormat(el.dataset.locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    };
+    const run = () => {
+      const start = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / 1200);
+        const e = 1 - (1 - t) ** 3;
+        values.forEach((el) => show(el, Number(el.dataset.value) * e));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    // from 0 only once the row is about to be seen, so it never shows zeros to anyone scrolling past fast
+    const list = section.querySelector('.num__list')!;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        // hold each figure's final width, so the row does not shift while the digits change
+        values.forEach((el) => {
+          el.style.display = 'inline-block';
+          el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+          el.style.textAlign = 'end';
+          show(el, 0);
+        });
+        run();
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(list);
+  }
+</script>

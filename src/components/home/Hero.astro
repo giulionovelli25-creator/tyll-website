@@ -5,11 +5,11 @@
 // upright 9:16 crop for screens narrower than 9:10), loaded first (eager, high priority), under the brief's shade (night
 // at 55% to 62% through the middle, 92% at the foot). Centred, at most 960 px: a lilac mono label (`hero.for`), the
 // headline (`hero.title`), one line (`hero.sub`), Book a demo as a white pill and "See how it works ↓" down to the first
-// chapter, and under them the free pilot with a lilac tick (`home.tour.offer`). On load the label, headline, line and
-// buttons rise in one after another (0, 0.15, 0.3 and 0.5 s); none of it under reduced motion. About 820 px tall on
-// laptops and desktops, one screen on phones.
+// chapter, and under them the free pilot with a lilac tick (`home.tour.offer`; the second promise, 48 hours and no
+// setup fee, went on 30 Nov 2026 with the brief "Improve the tyll.ai homepage": one tick only, the other promises sit in
+// the final section). On load the label, headline, line and buttons rise in one after another (0, 0.15, 0.3 and 0.5 s);
+// none of it under reduced motion. About 820 px tall on laptops and desktops, one screen on phones.
 import { href } from '../../i18n/routes';
-import { heroFast } from '../../content/home-page';
 import { t, type Locale } from '../../i18n';
 
 interface Props {
@@ -46,17 +46,11 @@ const d = t(lang);
         {d.hero.how} <span aria-hidden="true">↓</span>
       </a>
     </div>
-    <!-- the free pilot, and since 30 Nov 2026 how fast and how easy it is to start (the FAQ's own promises) -->
-    <ul class="hero__promises rise" style="--d:0.5s" role="list">
-      <li class="hero__offer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        {d.home.tour.offer}
-      </li>
-      <li class="hero__fast">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-        {heroFast[lang]}
-      </li>
-    </ul>
+    <!-- the free pilot, one tick -->
+    <p class="hero__offer rise" style="--d:0.5s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      <span>{d.home.tour.offer}</span>
+    </p>
   </div>
 </section>
 
@@ -154,6 +148,12 @@ const d = t(lang);
     font-size: clamp(2.5rem, 5.4vw, 4.75rem);
   }
 
+  /* the Italian sentence is the longest: a wider line and a step smaller, so it holds two lines on laptops */
+  :global(html[lang='it']) .hero__title {
+    max-width: 28ch;
+    font-size: clamp(2.5rem, 4.6vw, 4.25rem);
+  }
+
   :global([dir='rtl']) .hero__title {
     letter-spacing: 0;
     line-height: 1.25;
@@ -218,32 +218,19 @@ const d = t(lang);
     text-decoration-color: currentColor;
   }
 
-  /* the two promises as one block: their ticks share an edge, the block is centred (30 Nov 2026) */
-  .hero__promises {
-    display: grid;
-    gap: 0.35rem;
-    justify-items: start;
-    width: fit-content;
-    max-width: 100%;
-    margin: 1.25rem auto 0;
-    padding: 0;
-    list-style: none;
-    text-align: start;
-  }
-
-  .hero__offer,
-  .hero__fast {
+  .hero__offer {
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
-    max-width: none;
+    max-width: 100%;
+    margin: 1.5rem 0 0;
     color: var(--on-dark-soft);
-    font-size: 0.9375rem;
-    line-height: 1.45;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: start;
   }
 
-  .hero__offer svg,
-  .hero__fast svg {
+  .hero__offer svg {
     flex: none;
     width: 1.05rem;
     height: 1.05rem;
@@ -274,7 +261,7 @@ const d = t(lang);
     }
 
     .hero__sub {
-      font-size: 1.0625rem;
+      font-size: 1.125rem;
     }
 
     .hero__actions {
@@ -287,20 +274,13 @@ const d = t(lang);
       justify-content: center;
     }
 
-    .hero__promises {
-      justify-items: start;
-    }
-
-    .hero__offer,
-    .hero__fast {
+    .hero__offer {
       align-items: flex-start;
-      font-size: 0.875rem;
-      text-align: start;
+      font-size: 0.9375rem;
     }
 
-    .hero__offer svg,
-    .hero__fast svg {
-      margin-top: 0.15rem;
+    .hero__offer svg {
+      margin-top: 0.2rem;
     }
   }
 </style>

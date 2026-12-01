@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import { test, expect, type Page, type ConsoleMessage } from '@playwright/test';
 import { pages, locales, solutionKeys, featureKeys, holds, legacy, redirectsIn, type Locale, type PageKey } from '../src/i18n/routes';
 import { dict } from '../src/i18n';
+import { about } from '../src/content/about';
+import * as home from '../src/content/home-page';
 import type { Solution } from '../src/content/solutions';
 import type { SustainabilityCopy } from '../src/content/sustainability';
 
@@ -282,7 +284,7 @@ test.describe('films with reduced motion', () => {
 // ── 8. The homepage's story, number carousel and free report form ──
 for (const lang of locales)
   test.describe(`homepage ${lang}`, () => {
-    test('the hero, four chapters with their fix always shown, the nightly check band and the close', async ({ page }, info) => {
+    test('the hero, the four places, the morning brief with the systems, and the final section', async ({ page }, info) => {
       // 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage"
       const d = dict[lang];
       await page.goto(pages.home[lang]);
@@ -290,68 +292,87 @@ for (const lang of locales)
       // 30 Nov 2026: the four places on one screen (the owner's pick of five mockups), the morning brief, who builds
       // Tyll, the close
       // (the same evening: the brief on the night as the page's second moment, the systems in a strip of their own)
-      expect(order).toEqual(['hero', 'lk', 'nb', 'sys', 'fd', 'demo']);
+      expect(order).toEqual(['hero', 'lk', 'nb', 'sys', 'fin']);
       await expect(page.locator('.nb')).toHaveAttribute('data-dark', '');
-      await expect(page.locator('.nb__window .morning')).toHaveCount(1);
       // nothing that came before, and no product screenshots, demo images or demo videos
       await expect(page.locator('.problem, .pc, .works, [data-places], [data-nums], .today, .where__panel, video')).toHaveCount(0);
-      // under the hero's buttons: the free pilot and, since 30 Nov 2026, the first brief within 48 hours with no setup fee
-      await expect(page.locator('.hero__promises li')).toHaveCount(2);
-      await expect(page.locator('.hero__fast')).toContainText('48');
+      // the approved hero: one tick, the free pilot
+      await expect(page.locator('.hero__offer')).toHaveCount(1);
+      await expect(page.locator('.hero__fast, .fd, .sc, .num')).toHaveCount(0);
       expect(await page.evaluate(() => [...document.images].map((i) => i.getAttribute('src') ?? '').filter((s) => /film|demo|screen|reel/.test(s)))).toEqual([]);
-      // the four places, each a photograph with its problem (the card's link, to the page that shows it) and how Tyll fixes it
+      // (1 Dec 2026) the four cards say where a kitchen's answers live, not four problems: no links to the solution pages
+      await expect(page.locator('.lk__title')).toHaveText(home.sources.title[lang]);
       const cards = page.locator('.lk__item');
       await expect(cards).toHaveCount(4);
-      const leads = ['stock', 'forecasting', 'expiry', 'finance'] as const;
       for (let i = 0; i < 4; i++) {
-        await expect(cards.nth(i).locator('.lk__problem a')).toHaveAttribute('href', pages[leads[i]][lang]);
-        expect((await cards.nth(i).locator('.lk__fix p').innerText()).length).toBeGreaterThan(30);
+        await expect(cards.nth(i).locator('.lk__problem')).toHaveText(home.sources.items[i].title[lang]);
+        await expect(cards.nth(i).locator('.lk__text')).toHaveText(home.sources.items[i].text[lang]);
       }
-      // the old chapter anchors still land (on their cards), and the hero's link down goes to the four
-      for (const id of ['stock', 'purchasing', 'waste', 'bills']) await expect(page.locator(`#chapter-${id}`)).toHaveCount(1);
+      await expect(page.locator('.lk a:not(.lk__source)')).toHaveCount(0);
       await expect(page.locator('.hero__how')).toHaveAttribute('href', '#leaks');
       // the photographs load lazily, below the hero; the sourced figure beside the heading
       for (const img of await page.locator('.lk__photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
       await expect(page.locator('.lk__source')).toHaveAttribute('href', /wrap\.ngo/);
-      // on laptops and desktops the four fit one screen under the header, in a row
+      // on laptops and desktops the four in a row (since 1 Dec 2026 with room to breathe, not squeezed into one screen),
+      // and the 18% as the section's close under the cards, not beside the heading
       if (info.project.name.endsWith('1440')) {
-        expect((await page.locator('#leaks').boundingBox())!.height).toBeLessThanOrEqual(900 - 72);
         const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
         expect(new Set(tops).size).toBe(1);
       }
-      // the band: the 7 AM morning brief itself, labelled as an example (30 Nov 2026, in place of four pills), the
-      // systems twice for the loop (the second hidden from screen readers), the way to Security
-      await expect(page.locator('.nb__pills')).toHaveCount(0);
-      await expect(page.locator('.nb__brief .morning')).toHaveCount(1);
-      await expect(page.locator('.nb__brief .morning__cta')).toHaveCount(0);
-      await expect(page.locator('.nb__example')).toHaveText(d.howPage.phone.example);
+      await expect(page.locator('.lk__head .lk__stat, .lk__head .lk__fig')).toHaveCount(0);
+      expect(await page.locator('.lk__lead').evaluate((e) => e.previousElementSibling?.classList.contains('lk__row') && e.nextElementSibling?.classList.contains('lk__fact'))).toBe(true);
+      // the band: the 7 AM morning brief set as type on the night (1 Dec 2026: no mail window beside a column of text),
+      // labelled as an example; the systems twice for the loop (the second hidden from screen readers), Security
+      await expect(page.locator('.nb__window, .nb .morning')).toHaveCount(0);
+      await expect(page.locator('.nb__things li')).toHaveCount(3);
+      // labelled as an example at the top, beside the brief's name (1 Dec 2026)
+      await expect(page.locator('.nb__meta .nb__demo')).toHaveText(d.howPage.phone.example);
+      // the 18% under the cards follows a short lead-in
+      await expect(page.locator('.lk__lead')).toHaveText(home.sources.close[lang]);
       await expect(page.locator('.nb__set')).toHaveCount(2);
       await expect(page.locator('.nb__set').nth(1)).toHaveAttribute('aria-hidden', 'true');
       await expect(page.locator('.nb__safe a')).toHaveAttribute('href', pages.security[lang]);
       // Book a demo beside the brief, and the logos captioned (30 Nov 2026)
       await expect(page.locator('.nb__book')).toHaveAttribute('href', pages.book[lang]);
       await expect(page.locator('.nb__works')).toHaveText(d.home.works.title);
-      // who builds Tyll: the four founders with their photos, and the way to About us; no photograph twice on the page
-      await expect(page.locator('.fd__person')).toHaveCount(4);
-      await expect(page.locator('.fd__person img')).toHaveCount(4);
-      await expect(page.locator('.fd__link')).toHaveAttribute('href', pages.about[lang]);
-      // the brief leads with the last 30 days, not yesterday's smaller figure
-      await expect(page.locator('.nb__brief .morning__sum b')).toHaveText(/11[.,]228/);
+      // the brief leads with the last 30 days, and its figure ends on the real value after counting up
+      await page.locator('.nb__brief').scrollIntoViewIfNeeded();
+      await expect(page.locator('.nb__total')).toHaveText(/11[.,]228/);
       const photos = await page.evaluate(() =>
         [...document.querySelectorAll('main picture img')].flatMap((i) => decodeURIComponent((i as HTMLImageElement).src).match(/(?:photos\/|_astro\/)([\w-]+)/)?.[1] ?? []),
       );
       // the four chapters' photographs (jars, delivery, the bin since 30 Nov 2026, the order tickets)
       expect(photos.length).toBeGreaterThanOrEqual(4);
       expect(new Set(photos).size, photos.join(' ')).toBe(photos.length);
-      // the close: one action, Book a demo, then the free report for visitors not ready for a call (#report opens it);
-      // "No savings found" is said once on the page, in the hero's pilot line
-      await expect(page.locator('.demo__book')).toHaveAttribute('href', pages.book[lang]);
-      await expect(page.locator('.demo__more, .demo__small, .next')).toHaveCount(0);
-      await expect(page.locator('#report .offer__title')).toHaveText(d.home.report.title);
-      await expect(page.locator('#report [data-report-open]')).toBeVisible();
+      // the final section: Book a demo, three promises, the free report behind a link, the founders' small faces in the
+      // corner with the About page's line, and Our story (the founders' block itself is off the page)
+      const fin = page.locator('.fin');
+      await expect(fin.locator('.fin__book')).toHaveAttribute('href', pages.book[lang]);
+      await expect(fin.locator('.fin__ticks li')).toHaveCount(3);
+      await expect(fin.locator('#report .fin__offer-title')).toHaveText(d.home.report.title);
+      await expect(fin.locator('.fin__foot p')).toHaveText(about[lang].story.title);
+      await expect(fin.locator('.fin__foot a')).toHaveAttribute('href', pages.about[lang]);
+      await expect(fin.locator('.fin__faces img')).toHaveCount(4);
       // nothing runs off the page sideways; buttons and links at least 44 px tall
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-      for (const sel of ['.hero__book', '.hero__how', '.demo__book', '.fd__link']) expect((await page.locator(sel).first().boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
+      for (const sel of ['.hero__book', '.hero__how', '.fin__book', '.fin__foot a']) expect((await page.locator(sel).first().boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
+    });
+
+    test('the report link opens the free report form and moves the focus into it', async ({ page }) => {
+      await page.goto(pages.home[lang]);
+      const link = page.locator('[data-fin-report]');
+      const clip = page.locator('.fin__clip');
+      // closed by default, and nothing inside it takes the focus
+      await expect(link).toHaveAttribute('aria-expanded', 'false');
+      await expect(clip).toHaveCSS('visibility', 'hidden');
+      await expect(page.locator('.fin .rf__closed')).toBeHidden();
+      await link.scrollIntoViewIfNeeded();
+      await link.click();
+      await expect(link).toHaveAttribute('aria-expanded', 'true');
+      await expect(clip).toHaveCSS('visibility', 'visible');
+      await expect(page.locator('.fin .rf')).toHaveClass(/is-open/);
+      await expect(page.locator('.fin input[name="name"]')).toBeFocused();
+      expect((await page.locator('[data-fin-drop]').boundingBox())!.height).toBeGreaterThan(300);
     });
 
     test('the systems row loops by itself and stands still under reduced motion', async ({ page, browser }) => {
@@ -567,7 +588,7 @@ for (const lang of locales)
     // Book a demo into the booking page, and the way down to the first chapter
     await expect(page.locator('.hero a')).toHaveCount(2);
     await expect(page.locator('.hero__book')).toHaveAttribute('href', pages.book[lang]);
-    // the Scan strip is gone (26 Nov 2026); the nightly check band links to the Security page
+    // the Scan strip is gone (26 Nov 2026); the systems section links to the Security page
     await expect(page.locator('#scan')).toHaveCount(0);
     await expect(page.locator('.nb__safe a')).toHaveAttribute('href', pages.security[lang]);
     expect((await request.get(pages.security[lang])).status()).toBe(200);

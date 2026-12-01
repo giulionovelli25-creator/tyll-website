@@ -31,7 +31,7 @@ export const placesUi = {
   ticket: t('Ticket', 'Bon', 'التذكرة', 'Comanda'),
   table: t('Table 12', 'Tisch 12', 'الطاولة 12', 'Tavolo 12'),
   room: t('Room 1412', 'Zimmer 1412', 'الغرفة 1412', 'Camera 1412'),
-  cans: t('238 cans', '238 Dosen', '238 علبة', '238 lattine'),
+  cans: t('375 cans', '375 Dosen', '375 علبة', '375 lattine'),
 };
 
 export const numbersUi = {

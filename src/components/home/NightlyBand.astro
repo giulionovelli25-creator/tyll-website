@@ -1,19 +1,20 @@
 ---
-// The morning brief, and then the systems (30 Nov 2026, the owner: "make it better", the page "not as good as it
-// should be"; after the hero the page had no second moment, and the product was a small card on white). Two sections:
+// The morning brief, and then the systems (30 Nov 2026). Two sections:
 //
-// 1. The brief, on the night with the brand's moving silver wave, the page's second big moment: on the start side the
-//    lilac label, the heading in white, one line, "Read only. Nothing to install." and a white Book a demo; on the end
-//    side the morning brief itself in a mail window (a bar with three dots, "Inbox" and 07:00; `MorningCard`, the demo
-//    hotel's figures, leading with its last 30 days, labelled as an example), large, on a soft light. When the window
-//    comes into view its lead and its three tasks arrive one after another (about a second); without JavaScript or
-//    under reduced motion they simply show.
-// 2. The systems, on white: the caption "Works with the systems you already run", the makers' own logos in their own
-//    colours (src/config/integrations.ts; the few published only in white are darkened) as one row that scrolls by
-//    itself (60 s a loop, the list twice, its edges faded, the other way in Arabic; still and wrapped under reduced
-//    motion), and the way to Security.
-// Copy: `band` in src/content/home-page.ts; the security link is `security[lang].teaser.link`.
-import MorningCard from '../MorningCard.astro';
+// 1. The brief, on the night with the brand's moving silver wave. Since 1 Dec 2026 (the owner: text on the left and a
+//    box on the right was "really really bad", "super AI"; "come up with something different") the brief is not a
+//    mail window beside a column of text: it is set as type straight on the night, centred like a printed statement.
+//    The lilac label, the heading and its line centred; then, between hairlines, "Morning brief · 07:00", the demo
+//    hotel's last 30 days as one large figure that counts up once, yesterday's line, and "Three things to do today" as
+//    three ruled lines, each a number, what to do and where, and what it is worth; "Example from the demo hotel" under
+//    them; then "Read only. Nothing to install." and a white Book a demo. The lines arrive one after another as the
+//    brief comes into view (about a second); without JavaScript or under reduced motion everything simply shows.
+// 2. The systems, on white, unchanged: the caption "Works with the systems you already run", the makers' own logos in
+//    their own colours (src/config/integrations.ts; the few published only in white are darkened) as one row that
+//    scrolls by itself (60 s a loop, the list twice, its edges faded, the other way in Arabic; still and wrapped under
+//    reduced motion), and the way to Security.
+// Copy: `band` in src/content/home-page.ts and the brief's rows `hero.card` in the language files; the security link is
+// `security[lang].teaser.link`.
 import SilverWave from '../SilverWave.astro';
 import { band as c } from '../../content/home-page';
 import { security } from '../../content/security';
@@ -31,28 +32,46 @@ const d = t(lang);
 <section class="nb on-dark" data-dark aria-labelledby="nb-title" data-nb>
   <SilverWave phase={0.25} move tone="dark" />
   <div class="wrap nb__in">
-    <div class="nb__text reveal">
+    <div class="nb__head">
       <p class="nb__label">{c.label[lang]}</p>
       <h2 id="nb-title" class="nb__title">{c.title[lang]}</h2>
       <p class="nb__line">{c.brief.line[lang]}</p>
+    </div>
+
+    <!-- the brief itself, set as type -->
+    <div class="nb__brief" data-nb-brief>
+      <!-- what this is, said at the top, beside the brief's name, so its figures never read as a real result -->
+      <p class="nb__meta">
+        <span>{c.brief.title[lang]}</span>
+        <span class="nb__demo">{d.howPage.phone.example}</span>
+      </p>
+      <div class="nb__lead nb__step" style="--s:0">
+        <p class="nb__lost">{c.brief.lead.lost[lang]}</p>
+        <p class="nb__total" data-total={c.brief.lead.total[lang]} data-locale={lang === 'ar' ? 'en' : lang}>{c.brief.lead.total[lang]}</p>
+        <p class="nb__split">{c.brief.lead.split[lang]}</p>
+      </div>
+      <p class="nb__todo nb__step" style="--s:1">{d.hero.card.todo}</p>
+      <ol class="nb__things" role="list">
+        {
+          d.hero.card.rows.map(([what, where, amount], i) => (
+            <li class="nb__thing nb__step" style={`--s:${i + 2}`}>
+              <span class="nb__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span class="nb__what">
+                <span class="nb__task">{what}</span>
+                <span class="nb__where">{where}</span>
+              </span>
+              <span class="nb__amt">{amount}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="nb__cta">
       <p class="nb__small">{c.small[lang]}</p>
       <a class="nb__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="home-brief">{d.cta.book}</a>
-    </div>
-    <div class="nb__brief">
-      <div class="nb__window">
-        <div class="nb__bar" aria-hidden="true">
-          <span class="nb__dots"><i></i><i></i><i></i></span>
-          <span class="nb__inbox">{d.howPage.shot.inbox}</span>
-          <span class="nb__time" dir="ltr">07:00</span>
-        </div>
-        <MorningCard
-          lang={lang}
-          title={c.brief.title[lang]}
-          cta={false}
-          lead={{ lost: c.brief.lead.lost[lang], total: c.brief.lead.total[lang], split: c.brief.lead.split[lang] }}
-        />
-      </div>
-      <p class="nb__example">{d.howPage.phone.example}</p>
     </div>
   </div>
 </section>
@@ -92,12 +111,11 @@ const d = t(lang);
 </section>
 
 <style>
-  /* ── 1. The brief, on the night ── */
+  /* ── 1. The brief, on the night, set as type ── */
   .nb {
     position: relative;
     overflow: hidden;
-    /* follows the screen's height too, so on a 1280 x 720 laptop the window shows whole */
-    padding-block: clamp(4rem, min(3.5rem + 5vw, 10svh), 8rem);
+    padding-block: clamp(5rem, 3.5rem + 5vw, 8.5rem);
     background: var(--night-1);
     color: var(--on-dark);
     isolation: isolate;
@@ -107,14 +125,12 @@ const d = t(lang);
     position: relative;
     z-index: 1;
     display: grid;
-    gap: clamp(3rem, 2rem + 4vw, 6rem);
-    align-items: center;
+    justify-items: center;
   }
 
-  @media (min-width: 1024px) {
-    .nb__in {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 35rem);
-    }
+  .nb__head {
+    max-width: 44rem;
+    text-align: center;
   }
 
   .nb__label {
@@ -134,32 +150,181 @@ const d = t(lang);
   }
 
   .nb__title {
-    max-width: 14ch;
     margin: 1.1rem 0 0;
     color: var(--on-dark);
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 1.7rem + 3vw, 4.25rem);
+    font-size: clamp(2.375rem, 1.6rem + 2.6vw, 4rem);
     font-weight: 300;
-    line-height: 1.04;
+    line-height: 1.06;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   :global([dir='rtl']) .nb__title {
-    line-height: 1.3;
+    line-height: 1.35;
     letter-spacing: 0;
   }
 
   .nb__line {
-    max-width: 30rem;
-    margin: 1.5rem 0 0;
+    max-width: 34rem;
+    margin: 1.25rem auto 0;
     color: var(--on-dark-soft);
-    font-size: 1.1875rem;
+    font-size: 1.125rem;
     line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  /* the brief: a printed statement on the night, between hairlines (its lines as wide as the brief, not the site's
+     paragraph measure) */
+  .nb__brief :is(p, .nb__lead) {
+    max-width: none;
+  }
+
+  .nb__brief {
+    width: 100%;
+    max-width: 50rem;
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    border-top: 1px solid rgb(var(--paper-rgb) / 0.22);
+  }
+
+  .nb__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    justify-content: space-between;
+    margin: 0;
+    padding-block: 0.9rem;
+    color: var(--struck-on-dark);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* the note in plain words, not the mono label */
+  .nb__demo {
+    color: var(--on-dark-soft);
+    font-family: var(--font);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  :global([dir='rtl']) .nb__meta {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  .nb__lead {
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border-top: 1px solid rgb(var(--paper-rgb) / 0.12);
+  }
+
+  .nb__lost {
+    margin: 0;
+    color: var(--on-dark-soft);
+    font-size: 1.0625rem;
+  }
+
+  .nb__total {
+    margin: 0.35rem 0 0;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :global([dir='rtl']) .nb__total {
+    letter-spacing: 0;
+  }
+
+  .nb__split {
+    margin: 0.9rem 0 0;
+    color: var(--struck-on-dark);
+    font-size: 1rem;
+  }
+
+  .nb__todo {
+    margin: 0;
+    padding-block: 1.25rem 0.9rem;
+    border-top: 1px solid rgb(var(--paper-rgb) / 0.12);
+    color: var(--lilac);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  :global([dir='rtl']) .nb__todo {
+    font-family: inherit;
+    font-size: 0.875rem;
+    letter-spacing: 0;
+  }
+
+  /* the three things: ruled lines, the amount at the end */
+  .nb__things {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid rgb(var(--paper-rgb) / 0.22);
+  }
+
+  .nb__thing {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(var(--paper-rgb) / 0.12);
+  }
+
+  .nb__n {
+    color: var(--lilac);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .nb__what {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .nb__task {
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(1.3125rem, 1.1rem + 0.7vw, 1.75rem);
+    font-weight: 300;
+    line-height: 1.25;
+  }
+
+  .nb__where {
+    color: var(--struck-on-dark);
+    font-size: 0.9375rem;
+  }
+
+  .nb__amt {
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    font-weight: 300;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nb__cta {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
   }
 
   .nb__small {
-    margin: 0.75rem 0 0;
+    margin: 0;
     color: var(--on-dark-soft);
     font-size: 0.9375rem;
   }
@@ -169,7 +334,6 @@ const d = t(lang);
     align-items: center;
     justify-content: center;
     min-height: 54px;
-    margin-top: 2rem;
     padding: 0 1.75rem;
     border-radius: 999px;
     background: var(--paper);
@@ -188,110 +352,34 @@ const d = t(lang);
     outline-offset: 3px;
   }
 
-  /* the brief in a mail window, on a soft light */
-  .nb__brief {
-    position: relative;
-    width: 100%;
-    max-width: 35rem;
-    justify-self: center;
-  }
-
-  .nb__brief::before {
-    position: absolute;
-    inset: -18% -14%;
-    z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--lilac) 22%, transparent), transparent);
-    content: '';
-  }
-
-  .nb__window {
-    overflow: hidden;
-    border-radius: 20px;
-    background: var(--paper);
-    box-shadow: 0 50px 110px -30px rgb(var(--black-rgb) / 0.65);
-  }
-
-  .nb__bar {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    height: 42px;
-    padding: 0 16px;
-    border-bottom: 1px solid var(--card-border);
-    color: var(--steel);
-    font-size: 0.8125rem;
-  }
-
-  .nb__dots {
-    display: flex;
-    gap: 6px;
-  }
-
-  .nb__dots i {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--sand-600);
-  }
-
-  .nb__inbox {
-    font-weight: 600;
-  }
-
-  .nb__time {
-    justify-self: end;
-  }
-
-  /* the card is the window's body: no card of its own, a little more room */
-  .nb__window :global(.morning) {
-    padding: 1.6rem 1.75rem 1.5rem;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .nb__window :global(.morning__sum) {
-    font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem);
-  }
-
-  .nb__example {
-    margin: 1rem 0 0;
-    color: var(--on-dark-soft);
-    font-size: 0.8125rem;
-    text-align: center;
-  }
-
-  /* the lead and the three tasks arrive one after another as the window comes into view */
-  .nb.is-armed :global(.morning__sum),
-  .nb.is-armed :global(.morning__split),
-  .nb.is-armed :global(.morning__rows li) {
+  /* the lead and the three lines arrive one after another as the brief comes into view */
+  .nb.is-armed .nb__step {
     opacity: 0;
-    translate: 0 12px;
+    translate: 0 16px;
   }
 
-  .nb.is-in :global(.morning__sum),
-  .nb.is-in :global(.morning__split),
-  .nb.is-in :global(.morning__rows li) {
+  .nb.is-in .nb__step {
     opacity: 1;
     translate: 0 0;
     transition:
-      opacity 0.55s ease,
-      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.55s ease calc(var(--s) * 0.16s),
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--s) * 0.16s);
   }
 
-  .nb.is-in :global(.morning__split) {
-    transition-delay: 0.12s;
-  }
+  @media (max-width: 640px) {
+    .nb__line {
+      font-size: 1.0625rem;
+    }
 
-  .nb.is-in :global(.morning__rows li:nth-child(1)) {
-    transition-delay: 0.35s;
-  }
+    .nb__thing {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      row-gap: 0.4rem;
+    }
 
-  .nb.is-in :global(.morning__rows li:nth-child(2)) {
-    transition-delay: 0.55s;
-  }
-
-  .nb.is-in :global(.morning__rows li:nth-child(3)) {
-    transition-delay: 0.75s;
+    .nb__amt {
+      grid-column: 2;
+      font-size: 1.5rem;
+    }
   }
 
   /* ── 2. The systems, on white ── */
@@ -388,10 +476,6 @@ const d = t(lang);
   }
 
   @media (max-width: 640px) {
-    .nb__line {
-      font-size: 1.0625rem;
-    }
-
     .nb__row {
       --logo-scale: 0.6;
     }
@@ -460,20 +544,37 @@ const d = t(lang);
 </style>
 
 <script>
-  // The brief's lead and tasks arrive once, as its window comes into view. Without JavaScript or under reduced motion
-  // they simply show.
+  // The brief's lines arrive once, one after another, as it comes into view, and the large figure counts up to its real
+  // value (about 1.2 s). Without JavaScript or under reduced motion everything simply shows.
   const band = document.querySelector<HTMLElement>('[data-nb]');
-  const win = band?.querySelector('.nb__window');
-  if (band && win && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const brief = band?.querySelector<HTMLElement>('[data-nb-brief]');
+  if (band && brief && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     band.classList.add('is-armed');
+    const total = brief.querySelector<HTMLElement>('.nb__total');
+    const text = total?.dataset.total ?? '';
+    const digits = text.match(/\d[\d.,]*/)?.[0] ?? '';
+    const value = Number(digits.replace(/[.,]/g, ''));
+    const fmt = new Intl.NumberFormat(total?.dataset.locale);
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
-        band.classList.add('is-in');
         io.disconnect();
+        band.classList.add('is-in');
+        if (!total || !value) return;
+        // hold the figure's width, so the line does not shift while the digits change
+        total.style.minWidth = `${total.getBoundingClientRect().width}px`;
+        const start = performance.now();
+        const step = (now: number) => {
+          const p = Math.min(1, (now - start) / 1200);
+          const n = Math.round(value * (1 - (1 - p) ** 3));
+          total.textContent = text.replace(digits, fmt.format(n));
+          if (p < 1) requestAnimationFrame(step);
+          else total.textContent = text;
+        };
+        requestAnimationFrame(step);
       },
-      { threshold: 0.35 },
+      { threshold: 0.3 },
     );
-    io.observe(win);
+    io.observe(brief);
   }
 </script>

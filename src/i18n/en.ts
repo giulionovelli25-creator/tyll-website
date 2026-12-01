@@ -41,7 +41,7 @@ const en = {
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
     for: 'Stock and purchasing for hotels and restaurants',
-    sub: 'Tyll checks what you bought, stocked and sold every night, and tells you what went missing and what to order next.',
+    sub: 'Tyll checks what you bought, stocked and sold every night, and tells you what went missing.',
     how: 'See how it works',
     try: 'Try the demo →',
     watch: 'Watch it work →',
@@ -52,7 +52,7 @@ const en = {
     play: 'Play background video',
     // The flagged receipt lines' labels, and the example morning brief (the demo's fictional data, as the footer says)
     flags: ['Removed, no reason', 'Unbilled pour', 'Not on room folio', 'Billed twice', 'No delivery note'],
-    card: { title: 'Morning brief · Grand Hotel Lumière', lost: 'Lost yesterday', total: '€52', split: '€38 waste, €0 breakage, €14 drinks not billed', yesterday: ['Revenue €7,342 from 205 guests', '12 flagged bills still open, €1,245 until checked'], todo: 'Three things to do today', rows: <[string, string, string][]>[['Wagyu beef mince short before lunch tomorrow', 'Mercado, at risk', '€159'], ['Coca-Cola, 238 cans not accounted for', '30 day check, an estimate', '€321'], ['Check pouring at Bar Azulejo, Friday late shift', 'Bar Azulejo, not billed', '€333']], month: 'Last 30 days: €11,228 lost, €4,634 saved, 41.3% of the loss', cta: 'Open the morning brief →' },
+    card: { title: 'Morning brief · Grand Hotel Lumière', lost: 'Lost yesterday', total: '€52', split: '€38 waste, €0 breakage, €14 drinks not billed', yesterday: ['Revenue €7,342 from 205 guests', '13 flagged bills still open, €1,237 at risk'], todo: 'Three things to do today', rows: <[string, string, string][]>[['Wagyu beef mince short before lunch tomorrow', 'Mercado, at risk', '€159'], ['Coca-Cola, 375 cans not accounted for', '30 day check, an estimate', '€506'], ['Check pouring at Bar Azulejo, Friday late shift', 'Bar Azulejo, not billed', '€333']], month: 'Last 30 days: €11,228 lost, €4,634 saved, 41.3% of the loss', cta: 'Open the morning brief →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
@@ -64,7 +64,7 @@ const en = {
       cards: [
         { title: 'Morning brief · 07:00', figure: '€11,228', unit: 'lost in the last 30 days', note: 'Yesterday: €52. Saved so far: €4,634.', next: 'Three things to do today' },
         { title: 'Stock levels', figure: '€159', unit: 'at risk before lunch tomorrow', note: 'Wagyu beef mince runs short at Mercado', next: 'Order today' },
-        { title: 'Flagged transactions', figure: '€321', unit: 'not accounted for', note: 'Coca-Cola: 238 cans in 30 days, an estimate', next: 'Assign it to the bar manager' },
+        { title: 'Flagged transactions', figure: '€506', unit: 'not accounted for', note: 'Coca-Cola: 375 cans in 30 days, an estimate', next: 'Assign it to the bar manager' },
         { title: 'Automatic ordering', figure: '06:00', unit: 'today’s order, placed by itself', note: '36 items, worked out from real use', next: 'Nothing to approve: it stayed within your limits' },
       ],
       nextLabel: 'Next step',
@@ -264,7 +264,9 @@ const en = {
   },
   book: {
     title: 'Book your demo.',
-    intro: 'We show you Tyll and answer your questions.',
+    intro: 'A 15 minute video call about your kitchen, outlets and purchasing. We show you Tyll on the way you work today.',
+    // What happens next, under the booking card (30 Nov 2026): the site's own facts (How it works step 1, the FAQ's setup answer, the free pilot)
+    next: { title: 'What happens next', steps: <[string, string][]>[['The call', 'We look at your outlets together and check that Tyll fits.'], ['Within 48 hours', 'Your first morning brief, from read only access or a sales export.'], ['30 days free', 'The pilot runs on your own data. No savings found, nothing to pay.']] },
     consentTitle: 'Choose a time in our booking calendar',
     consentText:
       'The calendar is provided by Calendly. When you open it, your browser connects to Calendly, which may process your data in the USA and uses its own services, for example for statistics and spam protection. The details you enter go directly to Calendly to arrange the call.',
@@ -287,7 +289,7 @@ const en = {
     title: 'Frequently asked questions',
     intro: 'Short answers to the questions hospitality teams ask us most.',
     more: 'Have another question?',
-    moreText: 'A 15 minute call, no commitment. We reply within 24 hours.',
+    moreText: 'A 15 minute call, no commitment. Or email us: we reply within 24 hours.',
     call: 'Book a call →',
     final: 'Still deciding? See it on your own numbers.',
     // Fifteen questions in three groups (10 Nov 2026; four added on 24 Nov 2026 for scanning, WhatsApp, credit requests and price rises).

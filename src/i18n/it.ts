@@ -39,7 +39,7 @@ const it: Dict = {
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
     for: 'Scorte e acquisti per hotel e ristoranti',
-    sub: 'Ogni notte Tyll controlla cosa hai comprato, immagazzinato e venduto, e ti dice cosa manca e cosa ordinare.',
+    sub: 'Ogni notte Tyll controlla cosa hai comprato, immagazzinato e venduto, e ti dice cosa manca.',
     how: 'Scopri come funziona',
     try: 'Prova la demo →',
     watch: 'Guardalo all’opera →',
@@ -50,7 +50,7 @@ const it: Dict = {
     play: 'Riproduci il video di sfondo',
     // The flagged receipt lines' labels and the example morning card (fictional data, as the footer says)
     flags: ['Rimosso, senza motivo', 'Versato, non fatturato', 'Non sul conto camera', 'Fatturato due volte', 'Nessuna bolla'],
-    card: { title: 'Brief del mattino · Grand Hotel Lumière', lost: 'Perso ieri', total: '52 €', split: '38 € sprechi, 0 € rotture, 14 € bevande non fatturate', yesterday: ['Ricavi 7.342 € da 205 ospiti', '12 conti segnalati ancora aperti, 1.245 € da controllare'], todo: 'Tre cose da fare oggi', rows: <[string, string, string][]>[['Carne macinata di wagyu insufficiente prima del pranzo di domani', 'Mercado, a rischio', '159 €'], ['Coca-Cola, 238 lattine non giustificate', 'Controllo a 30 giorni, una stima', '321 €'], ['Controlla la mescita al Bar Azulejo, venerdì turno serale', 'Bar Azulejo, non fatturato', '333 €']], month: 'Ultimi 30 giorni: 11.228 € persi, 4.634 € risparmiati, il 41,3% della perdita', cta: 'Apri il brief del mattino →' },
+    card: { title: 'Brief del mattino · Grand Hotel Lumière', lost: 'Perso ieri', total: '52 €', split: '38 € sprechi, 0 € rotture, 14 € bevande non fatturate', yesterday: ['Ricavi 7.342 € da 205 ospiti', '13 conti segnalati ancora aperti, 1.237 € a rischio'], todo: 'Tre cose da fare oggi', rows: <[string, string, string][]>[['Carne macinata di wagyu insufficiente prima del pranzo di domani', 'Mercado, a rischio', '159 €'], ['Coca-Cola, 375 lattine non giustificate', 'Controllo a 30 giorni, una stima', '506 €'], ['Controlla la mescita al Bar Azulejo, venerdì turno serale', 'Bar Azulejo, non fatturato', '333 €']], month: 'Ultimi 30 giorni: 11.228 € persi, 4.634 € risparmiati, il 41,3% della perdita', cta: 'Apri il brief del mattino →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
@@ -62,7 +62,7 @@ const it: Dict = {
       cards: [
         { title: 'Brief del mattino · 07:00', figure: '11.228 €', unit: 'persi negli ultimi 30 giorni', note: 'Ieri: 52 €. Risparmiati finora: 4.634 €.', next: 'Tre cose da fare oggi' },
         { title: 'Livelli di scorta', figure: '159 €', unit: 'a rischio prima del pranzo di domani', note: 'Carne macinata di wagyu insufficiente al Mercado', next: 'Ordina oggi' },
-        { title: 'Transazioni segnalate', figure: '321 €', unit: 'non giustificati', note: 'Coca-Cola: 238 lattine in 30 giorni, una stima', next: 'Assegnala al bar manager' },
+        { title: 'Transazioni segnalate', figure: '506 €', unit: 'non giustificati', note: 'Coca-Cola: 375 lattine in 30 giorni, una stima', next: 'Assegnala al bar manager' },
         { title: 'Ordine automatico', figure: '06:00', unit: 'ordine di oggi, inviato da solo', note: '36 articoli, calcolati dal consumo reale', next: 'Niente da approvare: entro i tuoi limiti' },
       ],
       nextLabel: 'Prossimo passo',
@@ -261,7 +261,8 @@ const it: Dict = {
   },
   book: {
     title: 'Prenota la tua demo.',
-    intro: 'Ti mostriamo Tyll e rispondiamo alle tue domande.',
+    intro: 'Una videochiamata di 15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Ti mostriamo Tyll sul modo in cui lavori oggi.',
+    next: { title: 'Cosa succede poi', steps: <[string, string][]>[['La chiamata', 'Guardiamo insieme i tuoi punti vendita e verifichiamo che Tyll faccia per te.'], ['Entro 48 ore', 'Il tuo primo brief del mattino, dall’accesso in sola lettura o da un export delle vendite.'], ['30 giorni gratis', 'Il pilota gira sui tuoi dati. Nessun risparmio trovato, niente da pagare.']] },
     consentTitle: 'Scegli un orario nel nostro calendario',
     consentText:
       'Il calendario è fornito da Calendly. Quando lo apri, il tuo browser si collega a Calendly, che può trattare i tuoi dati negli Stati Uniti e utilizza servizi propri, ad esempio per statistiche e protezione dallo spam. I dati che inserisci vanno direttamente a Calendly per organizzare la chiamata.',
@@ -284,7 +285,7 @@ const it: Dict = {
     title: 'Domande frequenti',
     intro: 'Risposte brevi alle domande che i team dell’ospitalità ci fanno più spesso.',
     more: 'Hai un’altra domanda?',
-    moreText: 'Una chiamata di 15 minuti, senza impegno. Rispondiamo entro 24 ore.',
+    moreText: 'Una chiamata di 15 minuti, senza impegno. Oppure scrivici: rispondiamo entro 24 ore.',
     call: 'Prenota una chiamata →',
     final: 'Ancora in dubbio? Guardalo sui tuoi numeri.',
     groups: [

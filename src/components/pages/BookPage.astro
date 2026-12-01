@@ -61,6 +61,24 @@ const wave = ribbon(0.6);
                 <p class="book__email">
                   {b.orEmail} <a href={mailto} data-track="email_click" dir="ltr">{site.email}</a>
                 </p>
+          <!-- What happens next (30 Nov 2026, an independent review: the page that matters most was the thinnest): the
+               call, the first brief within 48 hours, the free pilot; the site's own facts -->
+          <section class="next-steps" aria-labelledby="next-title">
+            <h2 id="next-title" class="next-steps__title">{b.next.title}</h2>
+            <ol class="next-steps__list" role="list">
+              {
+                b.next.steps.map(([name, text], i) => (
+                  <li>
+                    <span class="next-steps__n" aria-hidden="true">{i + 1}</span>
+                    <span>
+                      <strong>{name}</strong>
+                      <span>{text}</span>
+                    </span>
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
                 <p class="booking__privacy">
                   {b.consentText} <a href={href('privacy', lang, '#calendly')}>{b.consentPrivacy}</a>
                 </p>
@@ -106,6 +124,7 @@ const wave = ribbon(0.6);
           )
         }
       </section>
+
     </div>
 
     <figure class="book__photo">
@@ -241,6 +260,62 @@ const wave = ribbon(0.6);
     color: var(--ink);
     font-weight: 400;
     text-underline-offset: 3px;
+  }
+
+  /* what happens next: three numbered steps under the booking card */
+  .next-steps {
+    max-width: 32rem;
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+  }
+
+  .next-steps__title {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .next-steps__list {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next-steps__list li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .next-steps__n {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+  }
+
+  .next-steps__list strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .next-steps__list li > span:last-child > span {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--graphite);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .booking__privacy {

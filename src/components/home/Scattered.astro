@@ -1,0 +1,475 @@
+---
+// The problem and how Tyll helps, as one short scene (1 Dec 2026, the owner: the paragraph about the kitchen and its
+// "How Tyll helps" were "not nice"; "make a professional and visually appealing animation or effect that paraphrases it
+// in a short and thoughtful and level up way", and white, never a tinted ground). Pure white, after the hero (whose "See
+// how it works ↓" lands here, #leaks). The headline "The answers are already in your kitchen. Just not in one place.",
+// then the four places a kitchen keeps its numbers, set large and apart on one row (Sales in the till, Deliveries on
+// supplier invoices, Stock on a clipboard, Waste in the bin), each under a hollow dot. As the row comes into view it plays
+// once, in about two and a half seconds: the four words rise in, small € signs slip down through the gaps between them,
+// then one line draws through all four dots (each fills as the line reaches it), the Tyll check draws at its end, and the
+// sentence says what Tyll does with them, with the way to How it works. Then it rests. On phones the row is a column with
+// the line running down. Without JavaScript or under reduced motion the finished scene simply shows (no € signs).
+// Copy: `scattered` in src/content/home-page.ts.
+import Logo from '../Logo.astro';
+import { scattered as c } from '../../content/home-page';
+import { href, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<section class="sc" id="leaks" aria-labelledby="sc-title" data-sc>
+  <div class="wrap">
+    <h2 id="sc-title" class="sc__title">{c.title[lang]}</h2>
+    <div class="sc__stage">
+      <ul class="sc__row" role="list">
+        {
+          c.places.map((p, i) => (
+            <li class="sc__item" style={`--i:${i}`}>
+              <span class="sc__dot" aria-hidden="true" />
+              {i < c.places.length - 1 && (
+                <span class="sc__drop" aria-hidden="true">
+                  <i>€</i>
+                  <i>€</i>
+                </span>
+              )}
+              <span class="sc__word">{p.word[lang]}</span>
+              <span class="sc__where">{p.where[lang]}</span>
+            </li>
+          ))
+        }
+        <li class="sc__end" aria-hidden="true">
+          <Logo mark label="" class="sc__check" />
+        </li>
+      </ul>
+    </div>
+    <div class="sc__after">
+      <p class="sc__then">{c.then[lang]}</p>
+      <a class="sc__more" href={href('how', lang)}>
+        {c.more[lang]} <span class="flip-rtl" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sc {
+    padding-block: var(--home-section-y);
+    background: var(--paper);
+    color: var(--ink);
+    scroll-margin-top: var(--header-h);
+  }
+
+  .sc__title {
+    max-width: 24ch;
+    margin: 0 auto;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.12;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .sc__title {
+    line-height: 1.4;
+  }
+
+  /* the German and Italian sentences are longer: a wider line, a step smaller, two lines */
+  :global(html[lang='de']) .sc__title,
+  :global(html[lang='it']) .sc__title {
+    max-width: 31ch;
+    font-size: clamp(2rem, 1.3rem + 2.1vw, 3.125rem);
+  }
+
+  /* ── The row: four places and the check, one line through their dots ── */
+  .sc__stage {
+    margin-top: clamp(3.5rem, 2.5rem + 3.5vw, 5.5rem);
+  }
+
+  .sc__row {
+    --dot: 14px;
+    --end: 5rem;
+    --check: 2.25rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) var(--end);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* the line, from the first dot to the check */
+  .sc__row::before {
+    position: absolute;
+    top: calc(var(--dot) / 2 - 0.75px);
+    /* from the first dot to where the check begins, so the line runs into it */
+    inset-inline: calc((100% - var(--end)) / 8) calc(var(--end) / 2 + var(--check) / 2);
+    height: 1.5px;
+    background: var(--ink);
+    content: '';
+    transform-origin: left center;
+  }
+
+  :global([dir='rtl']) .sc__row::before {
+    transform-origin: right center;
+  }
+
+  .sc__item {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding-inline: 0.75rem;
+    text-align: center;
+  }
+
+  .sc__dot {
+    position: relative;
+    z-index: 1;
+    width: var(--dot);
+    height: var(--dot);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .sc__word {
+    margin-top: 1.5rem;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.05rem + 1.8vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .sc__where {
+    margin-top: 0.5rem;
+    color: var(--steel);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  /* the € signs that slip through the gap after a place: only while the scene plays */
+  .sc__drop {
+    position: absolute;
+    top: calc(var(--dot) / 2);
+    inset-inline-end: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .sc__drop i {
+    position: absolute;
+    top: -0.6em;
+    left: -0.3em;
+    color: var(--graphite);
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-style: normal;
+    line-height: 1;
+    opacity: 0;
+  }
+
+  .sc__end {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  /* the check's short stroke starts on the line (its upper end sits at 53% of the mark's height) */
+  .sc :global(.sc__check) {
+    display: block;
+    flex: none;
+    width: var(--check);
+    height: auto;
+    margin-top: calc(var(--dot) / 2 - var(--check) * 0.935 * 0.53);
+    color: var(--ink);
+  }
+
+  /* ── What Tyll does with them ── */
+  .sc__after {
+    display: grid;
+    justify-items: center;
+    margin-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    text-align: center;
+  }
+
+  .sc__then {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--graphite);
+    font-size: 1.25rem;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .sc__more {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--home-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .sc__more:hover {
+    color: var(--home-accent-hover);
+  }
+
+  .sc__more:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  /* ── The scene: set apart while waiting (only with JavaScript and without reduced motion), then played once ── */
+  .sc.is-armed .sc__word,
+  .sc.is-armed .sc__where {
+    opacity: 0;
+    translate: 0 16px;
+  }
+
+  .sc.is-armed .sc__dot {
+    background: var(--paper);
+    border-color: var(--sand-600);
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  .sc.is-armed .sc__row::before {
+    scale: 0 1;
+  }
+
+  .sc.is-armed :global(.sc__check) {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  :global([dir='rtl']) .sc.is-armed :global(.sc__check) {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .sc.is-armed .sc__after {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  /* 0 to 0.7 s: the places rise in, one after another */
+  .sc.is-in .sc__word,
+  .sc.is-in .sc__where {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.55s ease calc(var(--i) * 0.1s),
+      translate 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s);
+  }
+
+  /* their dots appear with them, hollow; each fills as the line reaches it (1.25 s on) */
+  .sc.is-in .sc__dot {
+    background: var(--ink);
+    border-color: var(--ink);
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 0.4s ease calc(var(--i) * 0.1s),
+      scale 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.1s),
+      background-color 0.25s ease calc(1.25s + var(--i) * 0.17s),
+      border-color 0.25s ease calc(1.25s + var(--i) * 0.17s);
+  }
+
+  /* 0.35 to 1.5 s: € signs slip through the three gaps */
+  .sc.is-in .sc__drop i {
+    animation: sc-slip 1.05s cubic-bezier(0.45, 0, 0.75, 1) both;
+    animation-delay: calc(0.35s + var(--i) * 0.12s);
+  }
+
+  .sc.is-in .sc__drop i + i {
+    animation-delay: calc(0.75s + var(--i) * 0.12s);
+  }
+
+  @keyframes sc-slip {
+    0% {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+
+    18% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      translate: 6px 88px;
+    }
+  }
+
+  /* 1.2 to 1.95 s: the line draws through the dots */
+  .sc.is-in .sc__row::before {
+    scale: 1 1;
+    transition: scale 0.75s cubic-bezier(0.65, 0, 0.35, 1) 1.2s;
+  }
+
+  /* 1.9 to 2.3 s: the check draws at its end */
+  .sc.is-in :global(.sc__check),
+  :global([dir='rtl']) .sc.is-in :global(.sc__check) {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.9s;
+  }
+
+  /* 2.05 to 2.6 s: what Tyll does with them */
+  .sc.is-in .sc__after {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.55s ease 2.05s,
+      translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2.05s;
+  }
+
+  /* the headline rises 20 px as it comes into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .sc__title {
+        animation: sc-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
+    }
+  }
+
+  @keyframes sc-in {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+
+  /* ── Tablets: the words a step smaller ── */
+  @media (max-width: 1023px) {
+    .sc__row {
+      --end: 3.5rem;
+    }
+
+    .sc__item {
+      padding-inline: 0.4rem;
+    }
+
+    .sc__where {
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* ── Phones: a column, the line running down through the dots to the check ── */
+  @media (max-width: 700px) {
+    .sc__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sc__row::before {
+      top: 0.95rem;
+      /* down to where the check's short stroke begins */
+      bottom: calc(var(--check) * 0.935 * 0.47);
+      inset-inline: calc(var(--dot) / 2 - 0.75px) auto;
+      width: 1.5px;
+      height: auto;
+      transform-origin: center top;
+    }
+
+    :global([dir='rtl']) .sc__row::before {
+      transform-origin: center top;
+    }
+
+    .sc.is-armed .sc__row::before {
+      scale: 1 0;
+    }
+
+    .sc.is-in .sc__row::before {
+      scale: 1 1;
+    }
+
+    .sc__item {
+      grid-template-columns: var(--dot) minmax(0, 1fr);
+      column-gap: 1.25rem;
+      justify-items: start;
+      padding: 0 0 2rem;
+      text-align: start;
+    }
+
+    .sc__dot {
+      grid-row: 1 / span 2;
+      margin-top: calc(0.95rem - var(--dot) / 2);
+    }
+
+    .sc__word {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .sc__where {
+      grid-column: 2;
+      margin-top: 0.25rem;
+    }
+
+    /* the € signs slip out of the gap under each place, on the open end side, clear of the words */
+    .sc__drop {
+      top: auto;
+      bottom: 1.25rem;
+      inset-inline: auto 1.5rem;
+    }
+
+    .sc__end {
+      justify-content: start;
+    }
+
+    .sc :global(.sc__check) {
+      margin-top: 0;
+      /* the short stroke's upper end on the line */
+      margin-inline-start: calc(var(--dot) / 2 - 0.75px);
+    }
+
+    .sc__after {
+      justify-items: start;
+      margin-top: 2.5rem;
+      text-align: start;
+    }
+
+    .sc__then {
+      font-size: 1.125rem;
+      text-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sc__drop {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // The scene plays once, as its row comes well into view. Without JavaScript or under reduced motion it simply shows
+  // finished.
+  const sc = document.querySelector<HTMLElement>('[data-sc]');
+  const stage = sc?.querySelector('.sc__stage');
+  if (sc && stage && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sc.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        // one frame later, so the waiting state is painted before the scene starts
+        requestAnimationFrame(() => requestAnimationFrame(() => sc.classList.add('is-in')));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(stage);
+  }
+</script>
