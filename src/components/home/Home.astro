@@ -1,11 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from './Hero.astro';
-import HotelStory from './HotelStory.astro';
-import Integrations from './Integrations.astro';
-import HowTeaser from './HowTeaser.astro';
-import WhyItMatters from './WhyItMatters.astro';
-import Invitation from './Invitation.astro';
+import Leaks from './Leaks.astro';
+import NightlyBand from './NightlyBand.astro';
+import BookDemo from './BookDemo.astro';
 import { site } from '../../config/site';
 import { t, type Locale } from '../../i18n';
 
@@ -39,6 +37,17 @@ const schema = {
             operatingSystem: 'Web',
             url: site.url,
             description: d.meta.homeDescription,
+            // what kind of software it is and what it does, in search words (2 Dec 2026)
+            applicationSubCategory:
+              lang === 'de' ? 'Warenwirtschaft und Einkauf für Gastronomie und Hotels' : 'Inventory and purchasing software for restaurants and hotels',
+            audience: {
+              '@type': 'BusinessAudience',
+              audienceType: lang === 'de' ? 'Restaurants, Cafés, Bars, Hotels und Gruppen' : 'Restaurants, cafés, bars, hotels and groups',
+            },
+            featureList:
+              lang === 'de'
+                ? ['Lagerverwaltung ohne Komplettzählung', 'Inventur und Schwund', 'Einkaufsprognose und Bestellvorschläge', 'Automatische Bestellungen um 06:00', 'Lieferschein- und Rechnungsprüfung', 'Lieferantenzuverlässigkeit', 'MHD-Kontrolle', 'Abfall und Bruch erfassen', 'Kassenabgleich', 'Schankverlust', 'Morgenbericht um 7 Uhr']
+                : ['Inventory tracking without full counts', 'Stock takes and variance', 'Purchasing forecasts and order suggestions', 'Automatic orders at 06:00', 'Delivery note and invoice checks', 'Supplier reliability', 'Expiry date management', 'Waste and breakage logging', 'POS and bill reconciliation', 'Bar variance (over pouring)', 'Morning brief at 7 AM'],
             publisher: { '@id': `${site.url}/#organization` },
           },
         ]
@@ -49,11 +58,25 @@ const schema = {
 
 <Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription} overHero>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
-  <!-- The hook (over the film's opening still), the systems it works with, Tyll in its three parts (the story), why it matters, how it works in one row, and booking a demo at the end -->
+  <!-- 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage": the kitchen at night with the headline, four
+       chapters (01 Stock and 02 Purchasing on light grounds, 02 mirrored; 03 Waste full bleed and dark with the sourced
+       18%; since 29 Nov 2026 late 04 Reconciliation, the bills, on the light grey), each with its always open "How Tyll
+       fixes it" panel, the nightly check band with the systems Tyll reads, and the close. No product screenshots, demo images or demo videos on this page. -->
+  <!-- 30 Nov 2026: the four places where money leaves the kitchen on one screen (the owner chose it from five mockups;
+       until then four chapters, a picture beside text in a box), then the 7 AM morning brief with the systems Tyll
+       reads, who builds Tyll, and the close. The four chapter components stay in the project, unused. -->
+  <!-- 30 Nov 2026, the owner's brief "Improve the tyll.ai homepage": more room and fewer words, then the statistics
+       (Stats) between the morning brief and the systems (Systems, split from NightlyBand), and a new final section that
+       books the demo, keeps the free report behind a quiet link and ends on the founders' line with the way to About us
+       (so the founders' block, Founders.astro, is off the homepage; the file stays). -->
+  <!-- 1 Dec 2026 (the owner: keep the hero and the final section, "scrap every single design choice" in between and start
+       over): the problem told once as a paragraph with how Tyll helps (Field), the three numbers in a new layout (Stats),
+       and the original systems banner (Systems, restored). Leaks.astro and NightlyBand.astro stay in the project, unused. -->
+  <!-- 1 Dec 2026, last (the owner: "i like the original tyll.ai one more ... put it back"): the homepage as live on
+       tyll.ai (the four places, the morning brief with the systems strip), ending on the new "Book a personalised demo."
+       section without the founders' faces; the founders' block is off the page. The approved hero stays. -->
   <Hero lang={lang} />
-  <Integrations lang={lang} />
-  <HotelStory lang={lang} />
-  <WhyItMatters lang={lang} />
-  <HowTeaser lang={lang} />
-  <Invitation lang={lang} />
+  <Leaks lang={lang} />
+  <NightlyBand lang={lang} />
+  <BookDemo lang={lang} />
 </Base>

@@ -1,17 +1,20 @@
 ---
-// The Solutions page (round 4, 24 Nov 2026): the live site's photo tiles, three per row, one row per section (Stock and
-// waste, Purchasing, Reconciliation), each section with its anchor (#stock-waste, #purchasing, #reconciliation),
-// heading and one sentence. A tile is a button: it opens in place to a short muted clip of its film (loaded only then),
+// The Solutions page (round 4, 24 Nov 2026; since 30 Nov 2026 the four solution pages, Stock, Purchasing, Waste and
+// Reconciliation, in one row, two on tablets, one on phones; each tile names what else its page holds). The live
+// site's photo tiles. A tile is a button: it opens in place to a short muted clip of its film (loaded only then),
 // three points and a link to its page; one open at a time, closed again by a second click, another tile or Escape.
 // Then More in Tyll (Revenue and reports, Suppliers, the morning brief, Scan), the In development line, Also in Tyll
 // (collapsed) and the closing Book a demo band.
+import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../PageIntro.astro';
 import SolutionIcon from '../SolutionIcon.astro';
 import SilverWave from '../SilverWave.astro';
-import { solutions, sections, moreKeys } from '../../content/solutions';
-import { t, href, type Locale } from '../../i18n';
+import CloseBand from '../CloseBand.astro';
+import { solutions, solutionPages } from '../../content/solutions';
+import { tpl } from '../../content/solution-pages/template';
+import { t, href, solutionKeys, holds, type Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
@@ -20,10 +23,12 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const see = (name: string) => d.solutionPage.seeLink.replace('{name}', name);
-// More in Tyll: the two pages outside the nine, then the morning brief (How it works) and Scan (its FAQ answer, which
-// opens from the address; the homepage's Scan strip was removed on 26 Nov 2026)
+// what else a page holds, written as a list in the page's language ("A, B and C")
+const list = new Intl.ListFormat(lang, { style: 'long', type: 'conjunction' });
+const alsoHere = (k: (typeof solutionKeys)[number]) => tpl.holds[lang].replace('{list}', list.format(holds[k].map((f) => solutions[f].name[lang])));
+// More in Tyll: the morning brief (How it works) and Scan (its FAQ answer, which opens from the address); Revenue and
+// reports and Suppliers, here until 30 Nov 2026, are now part of Reconciliation and Purchasing
 const more = [
-  ...moreKeys.map((k) => ({ name: solutions[k].name[lang], text: solutions[k].menu[lang], url: href(k, lang) })),
   { name: d.solutionPage.moreInTyll.items[0][0], text: d.solutionPage.moreInTyll.items[0][1], url: href('how', lang) },
   { name: d.solutionPage.moreInTyll.items[1][0], text: d.solutionPage.moreInTyll.items[1][1], url: href('faq', lang, '#scan') },
 ];
@@ -32,73 +37,67 @@ const more = [
 <Base lang={lang} page="solutions" title={d.meta.solutionsTitle} description={d.meta.solutionsDescription}>
   <div class="index-top">
     <SilverWave phase={0.7} />
-    <PageIntro title={d.solutionPage.indexTitle} />
+    <PageIntro title={d.solutionPage.indexTitle} intro={d.home.tour.text} />
   </div>
   <div class="wrap index">
-    {
-      sections.map((sec) => (
-        <section class="sec" id={sec.id} aria-labelledby={`${sec.id}-title`}>
-          <div class="sec__head">
-            <h2 id={`${sec.id}-title`}>{sec.name[lang]}</h2>
-            <p>{sec.text[lang]}</p>
-          </div>
-          <ul class="tiles" role="list">
-            {sec.keys.map((k) => {
-              const s = solutions[k];
-              const panel = `tile-${k}`;
-              return (
-                <li>
-                  <div class="tile on-dark" data-tile data-accent={s.tone}>
-                    <Picture
-                      src={s.photo}
-                      alt=""
-                      formats={['avif', 'webp']}
-                      fallbackFormat="jpg"
-                      widths={[480, 720, 1080]}
-                      sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) 45vw, 380px"
-                      loading="lazy"
-                      decoding="async"
-                      style={`object-position:${s.photoFocus}`}
+    <section class="sec" id="solutions-list" aria-label={d.nav.solutions}>
+      <ul class="tiles" role="list">
+        {solutionKeys.map((k) => {
+          const s = solutions[k];
+          const pg = solutionPages[k];
+          const panel = `tile-${k}`;
+          return (
+            <li>
+              <div class="tile on-dark" data-tile data-accent={s.tone}>
+                <Picture
+                  src={s.photo}
+                  alt=""
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={[480, 720, 1080]}
+                  sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) 45vw, 290px"
+                  loading="lazy"
+                  decoding="async"
+                  style={`object-position:${s.photoFocus}`}
+                />
+                <span class="tile__shade" aria-hidden="true" />
+                <button type="button" class="tile__btn" aria-expanded="false" aria-controls={panel}>
+                  <span class="tile__chip">
+                    <SolutionIcon name={pg.icon} />
+                  </span>
+                  <span class="tile__name">{pg.name[lang]}</span>
+                  <span class="tile__desc">{pg.menu[lang]}</span>
+                </button>
+                <div class="tile__reveal">
+                  <div class="tile__panel" id={panel} inert>
+                    <video
+                      class="tile__clip"
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      aria-hidden="true"
+                      tabindex="-1"
+                      data-src={`/media/film/${lang}/${k}-desk.mp4`}
+                      data-poster={`/media/film/${lang}/${k}-desk.jpg`}
                     />
-                    <span class="tile__shade" aria-hidden="true" />
-                    <button type="button" class="tile__btn" aria-expanded="false" aria-controls={panel}>
-                      <span class="tile__chip">
-                        <SolutionIcon name={s.icon} />
-                      </span>
-                      <span class="tile__name">{s.name[lang]}</span>
-                      <span class="tile__desc">{s.menu[lang]}</span>
-                    </button>
-                    <div class="tile__reveal">
-                      <div class="tile__panel" id={panel} inert>
-                        <video
-                          class="tile__clip"
-                          muted
-                          loop
-                          playsinline
-                          preload="none"
-                          aria-hidden="true"
-                          tabindex="-1"
-                          data-src={`/media/film/${lang}/${k}-desk.mp4`}
-                          data-poster={`/media/film/${lang}/${k}-desk.jpg`}
-                        />
-                        <ul role="list">
-                          {s.tilePoints.map((pt) => (
-                            <li>{pt[lang]}</li>
-                          ))}
-                        </ul>
-                        <a class="tile__link" href={href(k, lang)}>
-                          {see(s.name[lang])}
-                        </a>
-                      </div>
-                    </div>
+                    <ul role="list">
+                      {s.tilePoints.map((pt) => (
+                        <li>{pt[lang]}</li>
+                      ))}
+                    </ul>
+                    <p class="tile__holds">{alsoHere(k)}</p>
+                    <a class="tile__link" href={href(k, lang)}>
+                      {see(pg.name[lang])}
+                    </a>
                   </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))
-    }
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
 
     <section class="more-in" id="more-in-tyll" aria-labelledby="more-in-title">
       <h2 id="more-in-title">{d.solutionPage.moreInTyll.title}</h2>
@@ -131,13 +130,9 @@ const more = [
     </details>
   </div>
 
-  <section class="close on-dark" data-dark aria-labelledby="index-final">
-    <SilverWave phase={0.4} move tone="dark" />
-    <div class="wrap close__inner">
-      <h2 id="index-final" class="display">{d.home.invite.title}</h2>
-      <a class="btn btn--solid btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="solutions-final">{d.cta.book}</a>
-    </div>
-  </section>
+  <NextPages lang={lang} current="solutions" tight />
+
+  <CloseBand lang={lang} from="solutions-final" id="index-final" />
 </Base>
 
 <style>
@@ -151,8 +146,9 @@ const more = [
     z-index: 1;
   }
 
+  /* the row of other pages after it brings its own line and room (30 Nov 2026: the two together left a big empty gap) */
   .index {
-    padding-bottom: var(--section-y);
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
   }
 
   .sec {
@@ -183,7 +179,7 @@ const more = [
   /* The live site's photo tiles, three per row */
   .tiles {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
     align-items: start;
     margin: 0;
@@ -356,6 +352,15 @@ const more = [
     text-underline-offset: 4px;
   }
 
+  /* what else the page holds, under the points */
+  .tile__holds {
+    max-width: none;
+    margin: 0.75rem 1.5rem 0;
+    color: var(--on-dark-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
   /* The tile's clip: a muted loop of its film, loaded the first time the tile opens */
   .tile__clip {
     display: block;
@@ -378,9 +383,10 @@ const more = [
     font-size: var(--fs-h3, 1.5rem);
   }
 
+  /* two links, so two halves of the row (until 30 Nov 2026 a four column grid, which left half the row empty) */
   .more-in ul {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-2);
     margin: 0;
     padding: 0;

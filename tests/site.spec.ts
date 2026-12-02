@@ -6,19 +6,22 @@
 // content, so a changed word never breaks a test.
 import fs from 'node:fs';
 import { test, expect, type Page, type ConsoleMessage } from '@playwright/test';
-import { pages, locales, solutionKeys, legacy, type Locale, type PageKey } from '../src/i18n/routes';
+import { pages, locales, solutionKeys, featureKeys, holds, legacy, redirectsIn, type Locale, type PageKey } from '../src/i18n/routes';
 import { dict } from '../src/i18n';
+import { about } from '../src/content/about';
+import * as home from '../src/content/home-page';
 import type { Solution } from '../src/content/solutions';
 import type { SustainabilityCopy } from '../src/content/sustainability';
 
 // The content as data, written by tests/global-setup.ts (the content files import photographs)
 const content = JSON.parse(fs.readFileSync('tests/tmp/content.json', 'utf8')) as {
-  solutions: Record<(typeof solutionKeys)[number], Solution>;
-  sections: { id: string; keys: (typeof solutionKeys)[number][] }[];
-  moreKeys: (typeof solutionKeys)[number][];
+  solutions: Record<(typeof featureKeys)[number], Solution>;
+  sections: { id: string; name: Record<Locale, string>; keys: (typeof featureKeys)[number][] }[];
+  moreKeys: (typeof featureKeys)[number][];
+  solutionPages: Record<(typeof solutionKeys)[number], { name: Record<Locale, string>; menu: Record<Locale, string> }>;
   sustainability: Record<Locale, SustainabilityCopy>;
 };
-const { solutions, sections, moreKeys, sustainability } = content;
+const { solutions, solutionPages, sustainability } = content;
 
 const width = (p: { project: { metadata: { width?: number } } }) => p.project.metadata.width ?? 1280;
 const desktop = (info: Parameters<Parameters<typeof test>[1]>[1]) => width(info) >= 1100;
@@ -106,8 +109,9 @@ test.describe('every page', () => {
 // ── 2. The header ──
 for (const lang of locales) {
   test.describe(`header ${lang}`, () => {
-    test('holds exactly Solutions, How it works, Sustainability, About us, languages and Book a demo', async ({ page }, info) => {
-      // 25 Nov 2026, the owner after round 5: the bar as before; Hotel groups only in the footer, no Try the demo
+    test('holds exactly Solutions, How it works, Sustainability, Security, About us, languages and Book a demo', async ({ page }, info) => {
+      // 25 Nov 2026, the owner after round 5: the bar as before; Hotel groups only in the footer, no Try the demo.
+      // 29 Nov 2026, the owner: Security in the bar too
       const d = dict[lang];
       await page.goto(pages.solutions[lang]);
       const header = page.locator('#site-header');
@@ -118,9 +122,10 @@ for (const lang of locales) {
       await expect(header.locator('.header__logo')).toBeVisible();
       if (desktop(info)) {
         const nav = bar.locator('.header__nav > :visible');
-        await expect(nav).toHaveCount(4);
-        expect((await nav.allInnerTexts()).map((x) => x.trim())).toEqual([d.nav.solutions, d.nav.how, d.nav.sustainability, d.nav.about]);
-        await expect(nav.nth(3)).toHaveAttribute('href', pages.about[lang]);
+        await expect(nav).toHaveCount(5);
+        expect((await nav.allInnerTexts()).map((x) => x.trim())).toEqual([d.nav.solutions, d.nav.how, d.nav.sustainability, d.nav.security, d.nav.about]);
+        await expect(nav.nth(4)).toHaveAttribute('href', pages.about[lang]);
+        await expect(nav.nth(3)).toHaveAttribute('href', pages.security[lang]);
         await expect(nav.nth(2)).toHaveAttribute('href', pages.sustainability[lang]);
         await expect(bar.locator('[data-langdrop]')).toBeVisible();
         await expect(bar.locator('.header__end > :visible')).toHaveCount(2);
@@ -130,7 +135,7 @@ for (const lang of locales) {
         const menu = header.locator('#mobile-menu');
         await expect(menu).toBeVisible();
         const order = await menu.locator('nav > :visible').evaluateAll((els) => els.map((e) => e.className.split(' ')[0]));
-        expect(order).toEqual(['mobile-menu__group', 'mobile-menu__how', 'mobile-menu__how', 'mobile-menu__how', 'lang', 'mobile-menu__actions']);
+        expect(order).toEqual(['mobile-menu__group', 'mobile-menu__how', 'mobile-menu__how', 'mobile-menu__how', 'mobile-menu__how', 'lang', 'mobile-menu__actions']);
       }
       // FAQ and Hotel groups live in the footer; the header never links to the demo
       expect(await bar.innerText()).not.toContain(d.nav.faqShort);
@@ -162,17 +167,12 @@ for (const lang of locales) {
         await page.keyboard.press('Escape');
         await expect(trigger).toBeFocused();
         await trigger.click();
-        await expect(panel.locator('.panel__part')).toHaveCount(3);
-        for (const col of await panel.locator('.panel__part').all()) {
-          await expect(col.locator('[data-solution]')).toHaveCount(3);
-          await expect(col.locator('[data-solution] .panel__icon svg')).toHaveCount(3);
-        }
-        await expect(panel.locator('a')).toHaveCount(11);
-        // the nine names, column by column, as in the demo's menu
-        const names = await panel.locator('[data-solution]').evaluateAll((as) => as.map((a) => (a.querySelector('.panel__name') ?? a).textContent!.trim()));
-        const want = sections.flatMap((sec) => sec.keys.map((k) => solutions[k].name[lang]));
-        for (const n of want) expect(names.some((x) => x.startsWith(n)), n).toBe(true);
-        for (const k of moreKeys) expect(names.some((x) => x.startsWith(solutions[k].name[lang])), `${k} not in the menu`).toBe(false);
+        // the four solution pages (30 Nov 2026), each with its icon, then All solutions and the FAQ
+        await expect(panel.locator('.panel__part')).toHaveCount(4);
+        await expect(panel.locator('[data-solution] .panel__icon svg')).toHaveCount(4);
+        await expect(panel.locator('a')).toHaveCount(6);
+        const names = await panel.locator('[data-solution] .panel__name').allInnerTexts();
+        expect(names.map((x) => x.trim())).toEqual(solutionKeys.map((k) => solutionPages[k].name[lang]));
         // FAQ at the bottom right of the menu (back on 26 Nov 2026)
         await expect(panel.locator('.panel__faq')).toHaveAttribute('href', pages.faq[lang]);
         for (const href of await panel.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) expect((await request.get(href)).status(), href).toBe(200);
@@ -181,8 +181,8 @@ for (const lang of locales) {
       } else {
         await page.locator('.header__burger').click();
         const menu = page.locator('#mobile-menu');
-        await expect(menu.locator('[data-solution]')).toHaveCount(9);
-        await expect(menu.locator('[data-solution] svg')).toHaveCount(9);
+        await expect(menu.locator('[data-solution]')).toHaveCount(4);
+        await expect(menu.locator('[data-solution] svg')).toHaveCount(4);
         for (const href of await menu.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) expect((await request.get(href)).status(), href).toBe(200);
         await page.keyboard.press('Escape');
         await expect(menu).toBeHidden();
@@ -190,14 +190,21 @@ for (const lang of locales) {
       }
     });
 
-    // ── 3. The only way into the demo ──
-    test('Watch it work appears once and opens the demo in this language', async ({ page }) => {
+    // ── 3. The way into the demo: not on the homepage since 29 Nov 2026 (the owner: "nothing to do with the demo"), but
+    //       in the closing band of the solution pages, in this language, in a new tab ──
+    test('Watch it work is off the homepage and opens the demo in this language from a solution page', async ({ page }) => {
       await page.goto(pages.home[lang]);
       const watchLabel = dict[lang].hero.watch;
-      const links = page.locator('a', { hasText: watchLabel });
-      await expect(links).toHaveCount(1);
-      await expect(links).toHaveAttribute('href', `${DEMO}?lang=${lang}`);
-      await expect(links).toHaveAttribute('target', '_blank');
+      await expect(page.locator('a', { hasText: watchLabel })).toHaveCount(0);
+      await expect(page.locator('a[href*="demo.tyll.ai"]')).toHaveCount(0);
+      await page.goto(pages.finance[lang]);
+      // the hero's "Try this in the demo" and the close's "Try it in the demo" (solution template, 29 Nov 2026)
+      for (const sel of ['.sh__try', '.cta__try']) {
+        const link = page.locator(sel);
+        await expect(link).toHaveCount(1);
+        expect(await link.getAttribute('href')).toMatch(new RegExp(`^${DEMO.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+        await expect(link).toHaveAttribute('target', '_blank');
+      }
       // every demo link on the page opens in a new tab, in this language
       for (const a of await page.locator('a[href*="demo.tyll.ai"]').all()) {
         await expect(a).toHaveAttribute('target', '_blank');
@@ -224,7 +231,7 @@ test('language switch maps every page, including the new ones', async ({ request
 for (const lang of locales)
   test(`language switch works by click (${lang})`, async ({ page }, info) => {
     const other = lang === 'en' ? 'de' : 'en';
-    await page.goto(pages.takes[lang]);
+    await page.goto(pages.finance[lang]);
     if (desktop(info)) {
       await page.locator('[data-langdrop] summary').click();
       await page.locator(`[data-langdrop] a[hreflang="${other}"]`).click();
@@ -232,7 +239,7 @@ for (const lang of locales)
       await page.locator('.header__burger').click();
       await page.locator(`#mobile-menu a[hreflang="${other}"]`).click();
     }
-    await expect(page).toHaveURL(new RegExp(`${pages.takes[other]}$`));
+    await expect(page).toHaveURL(new RegExp(`${pages.finance[other]}$`));
   });
 
 // ── 6. Every solution page's film loads, plays and pauses; with reduced motion nothing plays ──
@@ -242,17 +249,19 @@ for (const lang of locales)
       test(`${key} film plays and pauses`, async ({ page }, info) => {
         test.skip(width(info) === 768, 'the 768 px window shows the same desk film as 1280');
         await page.goto(pages[key][lang]);
-        const video = page.locator('[data-film] video');
+        const video = page.locator('[data-sf] video');
         await video.scrollIntoViewIfNeeded();
         await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 20_000 }).toBeGreaterThanOrEqual(2);
         const src = await video.evaluate((v: HTMLVideoElement) => v.currentSrc);
         // the demo is desktop only: phones get the desktop recording too
         expect(src).toContain(`/media/film/${lang}/${key}-desk.mp4`);
         await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 10_000 }).toBeGreaterThan(0.3);
-        const toggle = page.locator('[data-film] .film__toggle');
+        const toggle = page.locator('[data-sf] .sf__toggle');
         await toggle.click();
         await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        // an icon only button, so its name says what it does next
+        await expect(toggle).toHaveAttribute('aria-label', /.+/);
+        await expect(page.locator('[data-sf]')).toHaveClass(/is-paused/);
       });
   });
 
@@ -261,7 +270,7 @@ test.describe('films with reduced motion', () => {
   for (const lang of locales)
     test(`nothing plays and the poster shows (${lang})`, async ({ page }, info) => {
       await page.goto(pages.finance[lang]);
-      const video = page.locator('[data-film] video');
+      const video = page.locator('[data-sf] video');
       await video.scrollIntoViewIfNeeded();
       await page.waitForTimeout(1500);
       expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
@@ -275,75 +284,130 @@ test.describe('films with reduced motion', () => {
 // ── 8. The homepage's story, number carousel and free report form ──
 for (const lang of locales)
   test.describe(`homepage ${lang}`, () => {
-    test('story: Play and its label agree, a step stops it and stays highlighted with its panel', async ({ page }) => {
+    test('the hero, the four places, the morning brief with the systems, and the final section', async ({ page }, info) => {
+      // 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage"
+      const d = dict[lang];
       await page.goto(pages.home[lang]);
-      const tour = dict[lang].home.tour;
-      const play = page.locator('[data-hs-play]');
-      await page.locator('[data-hs-go="0"]').scrollIntoViewIfNeeded();
-      if (!(await play.isVisible())) test.skip(true, 'the film player is not running in this window');
-      await play.click();
-      await expect(play).toHaveAttribute('aria-pressed', 'true');
-      await expect(play).toHaveText(tour.pause);
-      await page.locator('[data-hs-go="2"]').click();
-      await expect(play).toHaveAttribute('aria-pressed', 'false');
-      await expect(play).toHaveText(tour.play);
-      await page.waitForTimeout(1600);
-      await expect(page.locator('[data-hs-go="2"]')).toHaveAttribute('aria-current', 'step');
-      await expect(page.locator('[data-hs-hold="2"]')).toHaveClass(/is-on/);
-      await page.setViewportSize({ width: 900, height: 800 });
-      await page.waitForTimeout(600);
-      const current = await page.locator('[data-hs-go][aria-current="step"]').getAttribute('data-hs-go');
-      await expect(page.locator(`[data-hs-hold="${current}"]`)).toHaveClass(/is-on/);
-    });
-
-    test('numbers: every button goes to its number on the first click', async ({ page }) => {
-      await page.goto(pages.home[lang]);
-      const dots = page.locator('[data-why-go]');
-      await dots.first().scrollIntoViewIfNeeded();
-      for (const i of [1, 2, 0, 2, 1]) {
-        await dots.nth(i).click();
-        await expect(dots.nth(i)).toHaveAttribute('aria-current', 'true');
-        await page.waitForTimeout(1200);
-        await expect(dots.nth(i)).toHaveAttribute('aria-current', 'true');
-        await expect(page.locator('[data-why-now]')).toHaveText(String(i + 1));
+      const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((e) => e.className.split(' ')[0]));
+      // 30 Nov 2026: the four places on one screen (the owner's pick of five mockups), the morning brief, who builds
+      // Tyll, the close
+      // (the same evening: the brief on the night as the page's second moment, the systems in a strip of their own)
+      expect(order).toEqual(['hero', 'lk', 'nb', 'sys', 'fin']);
+      await expect(page.locator('.nb')).toHaveAttribute('data-dark', '');
+      // nothing that came before, and no product screenshots, demo images or demo videos
+      await expect(page.locator('.problem, .pc, .works, [data-places], [data-nums], .today, .where__panel, video')).toHaveCount(0);
+      // the approved hero: one tick, the free pilot
+      await expect(page.locator('.hero__offer')).toHaveCount(1);
+      await expect(page.locator('.hero__fast, .fd, .sc, .num')).toHaveCount(0);
+      expect(await page.evaluate(() => [...document.images].map((i) => i.getAttribute('src') ?? '').filter((s) => /film|demo|screen|reel/.test(s)))).toEqual([]);
+      // (1 Dec 2026) the four cards say where a kitchen's answers live, not four problems: no links to the solution pages
+      await expect(page.locator('.lk__title')).toHaveText(home.sources.title[lang]);
+      const cards = page.locator('.lk__item');
+      await expect(cards).toHaveCount(4);
+      for (let i = 0; i < 4; i++) {
+        await expect(cards.nth(i).locator('.lk__problem')).toHaveText(home.sources.items[i].title[lang]);
+        await expect(cards.nth(i).locator('.lk__text')).toHaveText(home.sources.items[i].text[lang]);
       }
+      await expect(page.locator('.lk a:not(.lk__source)')).toHaveCount(0);
+      await expect(page.locator('.hero__how')).toHaveAttribute('href', '#leaks');
+      // the photographs load lazily, below the hero; the sourced figure beside the heading
+      for (const img of await page.locator('.lk__photo img').all()) await expect(img).toHaveAttribute('loading', 'lazy');
+      await expect(page.locator('.lk__source')).toHaveAttribute('href', /wrap\.ngo/);
+      // on laptops and desktops the four in a row (since 1 Dec 2026 with room to breathe, not squeezed into one screen),
+      // and the 18% as the section's close under the cards, not beside the heading
+      if (info.project.name.endsWith('1440')) {
+        const tops = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+        expect(new Set(tops).size).toBe(1);
+      }
+      await expect(page.locator('.lk__head .lk__stat, .lk__head .lk__fig')).toHaveCount(0);
+      expect(await page.locator('.lk__lead').evaluate((e) => e.previousElementSibling?.classList.contains('lk__row') && e.nextElementSibling?.classList.contains('lk__fact'))).toBe(true);
+      // the band: the 7 AM morning brief set as type on the night (1 Dec 2026: no mail window beside a column of text),
+      // labelled as an example; the systems twice for the loop (the second hidden from screen readers), Security
+      await expect(page.locator('.nb__window, .nb .morning')).toHaveCount(0);
+      await expect(page.locator('.nb__things li')).toHaveCount(3);
+      // labelled as an example at the top, beside the brief's name (1 Dec 2026)
+      await expect(page.locator('.nb__meta .nb__demo')).toHaveText(d.howPage.phone.example);
+      // the 18% under the cards follows a short lead-in
+      await expect(page.locator('.lk__lead')).toHaveText(home.sources.close[lang]);
+      await expect(page.locator('.nb__set')).toHaveCount(2);
+      await expect(page.locator('.nb__set').nth(1)).toHaveAttribute('aria-hidden', 'true');
+      await expect(page.locator('.nb__safe a')).toHaveAttribute('href', pages.security[lang]);
+      // Book a demo beside the brief, and the logos captioned (30 Nov 2026)
+      await expect(page.locator('.nb__book')).toHaveAttribute('href', pages.book[lang]);
+      await expect(page.locator('.nb__works')).toHaveText(d.home.works.title);
+      // the brief leads with the last 30 days, and its figure ends on the real value after counting up
+      await page.locator('.nb__brief').scrollIntoViewIfNeeded();
+      await expect(page.locator('.nb__total')).toHaveText(/11[.,]228/);
+      const photos = await page.evaluate(() =>
+        [...document.querySelectorAll('main picture img')].flatMap((i) => decodeURIComponent((i as HTMLImageElement).src).match(/(?:photos\/|_astro\/)([\w-]+)/)?.[1] ?? []),
+      );
+      // the four chapters' photographs (jars, delivery, the bin since 30 Nov 2026, the order tickets)
+      expect(photos.length).toBeGreaterThanOrEqual(4);
+      expect(new Set(photos).size, photos.join(' ')).toBe(photos.length);
+      // the final section: Book a demo, three promises, the free report behind a link, the founders' small faces in the
+      // corner with the About page's line, and Our story (the founders' block itself is off the page)
+      const fin = page.locator('.fin');
+      await expect(fin.locator('.fin__book')).toHaveAttribute('href', pages.book[lang]);
+      await expect(fin.locator('.fin__ticks li')).toHaveCount(3);
+      await expect(fin.locator('#report .fin__offer-title')).toHaveText(d.home.report.title);
+      await expect(fin.locator('.fin__foot p')).toHaveText(about[lang].story.title);
+      await expect(fin.locator('.fin__foot a')).toHaveAttribute('href', pages.about[lang]);
+      await expect(fin.locator('.fin__faces img')).toHaveCount(4);
+      // nothing runs off the page sideways; buttons and links at least 44 px tall
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      for (const sel of ['.hero__book', '.hero__how', '.fin__book', '.fin__foot a']) expect((await page.locator(sel).first().boundingBox())!.height, sel).toBeGreaterThanOrEqual(44);
     });
 
-    test('report form: each step names only its own fields; the send error waits for a real send', async ({ page }) => {
-      const r = dict[lang].home.report;
+    test('the report link opens the free report form and moves the focus into it', async ({ page }) => {
       await page.goto(pages.home[lang]);
-      await page.locator('[data-report-open], .rf button', { hasText: r.open }).first().click();
-      const steps = page.locator('[data-step]');
-      // the form unfolds over about half a second; click once it has settled
-      await expect(steps.nth(0).locator('input[name="name"]')).toBeVisible();
-      await page.waitForTimeout(700);
-      await steps.nth(0).locator('[data-next]').click();
-      await expect(steps.nth(0).locator('[data-check-error]')).toBeVisible();
-      await expect(steps.nth(0).locator('[data-check-error]')).toHaveText(r.errorYou);
-      await expect(page.locator('[data-send-error]')).toBeHidden();
-      await steps.nth(0).locator('input[name="name"]').fill('Test Person');
-      await steps.nth(0).locator('input[name="email"]').fill('test@example.com');
-      await steps.nth(0).locator('[data-next]').click();
-      await steps.nth(1).locator('[data-next]').click();
-      await expect(steps.nth(1).locator('[data-check-error]')).toHaveText(r.errorVenue);
-      await expect(page.locator('[data-send-error]')).toBeHidden();
+      const link = page.locator('[data-fin-report]');
+      const clip = page.locator('.fin__clip');
+      // closed by default, and nothing inside it takes the focus
+      await expect(link).toHaveAttribute('aria-expanded', 'false');
+      await expect(clip).toHaveCSS('visibility', 'hidden');
+      await expect(page.locator('.fin .rf__closed')).toBeHidden();
+      await link.scrollIntoViewIfNeeded();
+      await link.click();
+      await expect(link).toHaveAttribute('aria-expanded', 'true');
+      await expect(clip).toHaveCSS('visibility', 'visible');
+      await expect(page.locator('.fin .rf')).toHaveClass(/is-open/);
+      await expect(page.locator('.fin input[name="name"]')).toBeFocused();
+      expect((await page.locator('[data-fin-drop]').boundingBox())!.height).toBeGreaterThan(300);
+    });
+
+    test('the systems row loops by itself and stands still under reduced motion', async ({ page, browser }) => {
+      await page.goto(pages.home[lang]);
+      const track = page.locator('.nb__track');
+      expect(await track.evaluate((e) => getComputedStyle(e).animationName)).toBe('nb-loop');
+      const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: page.viewportSize()!, baseURL: new URL(page.url()).origin });
+      const still = await ctx.newPage();
+      await still.goto(pages.home[lang]);
+      expect(await still.locator('.nb__track').evaluate((e) => getComputedStyle(e).animationName)).toBe('none');
+      await expect(still.locator('.nb__set').nth(1)).toBeHidden();
+      await ctx.close();
     });
   });
 
 // ── Round 4 (24 Nov 2026) ──
 
-// Pages folded into others redirect to the page that holds them, and open its row; Expiring soon and Over pouring are
-// pages again
+// Every old address (the pages folded in round 3, and the eleven pages until 30 Nov 2026) opens the page that holds
+// it, and a folded feature opens at its entry; the four pages are real pages
 for (const lang of locales)
-  test(`old addresses open the right row; Expiring soon and Over pouring are pages (${lang})`, async ({ page, request }, info) => {
+  test(`old addresses open the right page and entry; four solution pages (${lang})`, async ({ page, request }, info) => {
     test.skip(!sweep(info), 'runs once per browser');
-    for (const x of Object.values(legacy)) {
-      await page.goto(x.from[lang]);
-      await expect(page).toHaveURL(new RegExp(`${pages[x.to][lang]}#${x.anchor}$`));
-      await expect(page.locator(`#${x.anchor} .xrow__head`)).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator(`#${x.anchor} .xrow__panel`)).toBeVisible();
+    test.setTimeout(120_000);
+    expect(redirectsIn(lang).length).toBe(Object.keys(legacy).length + featureKeys.length);
+    for (const r of redirectsIn(lang)) {
+      await page.goto(r.from);
+      await expect(page, r.from).toHaveURL(new RegExp(`${r.to.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+      const anchor = r.to.split('#')[1];
+      if (anchor) {
+        await expect(page.locator('#every-feature'), r.from).toHaveAttribute('open', '');
+        await expect(page.locator(`#${anchor} details`), r.from).toHaveAttribute('open', '');
+        await expect(page.locator(`#${anchor} .every__points`), r.from).toBeVisible();
+      } else await expect(page.locator('.sh__title'), r.from).toBeVisible();
     }
-    for (const k of ['expiry', 'pour'] as const) {
+    for (const k of solutionKeys) {
       const html = await (await request.get(pages[k][lang])).text();
       expect(html).toContain('id="sol-title"');
       expect(html).not.toContain('http-equiv="refresh"');
@@ -375,54 +439,112 @@ test('no page shows the demo in a phone layout', async ({ request }, info) => {
   expect(fs.readdirSync('public/media/film', { recursive: true }).filter((f) => String(f).includes('-phone.'))).toEqual([]);
 });
 
-// On desktops the film and its three steps fit under the header without scrolling
+// The solution template (29 Nov 2026): every page has the same sections, in indigo only, and nothing runs off a phone.
+// How it works sits at the foot of the hero (since the same night), so What changes follows the hero.
 for (const lang of locales)
-  test(`solution pages: film and steps fit the first screen (${lang})`, async ({ page }, info) => {
-    test.skip(width(info) < 1280, 'tablets and phones stack the page');
+  test(`solution pages: one template, its sections, no teal (${lang})`, async ({ page }, info) => {
+    test.setTimeout(180_000);
     for (const k of solutionKeys) {
       await page.goto(pages[k][lang]);
-      const bottom = await page.locator('.film__bar-row').evaluate((e) => e.getBoundingClientRect().bottom);
-      const frame = await page.locator('.film__frame').evaluate((e) => e.getBoundingClientRect().top);
-      expect(bottom, `${k} at ${width(info)} × ${height(info)}`).toBeLessThanOrEqual(height(info));
-      expect(frame, k).toBeGreaterThanOrEqual(72);
-      await expect(page.locator('.film__chapter')).toHaveCount(3);
+      const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((e) => e.className.split(' ')[0]));
+      expect(order[0], k).toBe('sh');
+      expect(order[1], k).toBe('chg');
+      expect(order.slice(-2), k).toEqual(['rel', 'cta']);
+      // the hero: its chip, the question with one word in indigo, the film in its frame and the callout
+      await expect(page.locator('.sh__chip'), k).toContainText(solutionPages[k].name[lang]);
+      await expect(page.locator('.sh__mark'), k).toHaveCount(1);
+      await expect(page.locator('.sh__callout strong'), k).not.toBeEmpty();
+      await expect(page.locator('[data-sf] video source'), k).toHaveAttribute('src', `/media/film/${lang}/${k}-desk.mp4`);
+      // three steps in the hero, three rows, the example card
+      await expect(page.locator('.sh .how__step'), k).toHaveCount(3);
+      await expect(page.locator('.cmp__row'), k).toHaveCount(3);
+      await expect(page.locator('.excard__figure'), k).toHaveText(solutions[k].detail.figure[lang]);
+      // up to four feature cards, and every feature under its anchor
+      const cards = await page.locator('.fcard').count();
+      expect(cards, k).toBeGreaterThan(0);
+      expect(cards, k).toBeLessThanOrEqual(4);
+      // the example from the demo hotel is labelled as such
+      const demos = await page.locator('.fcard__demo').count();
+      if (demos) await expect(page.locator('.fcard__demo-label').first(), k).not.toBeEmpty();
+      for (const r of solutions[k].rows ?? []) await expect(page.locator(`#${r.id}`), `${k}#${r.id}`).toHaveCount(1);
+      // the features this page took in (30 Nov 2026) lead its cards, and each has its entry in the full list
+      for (const [i, f] of holds[k].entries()) await expect(page.locator('.fcard__title').nth(i), `${k} card ${i}`).toHaveText(solutions[f].name[lang]);
+      await expect(page.locator('.every__item--group'), k).toHaveCount(holds[k].length);
+      // no id twice on the page
+      const ids = await page.evaluate(() => [...document.querySelectorAll('[id]')].map((e) => e.id));
+      expect(ids.filter((x, i) => ids.indexOf(x) !== i), k).toEqual([]);
+      // three related cards; the close with Book a demo
+      await expect(page.locator('.rcard'), k).toHaveCount(3);
+      await expect(page.locator('.cta__book'), k).toHaveAttribute('href', pages.book[lang]);
+      // no teal or green anywhere in the page
+      const teal = await page.evaluate(() => {
+        const hit: string[] = [];
+        for (const el of document.querySelectorAll('main *')) {
+          const cs = getComputedStyle(el);
+          for (const prop of ['color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke'] as const)
+            if (/rgb\((15, 94, 88|10, 64, 60|225, 238, 236|11, 52, 49|15, 118, 110)\)/.test(String(cs[prop]))) hit.push(el.className);
+        }
+        return hit;
+      });
+      expect(teal, k).toEqual([]);
+      // nothing runs off the page sideways
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${k} at ${width(info)}`).toBeLessThanOrEqual(0);
     }
   });
 
-// The rows: one open at a time, a row's clip loads only when it opens, and an address with a row's #id opens it
+// The first screen (30 Nov 2026, the owner): the question, the film and How it works fit in one screen on laptops and
+// desktops, from a 1280 x 720 laptop up, in every language
 for (const lang of locales)
-  test(`rows open one at a time and load their clip on opening (${lang})`, async ({ page }) => {
-    const clips: string[] = [];
-    page.on('request', (r) => r.url().includes('/media/film/') && r.url().endsWith('.mp4') && clips.push(r.url()));
-    const rowsOf = solutions.finance.rows!;
-    await page.goto(pages.finance[lang]);
-    const rows = page.locator('[data-row]');
-    await expect(rows).toHaveCount(rowsOf.length);
-    await page.waitForTimeout(500);
-    for (const r of rowsOf) expect(clips.filter((u) => u.includes(`/${r.film}-`))).toEqual([]);
-    await rows.nth(0).locator('.xrow__head').click();
-    await expect(rows.nth(0).locator('.xrow__panel')).toBeVisible();
-    await expect.poll(() => clips.filter((u) => u.includes(`/${rowsOf[0].film}-`)).length).toBeGreaterThan(0);
-    await rows.nth(1).locator('.xrow__head').click();
-    await expect(rows.nth(0).locator('.xrow__head')).toHaveAttribute('aria-expanded', 'false');
-    await expect(rows.nth(1).locator('.xrow__head')).toHaveAttribute('aria-expanded', 'true');
-    const clip = rows.nth(1).locator('video');
-    await expect.poll(() => clip.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 20_000 }).toBeGreaterThanOrEqual(2);
-    // every row on every page has its own clip
-    for (const k of solutionKeys) for (const r of solutions[k].rows ?? []) expect(r.film, `${k}#${r.id}`).toBeTruthy();
-    await page.goto(pages.stock[lang] + '#margin');
-    await expect(page.locator('#margin .xrow__head')).toHaveAttribute('aria-expanded', 'true');
+  test(`solution pages: question, film and steps fit one screen (${lang})`, async ({ page }, info) => {
+    test.skip(!desktop(info), 'laptops and desktops');
+    for (const [w, h] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const k of solutionKeys) {
+        await page.goto(pages[k][lang]);
+        await page.evaluate(() => document.fonts.ready);
+        const bottom = await page.locator('.sh__how').evaluate((e) => e.getBoundingClientRect().bottom);
+        expect(bottom, `${k} at ${w} x ${h}`).toBeLessThanOrEqual(h);
+      }
+    }
   });
 
-// /solutions/: nine photo cards, three per row on desktop, one open at a time, each with a clip loaded on opening;
-// then More in Tyll and the In development line
+// "See every feature": its button opens the full list, and an address with a feature's #id opens that feature
+for (const lang of locales)
+  test(`every feature opens from its link and from its address (${lang})`, async ({ page }) => {
+    await page.goto(pages.finance[lang]);
+    await expect(page.locator('#every-feature')).not.toHaveAttribute('open', '');
+    await page.locator('#every-feature > summary').click();
+    await expect(page.locator('#every-feature')).toHaveAttribute('open', '');
+    await page.goto(pages.stock[lang] + '#margin');
+    await expect(page.locator('#every-feature')).toHaveAttribute('open', '');
+    await expect(page.locator('#margin details')).toHaveAttribute('open', '');
+  });
+
+// The struck lines draw as the rows arrive; under reduced motion they show struck at once
+for (const lang of locales)
+  test(`what changes with Tyll: the without lines are struck through (${lang})`, async ({ page, browser }) => {
+    await page.goto(pages.stock[lang]);
+    await expect(page.locator('[data-cmp]')).toHaveClass(/is-armed/);
+    const size = (pg: typeof page) => pg.locator('.cmp__row').last().locator('.cmp__strike').evaluate((e) => getComputedStyle(e).backgroundSize);
+    await page.locator('[data-cmp]').scrollIntoViewIfNeeded();
+    await expect.poll(() => size(page), { timeout: 5000 }).toMatch(/^100%/);
+    const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: page.viewportSize()!, baseURL: new URL(page.url()).origin });
+    const still = await ctx.newPage();
+    await still.goto(pages.stock[lang]);
+    await expect(still.locator('[data-cmp]')).not.toHaveClass(/is-armed/);
+    expect(await size(still)).toMatch(/^100%/);
+    await ctx.close();
+  });
+
+// /solutions/: the four solution pages as photo cards (30 Nov 2026; nine until then), in one row on desktop, one open
+// at a time, each with a clip loaded on opening and what else its page holds; then More in Tyll and the In development line
 for (const lang of locales)
   test(`solution cards open and close, with their clip; More in Tyll (${lang})`, async ({ page, request }, info) => {
     const clips: string[] = [];
     page.on('request', (r) => r.url().includes('/media/film/') && r.url().endsWith('.mp4') && clips.push(r.url()));
     await page.goto(pages.solutions[lang]);
     const btns = page.locator('.tile__btn');
-    await expect(btns).toHaveCount(9);
+    await expect(btns).toHaveCount(4);
     if (width(info) >= 1280) {
       const tops = await page.locator('.tiles').first().locator('.tile').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
       expect(new Set(tops).size).toBe(1);
@@ -433,7 +555,8 @@ for (const lang of locales)
     await btns.nth(0).click();
     await expect(btns.nth(0)).toHaveAttribute('aria-expanded', 'true');
     await expect((await panel(0)).locator('li')).toHaveCount(3);
-    await expect((await panel(0)).locator('a')).toBeVisible();
+    await expect((await panel(0)).locator('.tile__holds')).toContainText(solutions.takes.name[lang]);
+    await expect((await panel(0)).locator('a')).toHaveAttribute('href', pages.stock[lang]);
     await expect.poll(() => clips.filter((u) => u.includes(`/${lang}/stock-desk.mp4`)).length).toBeGreaterThan(0);
     await btns.nth(1).click();
     await expect(btns.nth(0)).toHaveAttribute('aria-expanded', 'false');
@@ -449,7 +572,7 @@ for (const lang of locales)
     await expect(btns.nth(2)).toBeFocused();
     await expect(page.locator('.tile.is-open')).toHaveCount(0);
     const more = page.locator('#more-in-tyll a');
-    await expect(more).toHaveCount(4);
+    await expect(more).toHaveCount(2);
     for (const href of await more.evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) expect((await request.get(href.split('#')[0])).status(), href).toBe(200);
     await expect(page.locator('.index__soon')).toHaveText(dict[lang].home.parts.soon);
   });
@@ -460,13 +583,13 @@ for (const lang of locales)
     const d = dict[lang];
     await page.goto(pages.home[lang]);
     await expect(page.locator('.hero__sub')).toHaveText(d.hero.sub);
-    if (lang === 'en') expect(d.hero.sub.split(/\s+/).length).toBe(25);
-    const labels = await page.locator('[data-hs-go] .hs__l').allInnerTexts();
-    expect(labels.slice(0, 3)).toEqual([d.home.tour.steps[0].label, d.home.tour.steps[1].label, d.home.tour.steps[2].label]);
-    const hrefs = await page.locator('.hs__more').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(hrefs.slice(0, 3)).toEqual([`${pages.solutions[lang]}#stock-waste`, `${pages.solutions[lang]}#purchasing`, `${pages.solutions[lang]}#reconciliation`]);
-    // the Scan strip is gone (26 Nov 2026); the logo band links to the Security page
+    // short: most of it never shows up in a report, and Tyll finds it every night
+    if (lang === 'en') expect(d.hero.sub.split(/\s+/).length).toBeLessThanOrEqual(22);
+    // Book a demo into the booking page, and the way down to the first chapter
+    await expect(page.locator('.hero a')).toHaveCount(2);
+    await expect(page.locator('.hero__book')).toHaveAttribute('href', pages.book[lang]);
+    // the Scan strip is gone (26 Nov 2026); the systems section links to the Security page
     await expect(page.locator('#scan')).toHaveCount(0);
-    await expect(page.locator('.works__safe a')).toHaveAttribute('href', pages.security[lang]);
+    await expect(page.locator('.nb__safe a')).toHaveAttribute('href', pages.security[lang]);
     expect((await request.get(pages.security[lang])).status()).toBe(200);
   });

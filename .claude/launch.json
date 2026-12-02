@@ -4,8 +4,20 @@
     {
       "name": "tyll-website",
       "runtimeExecutable": "/bin/sh",
-      "runtimeArgs": ["-c", "export PATH=\"$HOME/.local/share/node-lts/bin:$PATH\"; exec node node_modules/astro/bin/astro.mjs dev --port 4321"],
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"$HOME/.local/share/node-lts/bin:$PATH\"; exec node node_modules/astro/bin/astro.mjs dev --port 4321"
+      ],
       "port": 4321
+    },
+    {
+      "name": "tyll-preview",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": [
+        "-c",
+        "export PATH=\"$HOME/.local/share/node-lts/bin:$PATH\"; node node_modules/astro/bin/astro.mjs build >/dev/null && exec node node_modules/astro/bin/astro.mjs preview --port 4322"
+      ],
+      "port": 4322
     }
   ]
 }

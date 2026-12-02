@@ -1,0 +1,208 @@
+---
+// The systems banner (restored 1 Dec 2026 exactly as it was before the brief of 30 Nov 2026, at the owner's request: "bring
+// back the original banner i liked before"). On white: the caption "Works with the systems you already run"
+// (`home.works.title`), the honest status line (`home.works.text`), the makers' own logos in their own colours
+// (src/config/integrations.ts; the few published only in white are darkened) as one row that scrolls by itself (60 s a
+// loop, the list twice, its edges faded, the other way in Arabic; still and wrapped under reduced motion), and the way to
+// Security. Copy: `band.safe` and `band.systems` in src/content/home-page.ts; the link is `security[lang].teaser.link`.
+import { band as c } from '../../content/home-page';
+import { security } from '../../content/security';
+import { logos, logoBox } from '../../config/integrations';
+import { t, href, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const d = t(lang);
+---
+
+<section class="sys" aria-label={c.systems[lang]}>
+  <p class="wrap sys__works">{d.home.works.title}</p>
+  <!-- what "works with" means today (30 Nov 2026, an independent review: the caption alone promised more than the Security
+       page's own status line) -->
+  <p class="wrap sys__start">{d.home.works.text}</p>
+  <div class="sys__row" dir="ltr" role="group" aria-label={c.systems[lang]}>
+    <div class="sys__track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="sys__set" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {logos.map((l) => {
+              const b = logoBox(l);
+              return (
+                <li class="sys__logo">
+                  <img
+                    class:list={[l.whiteFile && 'is-white']}
+                    src={`/logos/integrations/${l.file}`}
+                    alt={copy === 1 ? '' : l.name}
+                    style={`--w:${b.width};--h:${b.height};--mt:${b.top};--mr:${b.right};--mb:${b.bottom};--ml:${b.left}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {l.text && <span aria-hidden="true">{l.text}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="wrap sys__safe">
+    {c.safe[lang]} <a href={href('security', lang)}>{security[lang].teaser.link}</a>
+  </p>
+</section>
+
+<style>
+  .sys {
+    padding-block: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .sys__start {
+    margin: 0.35rem auto 0;
+    color: var(--steel);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .sys__works {
+    margin: 0 auto;
+    color: var(--steel);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ── The systems: one row that scrolls by itself, its edges faded ── */
+  .sys__row {
+    --logo-scale: 0.72;
+    margin-top: 1.25rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, var(--ink) 10%, var(--ink) 90%, transparent);
+  }
+
+  .sys__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .sys__set {
+    display: flex;
+    flex: none;
+    gap: 3.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.75rem 1.75rem;
+    list-style: none;
+  }
+
+  .sys__logo {
+    display: flex;
+    flex: none;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  /* every logo in its maker's own colours */
+  .sys__logo img {
+    flex: none;
+    width: calc(var(--w) * var(--logo-scale) * 1px);
+    max-width: none;
+    height: calc(var(--h) * var(--logo-scale) * 1px);
+    margin: calc(var(--mt) * var(--logo-scale) * 1px) calc(var(--mr) * var(--logo-scale) * 1px) calc(var(--mb) * var(--logo-scale) * 1px) calc(var(--ml) * var(--logo-scale) * 1px);
+  }
+
+  /* the maker publishes these only in white, so they are darkened on the white band */
+  .sys__logo img.is-white {
+    filter: brightness(0);
+  }
+
+  /* the product name beside a company logo */
+  .sys__logo span {
+    color: var(--steel);
+    font-size: 0.9rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sys__safe {
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    color: var(--steel);
+    font-size: 0.9375rem;
+    text-align: center;
+  }
+
+  .sys__safe a {
+    color: var(--home-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--home-accent) 35%, transparent);
+    text-underline-offset: 4px;
+  }
+
+  .sys__safe a:hover {
+    color: var(--home-accent-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .sys__safe a:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .sys__row {
+      --logo-scale: 0.6;
+    }
+
+    .sys__set {
+      gap: 2.5rem;
+    }
+  }
+
+  /* ── Motion: the row loops in 60 s (the other way in Arabic) ── */
+  @media (prefers-reduced-motion: no-preference) {
+    .sys__track {
+      animation: sys-loop 60s linear infinite;
+    }
+
+    :global([dir='rtl']) .sys__track {
+      animation-direction: reverse;
+    }
+  }
+
+  @keyframes sys-loop {
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* reduced motion: still, the logos in lines, the copy hidden */
+  @media (prefers-reduced-motion: reduce) {
+    .sys__row {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .sys__track {
+      width: auto;
+      justify-content: center;
+    }
+
+    .sys__set {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.5rem;
+    }
+
+    .sys__set[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+</style>

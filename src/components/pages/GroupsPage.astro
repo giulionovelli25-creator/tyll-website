@@ -3,9 +3,11 @@
 // Book a demo, then six short sections on what changes with several hotels (roles, approval limits,
 // countries and currencies, systems and exports, the audit trail, trust), and the closing Book a demo band.
 // Every line is something the demo shows. Copy: `groupsPage` and `meta.groupsTitle` in the language files.
+import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
+import CloseBand from '../CloseBand.astro';
 import { t, href, type Locale } from '../../i18n';
 import { demoHref, demoRoutes } from '../../config/demo';
 import photo from '../../assets/photos/book-lobby.jpg';
@@ -61,13 +63,9 @@ const tryHref = demoHref(lang, demoRoutes.groups);
     </ol>
   </section>
 
-  <section class="close on-dark" data-dark aria-labelledby="grp-final">
-    <SilverWave phase={0.4} move tone="dark" />
-    <div class="wrap close__inner">
-      <h2 id="grp-final" class="display">{d.home.invite.title}</h2>
-      <a class="btn btn--solid btn--lg grp__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="groups-final">{d.cta.book}</a>
-    </div>
-  </section>
+  <NextPages lang={lang} current="groups" tight />
+
+  <CloseBand lang={lang} from="groups-final" id="grp-final" />
 </Base>
 
 <style>

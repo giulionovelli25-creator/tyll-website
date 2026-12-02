@@ -9,7 +9,7 @@ import { fontsCss } from '../print/lib.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const b64 = (p) => readFileSync(root + p).toString('base64');
-const photo = `data:image/webp;base64,${b64('public/media/hero/square-1920.webp')}`;
+const photo = `data:image/webp;base64,${b64('public/media/hero/kitchen-1920.webp')}`;
 const headline = (lang) => {
   const m = readFileSync(`${root}src/i18n/${lang}.ts`, 'utf8').match(/hero:\s*{\s*title:\s*'((?:[^'\\]|\\.)*)'/);
   if (!m) throw new Error(`no hero title in ${lang}.ts`);

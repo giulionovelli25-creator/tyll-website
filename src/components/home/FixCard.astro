@@ -1,0 +1,161 @@
+---
+// "How Tyll fixes it" (29 Nov 2026, the owner's homepage brief: always shown, never behind a hover or a plus). Second
+// design the same night (the owner: the boxes "have a not so nice design"): no border, top rule or shadow. A soft indigo
+// panel on the light chapters, dark glass over the photograph of the waste chapter; the Tyll check (the logo's own
+// vectors) draws itself as the panel comes into view, beside "How Tyll fixes it", the fix in one sentence in the serif,
+// and, under a fine line, "See how" to the solution page that shows it.
+import Logo from '../Logo.astro';
+import { fixLabel, seeHow } from '../../content/home-page';
+import { href, type SolutionKey } from '../../i18n/routes';
+import type { Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+  fix: string;
+  page: SolutionKey;
+  /** dark glass over a photograph */
+  tone?: 'light' | 'dark';
+}
+
+const { lang, fix, page, tone = 'light' } = Astro.props;
+---
+
+<div class:list={['fixcard', tone === 'dark' && 'fixcard--dark']}>
+  <span class="fixcard__mark" aria-hidden="true"><Logo mark anim="draw" label="" /></span>
+  <div class="fixcard__body">
+    <p class="fixcard__label">{fixLabel[lang]}</p>
+    <p class="fixcard__text">{fix}</p>
+    <a class="fixcard__link" href={href(page, lang)}>
+      <span>{seeHow[lang]}</span>
+      <span class="fixcard__arrow flip-rtl" aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .fixcard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.1rem;
+    max-width: 520px;
+    margin-top: 2.25rem;
+    padding: 26px 28px 10px;
+    border-radius: 22px;
+    background: var(--home-accent-soft);
+    color: var(--ink);
+  }
+
+  .fixcard__mark {
+    display: block;
+    width: 30px;
+    margin-top: 2px;
+    color: var(--home-accent);
+  }
+
+  .fixcard__mark :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .fixcard__label {
+    margin: 0;
+    color: var(--home-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .fixcard__text {
+    margin: 0.45rem 0 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.28;
+  }
+
+  /* See how, as the panel's foot: a fine line above, the arrow at the end */
+  .fixcard__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    margin-top: 1.1rem;
+    border-top: 1px solid rgb(var(--home-accent-rgb) / 0.18);
+    color: var(--home-accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .fixcard__arrow {
+    transition: translate 0.25s ease;
+  }
+
+  .fixcard__link:hover {
+    color: var(--home-accent-hover);
+  }
+
+  .fixcard__link:hover .fixcard__arrow {
+    translate: 4px 0;
+  }
+
+  :global([dir='rtl']) .fixcard__link:hover .fixcard__arrow {
+    translate: -4px 0;
+  }
+
+  .fixcard__link:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--home-accent);
+    outline-offset: 2px;
+  }
+
+  /* over the waste chapter's photograph: dark glass, white words, the check in lilac */
+  .fixcard--dark {
+    border: 1px solid rgb(var(--paper-rgb) / 0.14);
+    /* dense enough that the lamp behind it no longer shows as a streak (30 Nov 2026) */
+    background: rgb(var(--night-rgb) / 0.8);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .fixcard--dark .fixcard__mark,
+  .fixcard--dark .fixcard__label,
+  .fixcard--dark .fixcard__link {
+    color: var(--lilac);
+  }
+
+  .fixcard--dark .fixcard__text {
+    color: var(--paper);
+  }
+
+  .fixcard--dark .fixcard__link {
+    border-top-color: rgb(var(--paper-rgb) / 0.14);
+  }
+
+  .fixcard--dark .fixcard__link:hover {
+    color: var(--paper);
+  }
+
+  .fixcard--dark .fixcard__link:focus-visible {
+    outline-color: var(--lilac);
+  }
+
+  /* phones: a little less padding and a smaller check, so the sentence keeps its width */
+  @media (max-width: 520px) {
+    .fixcard {
+      gap: 0.8rem;
+      padding: 22px 20px 6px;
+    }
+
+    .fixcard__mark {
+      width: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fixcard__arrow {
+      transition: none;
+    }
+  }
+</style>

@@ -15,12 +15,13 @@
 // Motion: the hero rises in on load and the tree fades in (CSS); below it parts rise in once on scroll, the drawings
 // draw themselves, the chain's steps arrive in order and figures count up, each within about a second. None of it under
 // reduced motion. Copy, figures and sources: src/content/sustainability.ts. No figure on this page is a Tyll result.
+import NextPages from '../NextPages.astro';
 import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
 import Tree from '../SustainabilityTree.astro';
 import { sustainability } from '../../content/sustainability';
 import { solutions } from '../../content/solutions';
-import { t, href, type Locale } from '../../i18n';
+import { t, href, featureHref, type Locale } from '../../i18n';
 
 interface Props {
   lang: Locale;
@@ -114,7 +115,7 @@ const flowArt = [
           <h1 id="sus-title" class="display rise" style={`--i:1;--h1-fit:${h1Fit.toFixed(2)}`}><span>{c.hero.title[0]}</span> <span>{c.hero.title[1]}</span></h1>
           <p class="hero__text rise" style="--i:2">{c.hero.text}</p>
           <div class="actions rise" style="--i:3">
-            <a class="btn btn--solid btn--lg" href={href('waste', lang)}>{c.hero.cta}</a>
+            <a class="btn btn--solid btn--lg" href={href('expiry', lang)}>{c.hero.cta}</a>
             <a class="btn btn--line btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="sustainability-hero">{bookPlain}</a>
           </div>
         </div>
@@ -143,7 +144,7 @@ const flowArt = [
                     ))}
                   </svg>
                 </div>
-                <a class="col__link" href={href(it.page, lang)}>
+                <a class="col__link" href={featureHref(it.page, lang)}>
                   {solutions[it.page].name[lang]} <span class="flip-rtl" aria-hidden="true">→</span>
                 </a>
                 <p class="col__text">{it.text}</p>
@@ -312,6 +313,8 @@ const flowArt = [
       </div>
     </section>
 
+    <NextPages lang={lang} current="sustainability" />
+
     <section class="close on-dark" data-dark aria-labelledby="sus-final">
       <SilverWave phase={0.4} move stroke="var(--sage-light)" opacity={0.8} />
       <div class="wrap close__inner">
@@ -323,7 +326,7 @@ const flowArt = [
         <h2 id="sus-final" class="display h2">{c.close.title}</h2>
         <p class="close__text">{c.close.text}</p>
         <div class="actions actions--center">
-          <a class="btn btn--solid btn--lg" href={href('waste', lang)}>{c.close.waste}</a>
+          <a class="btn btn--solid btn--lg" href={href('expiry', lang)}>{c.close.waste}</a>
           <a class="btn btn--line btn--lg" href={href('book', lang)} data-track="book_demo_click" data-track-from="sustainability-final">{d.cta.book}</a>
         </div>
       </div>
@@ -384,8 +387,13 @@ const flowArt = [
   }
 
   /* 1. The hero */
+  /* the hero fills the first screen exactly (the header lies over it): the words in the middle of what is left, the tree
+     on its bottom edge */
   .hero {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
     overflow: hidden;
     padding-top: calc(var(--header-h) + var(--section));
     background: var(--forest-night);
@@ -396,6 +404,7 @@ const flowArt = [
   .hero__grid {
     position: relative;
     z-index: 1;
+    flex: 1;
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     gap: 3rem;
@@ -403,6 +412,7 @@ const flowArt = [
   }
 
   .hero__copy {
+    align-self: center;
     container-type: inline-size;
     display: grid;
     gap: 1.75rem;
@@ -449,10 +459,12 @@ const flowArt = [
   @media (max-width: 900px) {
     .hero__grid {
       grid-template-columns: minmax(0, 1fr);
+      align-content: space-between;
       gap: 1rem;
     }
 
     .hero__copy {
+      align-self: start;
       padding-bottom: 0;
     }
 
@@ -569,7 +581,6 @@ const flowArt = [
   .art path {
     stroke-linecap: round;
     stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
   }
 
   .art .ink {
@@ -1291,6 +1302,11 @@ const flowArt = [
     fill-opacity: 0;
   }
 
+  /* once drawn, the lines are plain solid lines again, so no browser can leave one part dashed */
+  :global(.sus.is-armed) .is-drawn .art path {
+    stroke-dasharray: none;
+  }
+
   :global(.sus.is-armed) .fact:not(.is-in) .leaf {
     opacity: 0;
     translate: 0 8px;
@@ -1394,6 +1410,8 @@ const flowArt = [
           if (!e.isIntersecting) return;
           e.target.classList.add('is-in');
           e.target.querySelectorAll<HTMLElement>('.fact__big [data-count]').forEach(countUp);
+          // when its drawing has finished, it becomes plain solid lines
+          setTimeout(() => e.target.classList.add('is-drawn'), 2000);
           io.unobserve(e.target);
         }),
       { threshold: 0.1, rootMargin: '0px 0px -5% 0px' },

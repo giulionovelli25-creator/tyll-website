@@ -1,6 +1,7 @@
 // The About page (rebuilt 27 Nov 2026 to the owner's brief): hero, the story, the team, the milestones, where we are,
 // how we work, and a dark close. Everything here is the owner's own account of the company: the founder's night shift
-// at the Mandarin Oriental Savoy, Zürich; the four founders, their roles and their LinkedIn; the pilots in Berlin and
+// at the Mandarin Oriental Savoy, Zürich; the four founders, their roles and their LinkedIn; the pilots (since 29 Nov 2026
+// only what the owner states: live in cafés in Berlin, hotels next, so no pilot is said to run in Zürich) and
 // Zürich; the talks with a hotel group, unnamed; Singapore and Dubai; all four now study at CODE University, Berlin.
 // The founder studied two years at EHL and moved to CODE University without graduating there (the owner, 27 Nov 2026),
 // so nothing may call him an EHL graduate or alumnus. No customers are named, nothing is said to be "live in hotels",
@@ -84,7 +85,7 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Started September 2026',
       steps: [
         { label: 'The first build', value: 'Hotel hackathon', done: true },
-        { label: 'Pilots', value: 'Berlin and Zürich', done: true },
+        { label: 'Pilots', value: 'Cafés in Berlin', done: true },
         { label: 'In talks', value: 'A major international hotel group', done: true },
         { label: 'Next', value: 'Middle East and Southeast Asia', done: false },
       ],
@@ -92,8 +93,8 @@ export const about: Record<Locale, AboutCopy> = {
     places: {
       title: 'Where we are.',
       cards: [
-        { id: 'zurich', city: 'Zürich', status: 'Started here', line: 'Where the night shift happened. Pilot running.', next: false, alt: 'The old town of Zürich along the Limmat, with the tower of St. Peter’s church.' },
-        { id: 'berlin', city: 'Berlin', status: 'Built here', line: 'Where the product is built. Pilot running.', next: false, alt: 'The Spree in Berlin, with a bridge and the TV tower behind it.' },
+        { id: 'zurich', city: 'Zürich', status: 'Started here', line: 'Where the night shift happened.', next: false, alt: 'The old town of Zürich along the Limmat, with the tower of St. Peter’s church.' },
+        { id: 'berlin', city: 'Berlin', status: 'Built here', line: 'Where the product is built. Live in cafés.', next: false, alt: 'The Spree in Berlin, with a bridge and the TV tower behind it.' },
         { id: 'singapore', city: 'Singapore', status: 'On the ground', line: 'Our team for Southeast Asia.', next: false, alt: 'The Singapore River, with old shophouses in front of the city’s towers.' },
         { id: 'dubai', city: 'Dubai', status: 'Next', line: 'Our next market in the Middle East.', next: true, alt: 'The Dubai skyline with the Burj Khalifa at sunset.' },
       ],
@@ -108,7 +109,7 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'How we keep your data safe →',
     },
-    close: { title: 'See it on your hotel.', investors: 'Investing in hospitality software?', investorsLink: 'Investor enquiries →' },
+    close: { title: 'See it on your own numbers.', investors: 'Investing in hospitality software?', investorsLink: 'Investor enquiries →' },
   },
   de: {
     metaTitle: 'Über Tyll: Aus der Nachtschicht eines Hotels | Tyll',
@@ -151,7 +152,7 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Gestartet im September 2026',
       steps: [
         { label: 'Der erste Prototyp', value: 'Hackathon für Hotels', done: true },
-        { label: 'Piloten', value: 'Berlin und Zürich', done: true },
+        { label: 'Piloten', value: 'Cafés in Berlin', done: true },
         { label: 'Im Gespräch', value: 'Eine große internationale Hotelgruppe', done: true },
         { label: 'Als Nächstes', value: 'Naher Osten und Südostasien', done: false },
       ],
@@ -159,8 +160,8 @@ export const about: Record<Locale, AboutCopy> = {
     places: {
       title: 'Wo wir sind.',
       cards: [
-        { id: 'zurich', city: 'Zürich', status: 'Hier gestartet', line: 'Wo die Nachtschicht war. Pilot läuft.', next: false, alt: 'Die Altstadt von Zürich an der Limmat, mit dem Turm von St. Peter.' },
-        { id: 'berlin', city: 'Berlin', status: 'Hier gebaut', line: 'Wo das Produkt entsteht. Pilot läuft.', next: false, alt: 'Die Spree in Berlin, mit einer Brücke und dem Fernsehturm dahinter.' },
+        { id: 'zurich', city: 'Zürich', status: 'Hier gestartet', line: 'Wo die Nachtschicht war.', next: false, alt: 'Die Altstadt von Zürich an der Limmat, mit dem Turm von St. Peter.' },
+        { id: 'berlin', city: 'Berlin', status: 'Hier gebaut', line: 'Wo das Produkt entsteht. Live in Cafés.', next: false, alt: 'Die Spree in Berlin, mit einer Brücke und dem Fernsehturm dahinter.' },
         { id: 'singapore', city: 'Singapur', status: 'Vor Ort', line: 'Unser Team für Südostasien.', next: false, alt: 'Der Singapore River mit alten Ladenhäusern vor den Hochhäusern der Stadt.' },
         { id: 'dubai', city: 'Dubai', status: 'Als Nächstes', line: 'Unser nächster Markt im Nahen Osten.', next: true, alt: 'Die Skyline von Dubai mit dem Burj Khalifa bei Sonnenuntergang.' },
       ],
@@ -175,7 +176,7 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'So schützen wir Ihre Daten →',
     },
-    close: { title: 'Sehen Sie es in Ihrem Hotel.', investors: 'Sie investieren in Software für die Hotellerie?', investorsLink: 'Anfragen von Investoren →' },
+    close: { title: 'Sehen Sie es mit Ihren eigenen Zahlen.', investors: 'Sie investieren in Software für die Hotellerie?', investorsLink: 'Anfragen von Investoren →' },
   },
   it: {
     metaTitle: 'Chi siamo: Tyll nasce da un turno di notte in hotel | Tyll',
@@ -218,7 +219,7 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Iniziato a settembre 2026',
       steps: [
         { label: 'Il primo prototipo', value: 'Hackathon per hotel', done: true },
-        { label: 'Progetti pilota', value: 'Berlino e Zurigo', done: true },
+        { label: 'Progetti pilota', value: 'Caffetterie a Berlino', done: true },
         { label: 'In trattativa', value: 'Un grande gruppo alberghiero internazionale', done: true },
         { label: 'Prossimo passo', value: 'Medio Oriente e Asia sudorientale', done: false },
       ],
@@ -226,8 +227,8 @@ export const about: Record<Locale, AboutCopy> = {
     places: {
       title: 'Dove siamo.',
       cards: [
-        { id: 'zurich', city: 'Zurigo', status: 'Qui è iniziato', line: 'Dove c’era il turno di notte. Pilota in corso.', next: false, alt: 'La città vecchia di Zurigo lungo la Limmat, con il campanile di San Pietro.' },
-        { id: 'berlin', city: 'Berlino', status: 'Qui lo costruiamo', line: 'Dove nasce il prodotto. Pilota in corso.', next: false, alt: 'La Sprea a Berlino, con un ponte e la torre della televisione sullo sfondo.' },
+        { id: 'zurich', city: 'Zurigo', status: 'Qui è iniziato', line: 'Dove c’era il turno di notte.', next: false, alt: 'La città vecchia di Zurigo lungo la Limmat, con il campanile di San Pietro.' },
+        { id: 'berlin', city: 'Berlino', status: 'Qui lo costruiamo', line: 'Dove nasce il prodotto. Attivo in caffetterie.', next: false, alt: 'La Sprea a Berlino, con un ponte e la torre della televisione sullo sfondo.' },
         { id: 'singapore', city: 'Singapore', status: 'Sul posto', line: 'Il nostro team per l’Asia sudorientale.', next: false, alt: 'Il Singapore River, con le vecchie shophouse davanti ai grattacieli della città.' },
         { id: 'dubai', city: 'Dubai', status: 'Prossimo', line: 'Il nostro prossimo mercato in Medio Oriente.', next: true, alt: 'Lo skyline di Dubai con il Burj Khalifa al tramonto.' },
       ],
@@ -242,7 +243,7 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'Come proteggiamo i tuoi dati →',
     },
-    close: { title: 'Guardalo sul tuo hotel.', investors: 'Investi in software per l’ospitalità?', investorsLink: 'Richieste degli investitori →' },
+    close: { title: 'Guardalo sui tuoi numeri.', investors: 'Investi in software per l’ospitalità?', investorsLink: 'Richieste degli investitori →' },
   },
   ar: {
     metaTitle: 'عن Tyll: وُلد من مناوبة ليلية في فندق | Tyll',
@@ -285,7 +286,7 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'بدأنا في سبتمبر 2026',
       steps: [
         { label: 'النسخة الأولى', value: 'هاكاثون للفنادق', done: true },
-        { label: 'التجارب', value: 'برلين وزيورخ', done: true },
+        { label: 'التجارب', value: 'مقاهٍ في برلين', done: true },
         { label: 'في محادثات', value: 'مع مجموعة فندقية دولية كبرى', done: true },
         { label: 'التالي', value: 'الشرق الأوسط وجنوب شرق آسيا', done: false },
       ],
@@ -293,8 +294,8 @@ export const about: Record<Locale, AboutCopy> = {
     places: {
       title: 'أين نحن.',
       cards: [
-        { id: 'zurich', city: 'زيورخ', status: 'هنا بدأنا', line: 'حيث كانت المناوبة الليلية. التجربة جارية.', next: false, alt: 'البلدة القديمة في زيورخ على نهر ليمات، مع برج كنيسة القديس بطرس.' },
-        { id: 'berlin', city: 'برلين', status: 'هنا نبني', line: 'حيث يُبنى المنتج. التجربة جارية.', next: false, alt: 'نهر شبريه في برلين، مع جسر وبرج التلفزيون خلفه.' },
+        { id: 'zurich', city: 'زيورخ', status: 'هنا بدأنا', line: 'حيث كانت المناوبة الليلية.', next: false, alt: 'البلدة القديمة في زيورخ على نهر ليمات، مع برج كنيسة القديس بطرس.' },
+        { id: 'berlin', city: 'برلين', status: 'هنا نبني', line: 'حيث يُبنى المنتج. يعمل الآن في مقاهٍ.', next: false, alt: 'نهر شبريه في برلين، مع جسر وبرج التلفزيون خلفه.' },
         { id: 'singapore', city: 'سنغافورة', status: 'على الأرض', line: 'فريقنا لجنوب شرق آسيا.', next: false, alt: 'نهر سنغافورة، مع البيوت التجارية القديمة أمام أبراج المدينة.' },
         { id: 'dubai', city: 'دبي', status: 'التالي', line: 'سوقنا التالية في الشرق الأوسط.', next: true, alt: 'أفق دبي مع برج خليفة عند الغروب.' },
       ],
@@ -309,6 +310,6 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'كيف نحمي بياناتك ←',
     },
-    close: { title: 'شاهده في فندقك.', investors: 'تستثمر في برمجيات الضيافة؟', investorsLink: 'استفسارات المستثمرين ←' },
+    close: { title: 'شاهده على أرقامك أنت.', investors: 'تستثمر في برمجيات الضيافة؟', investorsLink: 'استفسارات المستثمرين ←' },
   },
 };

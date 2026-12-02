@@ -1,0 +1,461 @@
+---
+// The final section (30 Nov 2026, the owner's brief "Improve the tyll.ai homepage"; until then one centred block with
+// the Tyll check, "See it on your own numbers." and the free report in a frame under it). On the night with the site's
+// moving silver wave. Two columns that wrap (gap 48 px by 96 px), aligned at their foot: on the start side (at most
+// 640 px) "Book a personalised demo." and one line; on the end side (at most 380 px) Book a demo as a full width white
+// pill, three promises with lilac ticks, and the quiet "Not ready for a call? Get a free purchasing report" link. The
+// link opens the existing free report form (ReportForm, its logic unchanged: any link to #report opens it and moves the
+// focus to its first field) in a drop below the columns, which unfolds smoothly; closed by default, and simply open
+// without JavaScript. At the foot, under a hairline, the About page's own line "Built by hoteliers, from the night shift
+// up." and "Our story" to About us (since 1 Dec 2026 the four founders' small faces in the corner beside the About page's
+// own "It started on the night shift.", as "hoteliers" claimed more than the team is; the owner: "add the face back in
+// the corner of the black box i liked that"). On phones: the heading, the line, the button, the promises, the report
+// link. Copy: `finale` in src/content/home-page.ts, the form's own `home.report`, the line `about[lang].story.title`, the
+// founders from `about[lang].team.people` with their photos in src/assets/team/.
+import { Picture } from 'astro:assets';
+import SilverWave from '../SilverWave.astro';
+import ReportForm from './ReportForm.astro';
+import { finale as c } from '../../content/home-page';
+import { about, type PersonId } from '../../content/about';
+import { href } from '../../i18n/routes';
+import { t, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const d = t(lang);
+const tick = 'M5 12.5l4.5 4.5L19 7.5';
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
+const photoOf = (id: PersonId) => Object.entries(files).find(([path]) => path.split('/').pop()!.split('.')[0] === id)?.[1].default;
+const people = about[lang].team.people.map((p) => ({ ...p, photo: photoOf(p.id) })).filter((p) => p.photo);
+---
+
+<section class="fin on-dark" data-dark aria-labelledby="fin-title" data-fin>
+  <SilverWave phase={0.4} move tone="dark" />
+  <div class="wrap fin__in">
+    <div class="fin__row">
+      <div class="fin__main">
+        <h2 id="fin-title" class="fin__title">{c.title[lang]}</h2>
+        <p class="fin__line">{c.line[lang]}</p>
+      </div>
+      <div class="fin__side">
+        <a class="fin__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="home-close">{d.cta.book}</a>
+        <ul class="fin__ticks" role="list">
+          {
+            c.ticks.map((x) => (
+              <li>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={tick} />
+                </svg>
+                {x[lang]}
+              </li>
+            ))
+          }
+        </ul>
+        <a class="fin__report" href="#report" aria-controls="report-panel" data-fin-report>
+          {c.report[lang]}&nbsp;<span class="flip-rtl" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- the free purchasing report: what they send, what they get, how soon, and the form -->
+    <div class="fin__drop" id="report" data-fin-drop>
+      <div class="fin__clip">
+        <div class="fin__offer">
+          <div class="fin__offer-text">
+            <h3 class="fin__offer-title">{d.home.report.title}</h3>
+            <ul class="fin__points" role="list">
+              {d.home.report.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          <div class="fin__form">
+            <ReportForm lang={lang} />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fin__foot">
+      <div class="fin__who">
+        <ul class="fin__faces" role="list" aria-label={about[lang].team.people.map((p) => p.name).join(', ')}>
+          {
+            people.map((p) => (
+              <li>
+                <Picture src={p.photo!} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[48, 96]} sizes="48px" loading="lazy" decoding="async" />
+              </li>
+            ))
+          }
+        </ul>
+        <p>{about[lang].story.title}</p>
+      </div>
+      <a href={href('about', lang)}>{c.story[lang]} <span class="flip-rtl" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fin {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--home-section-y);
+    background: var(--night-1);
+    color: var(--on-dark);
+    isolation: isolate;
+  }
+
+  .fin__in {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fin__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 96px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .fin__main {
+    flex: 1 1 24rem;
+    max-width: 640px;
+  }
+
+  .fin__side {
+    display: grid;
+    flex: 0 1 380px;
+    gap: 22px;
+    max-width: 380px;
+  }
+
+  .fin__title {
+    margin: 0;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(44px, 5.4vw, 76px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .fin__title {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .fin__line {
+    max-width: 34rem;
+    margin: 1.5rem 0 0;
+    color: var(--hero-muted);
+    font-size: 19px;
+    line-height: 1.55;
+  }
+
+  .fin__book {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 1.5rem;
+    border-radius: var(--pill);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .fin__book:hover {
+    background: var(--mist);
+  }
+
+  .fin__book:focus-visible,
+  .fin__report:focus-visible,
+  .fin__foot a:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--paper);
+    outline-offset: 3px;
+  }
+
+  .fin__book:focus-visible {
+    border-radius: var(--pill);
+  }
+
+  .fin__ticks {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fin__ticks li {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    color: var(--stat-muted);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .fin__ticks svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    fill: none;
+    stroke: var(--lilac);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .fin__report {
+    justify-self: start;
+    padding-block: 0.4rem;
+    color: var(--on-dark-soft);
+    font-size: 15px;
+    line-height: 1.45;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--paper-rgb) / 0.3);
+    text-underline-offset: 4px;
+  }
+
+  /* an inline box, so the arrow can turn in Arabic */
+  .fin__report .flip-rtl {
+    display: inline-block;
+  }
+
+  .fin__report:hover {
+    color: var(--on-dark);
+    text-decoration-color: currentColor;
+  }
+
+  /* ── The free report: a drop under the columns that unfolds when the link (or #report) opens the form. Folded only
+     once the form is enhanced and still closed, so without JavaScript it simply shows. ── */
+  .fin__drop {
+    display: grid;
+    grid-template-rows: 1fr;
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  /* only the opening is animated (folding it away on load is instant) */
+  .fin__drop:has(:global(.rf.is-open)) {
+    transition: grid-template-rows 0.65s var(--ease);
+  }
+
+  .fin__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .fin__drop:has(:global(.rf.is-enhanced:not(.is-open))) {
+    grid-template-rows: 0fr;
+  }
+
+  /* folded, nothing inside can take the focus */
+  .fin__drop:has(:global(.rf.is-enhanced:not(.is-open))) .fin__clip {
+    visibility: hidden;
+  }
+
+  /* the link is the form's only opener here, and the drop does the unfolding */
+  .fin__drop :global(.rf__closed) {
+    display: none;
+  }
+
+  .fin__drop :global(.rf.is-enhanced .rf__panel) {
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+
+  /* no frame of its own: the form brings its card */
+  .fin__offer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 4rem;
+    margin-top: 4rem;
+  }
+
+  .fin__offer-text {
+    flex: 1 1 16rem;
+    max-width: 22rem;
+  }
+
+  .fin__form {
+    flex: 2 1 24rem;
+    min-width: 0;
+  }
+
+  .fin__offer-title {
+    margin: 0;
+    color: var(--on-dark);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+    font-weight: 300;
+    line-height: 1.15;
+  }
+
+  .fin__points {
+    display: grid;
+    gap: 0.6rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fin__points li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    color: var(--stat-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .fin__points li::before {
+    position: absolute;
+    top: 0.42em;
+    inset-inline-start: 0.15rem;
+    width: 0.8rem;
+    height: 0.45rem;
+    border-bottom: 1.5px solid var(--lilac);
+    border-left: 1.5px solid var(--lilac);
+    content: '';
+    rotate: -45deg;
+  }
+
+  /* ── The founders' line and the way to About us ── */
+  .fin__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 72px;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(var(--paper-rgb) / 0.12);
+  }
+
+  .fin__who {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  /* the four founders, small and overlapping */
+  .fin__faces {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fin__faces li + li {
+    margin-inline-start: -10px;
+  }
+
+  .fin__faces :global(img) {
+    display: block;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--night-1);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .fin__foot p {
+    margin: 0;
+    color: var(--stat-muted);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.3;
+  }
+
+  .fin__foot a {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(var(--paper-rgb) / 0.5);
+    text-underline-offset: 4px;
+  }
+
+  .fin__foot a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 860px) {
+    .fin__side {
+      flex-basis: 100%;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .fin__line {
+      font-size: 1.125rem;
+    }
+
+    .fin__side {
+      max-width: none;
+    }
+
+    .fin__offer {
+      margin-top: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fin__drop:has(:global(.rf.is-open)) {
+      transition: none;
+    }
+  }
+
+  /* the two columns fade and rise 20 px as they come into view */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fin__main,
+      .fin__side {
+        animation: fin-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes fin-in {
+    from {
+      opacity: 0;
+      translate: 0 20px;
+    }
+  }
+</style>
+
+<script>
+  // The report link: the form (ReportForm) opens itself on any click on a link to #report and moves the focus to its
+  // first field. Here the page does not jump to #report: the link says the drop is open, and once it has unfolded the
+  // page scrolls just enough to show it.
+  const link = document.querySelector<HTMLAnchorElement>('[data-fin-report]');
+  const drop = document.querySelector<HTMLElement>('[data-fin-drop]');
+  if (link && drop && drop.querySelector('.rf')) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    link.setAttribute('aria-expanded', 'false');
+    const opened = () => link.setAttribute('aria-expanded', 'true');
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      opened();
+      setTimeout(() => drop.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }), reduce ? 0 : 660);
+    });
+    if (location.hash === '#report') opened();
+    addEventListener('hashchange', () => location.hash === '#report' && opened());
+  }
+</script>

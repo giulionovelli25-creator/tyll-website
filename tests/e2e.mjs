@@ -376,8 +376,8 @@ for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
       oldDiagram: document.querySelectorAll('[data-flow], [data-cine], .frag').length,
       book: !!document.querySelector('.hero__actions a.hero__book'),
       heroVideo: document.querySelectorAll('.hero video').length,
-      // the owner's picture of the sunny square behind the words (10 Nov 2026), decorative; the header white on it
-      heroPhoto: (() => { const i = document.querySelector('.hero__photo img'); return !!i && i.alt === '' && /\/media\/hero\/square-/.test(i.currentSrc) && i.complete && i.naturalWidth > 0; })(),
+      // the restaurant kitchen at night behind the words (29 Nov 2026; the sunny square until then), decorative; the header white on it
+      heroPhoto: (() => { const i = document.querySelector('.hero__photo img'); return !!i && i.alt === '' && /\/media\/hero\/kitchen-/.test(i.currentSrc) && i.complete && i.naturalWidth > 0; })(),
       headerTone: document.getElementById('site-header').dataset.tone,
       band: !!document.querySelector('.daily'),
       h1: document.querySelector('.hero h1').textContent.replace(/\s+/g, ' ').trim(),

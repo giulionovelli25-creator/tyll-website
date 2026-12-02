@@ -47,6 +47,11 @@ const host = site.demoUrl ? new URL(site.demoUrl).host : '';
           <source src={`${base}-desk.mp4`} type="video/mp4" />
         </video>
       </div>
+      <!-- watch the screen full size: on a phone, turned sideways, it can be read (28 Nov 2026) -->
+      <button class="film__full" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+        <span>{d.solutionPage.full}</span>
+      </button>
     </figure>
   </div>
   <div class="film__bar-row">
@@ -301,8 +306,69 @@ const host = site.demoUrl ? new URL(site.demoUrl).host : '';
     line-height: 1.4;
   }
 
-  /* Phones: the same desktop recording in its browser frame, full width, with a shorter bar above it */
+  /* Full screen: a quiet button in the screen's corner (its words only on phones, where it matters most) */
+  .film__full {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 2;
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgb(var(--ink-rgb) / 0.12);
+    border-radius: 999px;
+    background: rgb(var(--paper-rgb) / 0.92);
+    color: var(--ink);
+    font: 600 0.8125rem/1 var(--font);
+    box-shadow: var(--shadow-1);
+    cursor: pointer;
+  }
+
+  .film__full[hidden] {
+    display: none;
+  }
+
+  .film__full svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (min-width: 701px) {
+    .film__full span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Phones: the same desktop recording in its browser frame, full width, with a shorter bar above it; the demo's own
+     menu on the left is cropped away, so the screen's content is drawn about a fifth larger */
   @media (max-width: 700px) {
+    .film__screen {
+      overflow: hidden;
+    }
+
+    .film__screen video {
+      width: 119%;
+      max-width: none;
+      margin-left: -19%;
+    }
+
+    /* the Arabic recording is right to left: its menu is on the right, so that edge is the one cropped */
+    :global([dir='rtl']) .film__screen video {
+      margin-left: 0;
+    }
+
     .film {
       --hang: 2.5rem;
     }
@@ -341,6 +407,18 @@ const host = site.demoUrl ? new URL(site.demoUrl).host : '';
     video.controls = false;
     film.classList.add('is-ready');
     toggle.hidden = false;
+
+    // Full screen: the video itself, where the browser can (an iPhone uses its own player)
+    const full = film.querySelector<HTMLButtonElement>('.film__full');
+    const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    if (full && (v.requestFullscreen || v.webkitEnterFullscreen)) {
+      full.hidden = false;
+      full.addEventListener('click', () => {
+        if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+        else v.webkitEnterFullscreen?.();
+        v.play().catch(() => {});
+      });
+    }
 
     const sync = () => {
       toggle.setAttribute('aria-pressed', String(video.paused));

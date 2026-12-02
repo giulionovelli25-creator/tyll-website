@@ -1,0 +1,203 @@
+---
+// The other main pages, at the foot of each one before its closing band (29 Nov 2026, the owner: "I want someone to
+// look at the website and want to continue reading, and look at the other tabs"). Three photo cards in the manner of
+// the Solutions page's tiles: the page's name and its own headline, so a card promises exactly what the page opens on.
+// Never content of their own; the order is Solutions, How it works, Sustainability, About us, less the page it sits on.
+import { Picture } from 'astro:assets';
+import { t, type Locale } from '../i18n';
+import type { PageKey } from '../i18n/routes';
+import { mainPages, type NextItem } from '../content/next-pages';
+
+interface Props {
+  lang: Locale;
+  /** the page this row sits on, left out of it */
+  current: PageKey;
+  /** a heading and cards of the page's own choosing (a solution page shows the other pages of its section) */
+  title?: string;
+  items?: NextItem[];
+  /** after a white section: less room above and a hairline, so the two do not drift apart */
+  tight?: boolean;
+}
+
+const { lang, current, title, items: own, tight = false } = Astro.props;
+const d = t(lang);
+const items = own ?? mainPages(lang).filter((p) => p.key !== current).slice(0, 3);
+const arrow = lang === 'ar' ? '←' : '→';
+---
+
+<section class:list={['next', tight && 'next--tight']} aria-labelledby={`next-${current}`}>
+  <div class="wrap">
+    <h2 id={`next-${current}`} class="next__title">{title ?? d.nav.explore}</h2>
+    <ul class="next__grid" role="list">
+      {
+        items.map((p) => (
+          <li>
+            <a class="next__card on-dark" href={p.url}>
+              <Picture
+                src={p.photo}
+                alt=""
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[480, 720, 1080]}
+                sizes="(max-width: 760px) calc(100vw - 32px), 380px"
+                loading="lazy"
+                decoding="async"
+                style={`object-position:${p.focus}`}
+              />
+              <span class="next__shade" aria-hidden="true" />
+              <span class="next__body">
+                <span class="next__name">
+                  {p.name} <span aria-hidden="true">{arrow}</span>
+                </span>
+                <span class="next__line">{p.line}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .next {
+    padding-block: var(--section-y);
+    background: var(--page);
+  }
+
+  .next--tight {
+    padding-top: 0;
+  }
+
+  .next--tight .wrap {
+    padding-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    background: linear-gradient(var(--line), var(--line)) center top / calc(100% - var(--gut) * 2) 1px no-repeat;
+  }
+
+  .next__title {
+    margin: 0 0 var(--intro-gap);
+    font-size: var(--fs-h2);
+    text-align: center;
+  }
+
+  .next__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    color: var(--on-dark);
+    text-decoration: none;
+    isolation: isolate;
+  }
+
+  .next__card :global(picture),
+  .next__card :global(img),
+  .next__shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .next__card :global(picture),
+  .next__card :global(img) {
+    z-index: -2;
+  }
+
+  .next__card :global(img) {
+    object-fit: cover;
+    filter: var(--photo-grade);
+    transition: transform 0.8s var(--ease);
+  }
+
+  .next__shade {
+    z-index: -1;
+    /* deep across the lower half where the words sit (30 Nov 2026: the words measured under 4.5:1 over light skies and
+       stone), fading out above it so the photograph still reads */
+    background: linear-gradient(0deg, rgb(var(--shade-rgb) / 0.92) 0%, rgb(var(--shade-rgb) / 0.82) 42%, rgb(var(--shade-rgb) / 0.4) 68%, rgb(var(--shade-rgb) / 0.08) 100%);
+  }
+
+  .next__body {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.4rem 1.5rem 1.35rem;
+  }
+
+  .next__name {
+    justify-self: start;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .next__name span {
+    display: inline-block;
+    transition: transform 0.25s var(--ease);
+  }
+
+  /* two lines' room for every headline, so the names above them line up across the row (30 Nov 2026) */
+  .next__line {
+    min-height: 2.4em;
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .next__card:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .next__card:hover :global(img) {
+      transform: scale(1.04);
+    }
+
+    .next__card:hover .next__name span {
+      transform: translateX(4px);
+    }
+
+    :global([dir='rtl']) .next__card:hover .next__name span {
+      transform: translateX(-4px);
+    }
+  }
+
+  /* tablets and small laptops (30 Nov 2026): three narrow cards; taller, so the words stay on the shaded lower half
+     and never reach the bright sky or window at the top of a photograph */
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .next__card {
+      aspect-ratio: 4 / 5;
+    }
+
+    .next__body {
+      padding: 1.1rem 1.15rem 1.15rem;
+    }
+
+    .next__line {
+      font-size: 1.1875rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .next__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .next__card {
+      aspect-ratio: 16 / 9;
+    }
+  }
+</style>

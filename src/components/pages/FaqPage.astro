@@ -1,4 +1,5 @@
 ---
+import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import lounge from '../../assets/photos/faq-lounge.jpg';
@@ -144,12 +145,13 @@ const schema = {
         <p>{f.moreText}</p>
         <div class="faq__actions">
           <a class="btn btn--solid" href={href('book', lang)} data-track="book_demo_click" data-track-from="faq">{d.cta.book}</a>
-          <a class="btn btn--line" href={href('book', lang)} data-track="book_demo_click" data-track-from="faq-call">{f.call}</a>
           <a class="btn btn--line" href={`mailto:${site.email}`} data-track="email_click">{site.email}</a>
         </div>
       </div>
     </aside>
   </section>
+
+  <NextPages lang={lang} current="faq" tight />
 
   <section class="faq-final" aria-labelledby="faq-final-title">
     <SilverWave phase={0.4} move tone="dark" />

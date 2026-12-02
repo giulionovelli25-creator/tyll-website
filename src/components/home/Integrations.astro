@@ -61,7 +61,7 @@ const safe = security[lang].teaser;
   .works {
     --logo-scale: 0.8;
     --logo-gap: 3.75rem;
-    padding-block: 0 var(--band-y);
+    padding-block: 0;
     background: var(--page);
     color: var(--ink);
   }
@@ -229,8 +229,12 @@ const safe = security[lang].teaser;
     }
   }
 
+  /* and a hairline closes it, so the strip reads as one framed band and the next chapter follows straight on
+     (29 Nov 2026, the owner: the empty white under it looked "unfinished", "like something was removed") */
   .works__safe {
     margin-top: var(--s-4);
+    padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    background: linear-gradient(var(--line), var(--line)) center bottom / calc(100% - var(--gut) * 2) 1px no-repeat;
     color: var(--text-2);
     font-size: var(--fs-small);
     text-align: center;

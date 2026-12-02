@@ -18,11 +18,30 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     mark: t('guessing', 'Raten', 'تخمّن', 'indovinando'),
     pagePhoto: pagePredictions,
     pagePhotoFocus: '50% 50%',
-    proof: { kind: 'story', step: 1 },
     name: t('Predictions', 'Prognosen', 'التوقعات', 'Previsioni'),
     menu: t('Know what to order before you run out.', 'Wissen, was zu bestellen ist, bevor es ausgeht.', 'اعرف ما تطلبه قبل أن ينفد.', 'Sai cosa ordinare prima di restare senza.'),
     headline: t('Still guessing what to order?', 'Raten Sie noch, was zu bestellen ist?', 'هل ما زلت تخمّن ما تطلبه؟', 'Stai ancora indovinando cosa ordinare?'),
     intro: t('One order, built from bookings, events and what you really use.', 'Eine Bestellung, berechnet aus Reservierungen, Events und Ihrem echten Verbrauch.', 'طلب واحد، مبني على الحجوزات والفعاليات وما تستخدمه فعلًا.', 'Un solo ordine, costruito da prenotazioni, eventi e consumi reali.'),
+    detail: {
+      figure: t('9', '9', '9', '9'),
+      label: t('items at risk of running out, one of them critical', 'Artikel drohen auszugehen, einer davon kritisch', 'أصناف معرّضة للنفاد، واحد منها حرج', 'articoli a rischio di esaurimento, uno critico'),
+      rows: [
+        { k: t('Items to reorder', 'Nachzubestellende Artikel', 'أصناف لإعادة الطلب', 'Articoli da riordinare'), v: t('36', '36', '36', '36') },
+        { k: t('Recommended order, to 30 Nov', 'Empfohlene Bestellung bis 30. Nov.', 'الطلبية الموصى بها حتى 30 نوفمبر', 'Ordine consigliato fino al 30 nov'), v: t('€10,244', '10.244 €', '€10,244', '10.244 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Orders are guessed from memory and habit.', 'Bestellungen werden aus Erinnerung und Gewohnheit geschätzt.', 'تُخمَّن الطلبات من الذاكرة والعادة.', 'Gli ordini si indovinano a memoria e per abitudine.'),
+        t('Too much spoils, too little runs out.', 'Zu viel verdirbt, zu wenig geht aus.', 'الكثير يفسد، والقليل ينفد.', 'Il troppo si guasta, il troppo poco finisce.'),
+        t("Late deliveries show as empty shelves.", "Späte Lieferungen zeigen sich am leeren Regal.", "يظهر التأخير حين يفرغ الرف.", "I ritardi si vedono a scaffale vuoto."),
+      ],
+      with: [
+        t("One order from bookings, events and real use.", "Eine Bestellung aus Reservierungen, Events und Verbrauch.", "طلب واحد من الحجوزات والفعاليات والاستهلاك الفعلي.", "Un ordine da prenotazioni, eventi e consumi reali."),
+        t("Each item with its order-by date.", "Jeder Artikel mit Bestellfrist.", "كل صنف مع موعد طلبه.", "Ogni articolo con la sua data d’ordine."),
+        t("Late deliveries show in advance.", "Verspätungen zeigen sich vorher.", "يظهر التأخير مسبقًا.", "I ritardi si vedono in anticipo."),
+      ],
+    },
     see: [
       { title: t('What to order, and by when', 'Was zu bestellen ist, und bis wann', 'ماذا تطلب، ومتى', 'Cosa ordinare, ed entro quando'), text: t('Each item with its order-by date and cost, grouped by supplier.', 'Jeder Artikel mit Bestellfrist und Kosten, nach Lieferant gruppiert.', 'كل صنف مع آخر موعد لطلبه وتكلفته، مجمّعة حسب المورّد.', 'Ogni articolo con la data entro cui ordinarlo e il costo, per fornitore.') },
       { title: t('Stock used, then predicted', 'Verbrauch, dann Prognose', 'الاستهلاك، ثم التوقع', 'Consumo, poi previsione'), text: t('The last 30 days, then predicted use to month end.', 'Die letzten 30 Tage, dann der erwartete Verbrauch bis Monatsende.', 'آخر 30 يومًا، ثم الاستهلاك المتوقع حتى نهاية الشهر.', 'Gli ultimi 30 giorni, poi il consumo previsto fino a fine mese.') },
@@ -31,8 +50,8 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     more: [
       {
         points: [
-          t('Tyll’s own forecasting model works out every quantity from sales history, bookings, events, hotel occupancy and current stock. No AI chooses a quantity.', 'Tylls eigenes Prognosemodell berechnet jede Menge aus Verkaufshistorie, Reservierungen, Events, Hotelbelegung und aktuellem Bestand. Keine KI wählt eine Menge.', 'يحسب نموذج التوقعات الخاص بـ Tyll كل كمية من سجل المبيعات والحجوزات والفعاليات وإشغال الفندق والمخزون الحالي. لا يختار الذكاء الاصطناعي أي كمية.', 'Il modello di previsione di Tyll calcola ogni quantità da storico vendite, prenotazioni, eventi, occupazione dell’hotel e scorte attuali. Nessuna IA sceglie una quantità.'),
-          t('For example, a supplier late on 7 of its last 10 deliveries on that weekday becomes the alert “Wagyu beef mince short before lunch tomorrow”, with two actions: order from the backup supplier, or call the supplier.', 'Zum Beispiel wird ein Lieferant, der bei 7 der letzten 10 Lieferungen an diesem Wochentag zu spät kam, zum Hinweis „Wagyu-Hackfleisch vor dem Mittagessen morgen knapp“, mit zwei Aktionen: beim Ersatzlieferanten bestellen oder den Lieferanten anrufen.', 'مثلًا، مورّد تأخر في 7 من آخر 10 توريدات في اليوم نفسه من الأسبوع يصبح تنبيه «لحم واغيو المفروم ينقص قبل غداء الغد»، مع إجراءين: الطلب من المورّد البديل، أو الاتصال بالمورّد.', 'Per esempio, un fornitore in ritardo in 7 delle ultime 10 consegne in quel giorno della settimana diventa l’avviso “Carne macinata di wagyu insufficiente prima del pranzo di domani”, con due azioni: ordinare dal fornitore di riserva o chiamare il fornitore.'),
+          t('Every quantity comes from sales, bookings, events, occupancy and current stock. No AI chooses a quantity.', 'Jede Menge kommt aus Verkäufen, Reservierungen, Events, Belegung und aktuellem Bestand. Keine KI wählt eine Menge.', 'كل كمية تأتي من المبيعات والحجوزات والفعاليات والإشغال والمخزون الحالي. لا يختار الذكاء الاصطناعي أي كمية.', 'Ogni quantità nasce da vendite, prenotazioni, eventi, occupazione e scorte attuali. Nessuna IA sceglie una quantità.'),
+          t('A supplier that is often late becomes an alert, with a backup supplier to order from.', 'Ein Lieferant, der oft zu spät kommt, wird zum Hinweis, mit einem Ersatzlieferanten zum Bestellen.', 'المورّد الذي يتأخر كثيرًا يصبح تنبيهًا، مع مورّد بديل للطلب منه.', 'Un fornitore spesso in ritardo diventa un avviso, con un fornitore di riserva da cui ordinare.'),
         ],
       },
     ],
@@ -94,13 +113,34 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     key: 'auto',
     icon: 'send',
     tone: 'blue',
-    mark: t('this morning', 'heute Morgen', 'هذا الصباح', 'stamattina'),
+    mark: t('every morning', 'jeden Morgen', 'كل صباح', 'ogni mattina'),
     pagePhoto: pageAuto,
     pagePhotoFocus: '60% 50%',
     name: t('Automatic ordering', 'Automatische Bestellung', 'الطلب التلقائي', 'Ordini automatici'),
     menu: t('Orders sent at 06:00, within your limits.', 'Bestellungen um 06:00 gesendet, in Ihren Grenzen.', 'طلبات تُرسل الساعة 06:00، ضمن حدودك.', 'Ordini inviati alle 06:00, entro i tuoi limiti.'),
-    headline: t('What did Tyll order for me this morning?', 'Was hat Tyll heute Morgen für mich bestellt?', 'ماذا طلب Tyll لي هذا الصباح؟', 'Cosa ha ordinato Tyll per me stamattina?'),
-    intro: t('Routine orders go out at 06:00. Anything above your limits waits for a manager.', 'Routinebestellungen gehen um 06:00 raus. Alles über Ihren Grenzen wartet auf eine Führungskraft.', 'تُرسل الطلبات الروتينية الساعة 06:00. وما يتجاوز حدودك ينتظر المدير.', 'Gli ordini di routine partono alle 06:00. Tutto ciò che supera i tuoi limiti aspetta un responsabile.'),
+    headline: t('Still writing the order every morning?', 'Schreiben Sie die Bestellung noch jeden Morgen selbst?', 'هل ما زلت تكتب الطلبية كل صباح؟', 'Scrivi ancora l’ordine ogni mattina?'),
+    intro: t('Tyll places the routine orders for you, within the limits you set.', 'Tyll gibt die Routinebestellungen für Sie auf, innerhalb der Grenzen, die Sie setzen.', 'يرسل Tyll الطلبات الروتينية نيابةً عنك، ضمن الحدود التي تضعها.', 'Tyll invia gli ordini di routine per te, entro i limiti che fissi.'),
+    detail: {
+      figure: t('€1,565', '1.565 €', '€1,565', '1.565 €'),
+      label: t('ordered at 06:00, with no one having to approve', 'um 06:00 bestellt, ohne dass jemand freigeben musste', 'طُلبت الساعة 06:00 دون حاجة إلى موافقة أحد', 'ordinati alle 06:00, senza che nessuno dovesse approvare'),
+      rows: [
+        { k: t('Orders sent to suppliers', 'An Lieferanten gesendet', 'طلبات أُرسلت إلى المورّدين', 'Ordini inviati ai fornitori'), v: t('2', '2', '2', '2') },
+        { k: t('Waiting for approval', 'Wartet auf Freigabe', 'بانتظار الموافقة', 'In attesa di approvazione'), v: t('€1,203', '1.203 €', '€1,203', '1.203 €') },
+        { k: t('Next run', 'Nächster Lauf', 'التشغيل التالي', 'Prossimo invio'), v: t('Tomorrow, 06:00', 'Morgen, 06:00', 'غدًا، 06:00', 'Domani, 06:00') },
+      ],
+    },
+    compare: {
+      without: [
+        t("Orders written by hand every morning.", "Jeden Morgen Bestellungen von Hand.", "طلبات تُكتب يدويًا كل صباح.", "Ordini scritti a mano ogni mattina."),
+        t("A call or message to every supplier.", "Ein Anruf oder eine Nachricht an jeden Lieferanten.", "اتصال أو رسالة لكل مورّد.", "Una chiamata o un messaggio a ogni fornitore."),
+        t("Big orders go out unchecked.", "Große Bestellungen gehen ungeprüft raus.", "تُرسل الطلبات الكبيرة دون مراجعة.", "Gli ordini grandi partono senza controllo."),
+      ],
+      with: [
+        t("Routine orders go out at 06:00.", "Routinebestellungen gehen um 06:00 raus.", "تُرسل الطلبات الروتينية الساعة 06:00.", "Gli ordini di routine partono alle 06:00."),
+        t("Above your limits, a manager approves.", "Über Ihren Grenzen gibt eine Führungskraft frei.", "ما يتجاوز حدودك يوافق عليه المدير.", "Oltre i tuoi limiti, approva un responsabile."),
+        t("Each supplier by email or WhatsApp.", "Jeder Lieferant per E-Mail oder WhatsApp.", "كل مورّد بالبريد أو واتساب.", "Ogni fornitore via email o WhatsApp."),
+      ],
+    },
     see: [
       { title: t('At 06:00, one order per supplier', 'Um 06:00 eine Bestellung pro Lieferant', 'الساعة 06:00، طلب واحد لكل مورّد', 'Alle 06:00, un ordine per fornitore'), text: t('Small orders go out. The rest wait, each with its reason.', 'Kleine Bestellungen gehen raus. Der Rest wartet, jede mit ihrem Grund.', 'تُرسل الطلبات الصغيرة. والباقي ينتظر، ولكل منها سببه.', 'Gli ordini piccoli partono. Gli altri aspettano, ognuno con il suo motivo.') },
       { title: t('The rules, on one screen', 'Die Regeln, auf einem Bildschirm', 'القواعد، على شاشة واحدة', 'Le regole, in una schermata'), text: t('For example, orders up to €1,500 go without approval.', 'Zum Beispiel gehen Bestellungen bis 1.500 € ohne Freigabe raus.', 'مثلًا، تُرسل الطلبات حتى 1,500 يورو دون موافقة.', 'Per esempio, gli ordini fino a 1.500 € partono senza approvazione.') },
@@ -109,7 +149,7 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     more: [
       {
         points: [
-          t('An order waits if it is over the limit, an item is more than 1.5 times its last 4 weeks of use, a fresh item covers more days than it keeps, or forecast confidence is low.', 'Eine Bestellung wartet, wenn sie über der Grenze liegt, ein Artikel mehr als das 1,5-Fache der letzten 4 Wochen ist, frische Ware länger reicht als sie hält, oder die Prognose unsicher ist.', 'ينتظر الطلب إذا تجاوز الحد، أو كان صنف أكثر من 1.5 مرة من استهلاك آخر 4 أسابيع، أو غطّى صنف طازج أيامًا أكثر مما يدوم، أو كانت الثقة في التوقع منخفضة.', 'Un ordine aspetta se supera il limite, se un articolo è oltre 1,5 volte il consumo delle ultime 4 settimane, se un prodotto fresco copre più giorni di quanti si conserva, o se la previsione è incerta.'),
+          t('An order waits when it is over a limit, unusually large or the forecast is unsure.', 'Eine Bestellung wartet, wenn sie über einer Grenze liegt, ungewöhnlich groß ist oder die Prognose unsicher ist.', 'ينتظر الطلب إذا تجاوز حدًا، أو كان كبيرًا على غير العادة، أو كان التوقع غير مؤكد.', 'Un ordine aspetta quando supera un limite, è insolitamente grande o la previsione è incerta.'),
           t('Some items can be set never to be ordered automatically, for example lobster or wagyu.', 'Manche Artikel lassen sich von der automatischen Bestellung ausnehmen, zum Beispiel Hummer oder Wagyu.', 'يمكن ضبط بعض الأصناف ألا تُطلب تلقائيًا أبدًا، مثل الكركند أو الواغيو.', 'Alcuni articoli si possono escludere dall’ordine automatico, per esempio aragosta o wagyu.'),
           t('Purchasing is told about every order that waits, the storekeeper about every delivery on its way.', 'Der Einkauf erfährt von jeder wartenden Bestellung, der Lagerist von jeder Lieferung unterwegs.', 'تُبلَّغ المشتريات بكل طلب ينتظر، وأمين المخزن بكل توريد في الطريق.', 'Gli acquisti sono avvisati di ogni ordine in attesa, il magazziniere di ogni consegna in arrivo.'),
         ],
@@ -182,6 +222,27 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     menu: t('Pay only for what arrived.', 'Nur zahlen, was ankam.', 'ادفع فقط ثمن ما وصل.', 'Paga solo ciò che è arrivato.'),
     headline: t('Are you paying for things you never received?', 'Zahlen Sie für Ware, die nie ankam?', 'هل تدفع ثمن أشياء لم تستلمها؟', 'Stai pagando merce mai ricevuta?'),
     intro: t('Photograph the delivery note. Tyll finds any difference and asks the supplier for the money.', 'Lieferschein fotografieren. Tyll findet jede Abweichung und fordert das Geld beim Lieferanten an.', 'صوّر إشعار التسليم. يجد Tyll أي فرق ويطلب المال من المورّد.', 'Fotografa la bolla. Tyll trova ogni differenza e chiede i soldi al fornitore.'),
+    detail: {
+      figure: t('€864', '864 €', '€864', '864 €'),
+      label: t('found with suppliers', 'bei Lieferanten gefunden', 'وُجدت لدى المورّدين', 'trovati presso i fornitori'),
+      rows: [
+        { k: t('Deliveries checked', 'Geprüfte Lieferungen', 'توريدات تم فحصها', 'Consegne controllate'), v: t('117', '117', '117', '117') },
+        { k: t('With a difference', 'Mit Abweichung', 'مع فرق', 'Con una differenza'), v: t('33', '33', '33', '33') },
+        { k: t('Salmon fillet: invoiced 10, delivered 9', 'Lachsfilet: 10 berechnet, 9 geliefert', 'فيليه السلمون: فوترة 10، تسليم 9', 'Filetto di salmone: fatturati 10, consegnati 9'), v: t('€35', '35 €', '€35', '35 €') },
+      ],
+    },
+    compare: {
+      without: [
+        t('Delivery notes are signed without checking.', 'Lieferscheine werden ungeprüft unterschrieben.', 'تُوقَّع إشعارات التسليم دون تحقق.', 'Le bolle si firmano senza controllarle.'),
+        t('Short deliveries are paid in full.', 'Unvollständige Lieferungen werden voll bezahlt.', 'تُدفع التوريدات الناقصة كاملة.', 'Le consegne incomplete si pagano per intero.'),
+        t('Money suppliers owe back is never chased.', 'Geld, das Lieferanten schulden, wird nie eingefordert.', 'المال الذي يدين به المورّدون لا يُطالَب به أبدًا.', 'I soldi che i fornitori devono non si chiedono mai.'),
+      ],
+      with: [
+        t("Each note checked against the order.", "Jeder Lieferschein gegen die Bestellung geprüft.", "كل إشعار يُقارَن بالطلب.", "Ogni bolla confrontata con l’ordine."),
+        t('Every difference in units and money.', 'Jede Abweichung in Mengen und Geld.', 'كل فرق بالوحدات وبالمال.', 'Ogni differenza in unità e in denaro.'),
+        t("Credit requests sent and chased.", "Gutschriftsanfragen gesendet und nachgefasst.", "طلبات الإشعار الدائن تُرسل وتُتابَع.", "Note di credito richieste e sollecitate."),
+      ],
+    },
     see: [
       { title: t('Delivery note', 'Lieferschein', 'إشعار التسليم', 'Bolla di consegna'), text: t('Photograph the note. Tyll sets it against the order.', 'Lieferschein fotografieren. Tyll legt ihn neben die Bestellung.', 'صوّر الإشعار. يقارنه Tyll بالطلب.', 'Fotografa la bolla. Tyll la confronta con l’ordine.') },
       { title: t('Receiving photos', 'Fotos beim Wareneingang', 'صور الاستلام', 'Foto al ricevimento'), text: t('A scale, damage or label photo on any line, then confirm.', 'Ein Waagen-, Schadens- oder Etikettenfoto an jeder Position, dann bestätigen.', 'صورة للميزان أو التلف أو الملصق على أي بند، ثم التأكيد.', 'Una foto di bilancia, danno o etichetta su qualsiasi riga, poi conferma.') },

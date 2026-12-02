@@ -1,0 +1,167 @@
+---
+// Who builds Tyll (30 Nov 2026; an independent review of the homepage: "almost nothing to trust", the best line,
+// "Built by hoteliers, from the night shift up", was hidden in a Keep exploring card). In place of the Keep exploring
+// row, before the close: on the start side the About page's own headline, the night shift story the site already tells
+// (`home.founder`) and its link to About us; on the end side the four founders' photographs, names and roles, as on About
+// us (src/content/about.ts, the photos in src/assets/team/). Nothing new is claimed. White, a hairline above; stacked on
+// phones. Rises in as it comes into view where the browser ties animation to the scroll.
+import { Picture } from 'astro:assets';
+import { about, type PersonId } from '../../content/about';
+import { t, href, type Locale } from '../../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const d = t(lang);
+const a = about[lang];
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/team/*.{jpg,jpeg,png,webp}', { eager: true });
+const photoOf = (id: PersonId) => Object.entries(files).find(([path]) => path.split('/').pop()!.split('.')[0] === id)?.[1].default;
+const link = d.home.founder.link.replace(/\s*[→←]\s*$/, '');
+---
+
+<section class="fd" aria-labelledby="fd-title">
+  <div class="wrap fd__in">
+    <div class="fd__text reveal">
+      <h2 id="fd-title" class="fd__title">{a.hero.title}</h2>
+      <p class="fd__story">{d.home.founder.text}</p>
+      <a class="fd__link" href={href('about', lang)}>
+        {link} <span class="flip-rtl" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <ul class="fd__team reveal" role="list">
+      {
+        a.team.people.map((p) => {
+          const photo = photoOf(p.id);
+          return (
+            <li class="fd__person">
+              {photo ? (
+                <Picture class="fd__photo" src={photo} alt="" formats={['avif', 'webp']} fallbackFormat="jpg" widths={[112, 224]} sizes="112px" loading="lazy" decoding="async" />
+              ) : (
+                <span class="fd__photo fd__photo--empty" aria-hidden="true" />
+              )}
+              <span class="fd__name">{p.name}</span>
+              <span class="fd__role">{p.role}</span>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .fd {
+    padding-block: clamp(4rem, 3rem + 4vw, 6.5rem);
+    background: var(--paper);
+  }
+
+  .fd__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 2rem + 4vw, 6rem);
+    align-items: center;
+  }
+
+  .fd__title {
+    max-width: 20ch;
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.125rem, 1.6rem + 2vw, 3.25rem);
+    font-weight: 300;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  :global([dir='rtl']) .fd__title {
+    line-height: 1.3;
+  }
+
+  .fd__story {
+    max-width: 34rem;
+    margin: 1.25rem 0 0;
+    color: var(--graphite);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  .fd__link {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.75rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--home-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .fd__link:hover {
+    color: var(--home-accent-hover);
+  }
+
+  .fd__link:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  .fd__team {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fd__person {
+    display: grid;
+    gap: 0.2rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .fd :global(.fd__photo) {
+    display: block;
+    width: 100%;
+    max-width: 112px;
+    height: auto;
+    aspect-ratio: 1;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background: var(--page-deep);
+    object-fit: cover;
+  }
+
+  .fd__name {
+    color: var(--ink);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .fd__role {
+    color: var(--steel);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 900px) {
+    .fd__in {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .fd__team {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.75rem;
+    }
+  }
+</style>

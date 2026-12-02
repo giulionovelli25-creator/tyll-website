@@ -4,6 +4,10 @@ Checked 15–16 Oct 2026. Unsplash photos are under the free Unsplash License (h
 
 | File | Source | Licence |
 | --- | --- | --- |
+| public/media/hero/kitchen-*.webp (homepage hero, 29 Nov 2026) | https://www.pexels.com/photo/busy-new-york-restaurant-kitchen-at-night-32715528/ (Willian Justen de Vasconcellos; original 5413 x 3609) | Pexels License (free commercial use, no attribution required) |
+| leak-stock.jpg | https://www.pexels.com/photo/chef-writing-notes-in-a-busy-restaurant-kitchen-35744593/ (jesus esteban; homepage, the four places, card 01 Stock, since 1 Dec 2026; cropped above the counter so a sign at its foot is out of frame; 2000 x 1010) | Pexels License (free commercial use, no attribution required) |
+| leak-purchasing.jpg | https://www.pexels.com/photo/vegetables-in-boxes-17452597/ (Annaëlle Quionquion; homepage, card 02 Purchasing, since 1 Dec 2026; 1600 x 2400) | Pexels License (free commercial use, no attribution required) |
+| leak-reconciliation.jpg | https://www.pexels.com/photo/hotel-reception-bell-and-receipt-spike-on-counter-40915806/ (Kuiyibo Campos; homepage, card 04 Reconciliation, since 1 Dec 2026; 1600 x 2400) | Pexels License (free commercial use, no attribution required) |
 | rooms-suite.jpg | https://unsplash.com/photos/white-bed-with-gray-pillow-p3UWyaujtQo | Unsplash License |
 | reconciliation-reception.jpg | https://www.pexels.com/photo/7820326/ (Reconciliation card and page, added 1 Nov 2026; replaces tyll-problem-1.jpg there) | Pexels License (free commercial use, no attribution required) |
 | why-chef.jpg | https://unsplash.com/photos/chef-garnishing-a-small-dish-with-fresh-greens-Bq44jpoeFf4 | Unsplash License (no longer used since 18 Oct 2026) |
@@ -93,3 +97,5 @@ On 11 Nov 2026 the solution pages and How it works first used three stills of th
 ## Team photos
 
 `src/assets/team/giulio.jpg`, `fynn.jpg`, `pawel.jpg` and `besher.jpg` (234 × 234, black and white): the founders' own portraits, cut from slide 15 of the owner's Tyll Partner Deck v5 (27 Nov 2026), for the About page.
+
+Homepage four places, 30 Nov 2026 to 1 Dec 2026 (replaced the next day as they did not show their problems): Pexels 4947388 (Maria Orlova, a restaurant kitchen), 12519455 (Mathias Reding, crates in a truck) and 34937962 (Eyüpcan Timur, a hotel lobby desk); not kept in the folder.

@@ -1,0 +1,175 @@
+---
+// The film in a solution page's hero (29 Nov 2026, the owner's solution template brief): the page's existing recording of
+// the demo (public/media/film/<lang>/<key>-desk.mp4 and its poster), in a browser frame: white, a hairline border,
+// radius 18, a 38 px bar with three grey dots and the demo's address, and a deep soft shadow. It plays muted on a loop,
+// only while on screen (an IntersectionObserver pauses it off screen); a real button pauses and plays it. Under reduced
+// motion it shows its poster until asked to play. Without JavaScript it shows the poster. The recording is the demo,
+// which is in English layout in every language, so the screen stays left to right.
+import { site } from '../config/site';
+
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  pause: string;
+  play: string;
+}
+
+const { src, poster, label, pause, play } = Astro.props;
+const host = site.demoUrl ? new URL(site.demoUrl).host : 'demo.tyll.ai';
+---
+
+<figure class="sf" data-sf>
+  <div class="sf__bar" dir="ltr" aria-hidden="true">
+    <span class="sf__dots"><i></i><i></i><i></i></span>
+    <span class="sf__url">{host}</span>
+  </div>
+  <div class="sf__screen" dir="ltr">
+    <video muted loop playsinline preload="none" poster={poster} aria-label={label}>
+      <source src={src} type="video/mp4" />
+    </video>
+    <button class="sf__toggle" type="button" aria-label={pause} data-pause={pause} data-play={play} hidden>
+      <svg class="sf__i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.25v10H4.5zM9.25 3h2.25v10H9.25z" fill="currentColor"></path></svg>
+      <svg class="sf__i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+</figure>
+
+<style>
+  .sf {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: 0 40px 90px rgb(var(--ink-rgb) / 0.14);
+  }
+
+  .sf__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 38px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--card-border);
+    background: var(--paper);
+  }
+
+  .sf__dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .sf__dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sand-600);
+  }
+
+  .sf__url {
+    color: var(--steel);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+  }
+
+  .sf__screen {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--mist);
+  }
+
+  .sf__screen video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* pause and play: a real button, bottom right of the screen */
+  .sf__toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--ink-rgb) / 0.72);
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .sf__toggle[hidden] {
+    display: none;
+  }
+
+  /* in Arabic the page's dark card sits on the right corner, so the button takes the left */
+  :global([dir='rtl']) .sf__toggle {
+    right: auto;
+    left: 12px;
+  }
+
+  .sf__toggle:hover {
+    background: rgb(var(--ink-rgb) / 0.88);
+  }
+
+  .sf__toggle:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 2px;
+  }
+
+  .sf__toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sf__i-play,
+  .sf.is-paused .sf__i-pause {
+    display: none;
+  }
+
+  .sf.is-paused .sf__i-play {
+    display: block;
+  }
+</style>
+
+<script>
+  // Plays while on screen, pauses off screen; a button to pause and play. Reduced motion: the poster until asked.
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-sf]')) {
+    const video = fig.querySelector('video')!;
+    const button = fig.querySelector<HTMLButtonElement>('.sf__toggle')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let chosenPause = reduce;
+    let onScreen = false;
+    const show = () => {
+      const paused = video.paused;
+      fig.classList.toggle('is-paused', paused);
+      button.setAttribute('aria-label', paused ? button.dataset.play! : button.dataset.pause!);
+    };
+    const run = () => {
+      if (onScreen && !chosenPause) video.play().catch(() => show());
+      else video.pause();
+    };
+    video.addEventListener('play', show);
+    video.addEventListener('pause', show);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      chosenPause = !video.paused;
+      if (!chosenPause) video.preload = 'auto';
+      if (chosenPause) video.pause();
+      else video.play().catch(() => show());
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        onScreen = e.isIntersecting;
+        run();
+      }, { threshold: 0.25 }).observe(fig);
+    }
+    show();
+  }
+</script>
