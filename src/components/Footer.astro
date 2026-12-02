@@ -62,7 +62,7 @@ const socials = [
 
     <nav class="footer__cols" aria-label="Footer">
       <div>
-        <h2>{d.footer.solutions}</h2>
+        <p class="footer__head">{d.footer.solutions}</p>
         <ul>
           {/* the four solution pages (30 Nov 2026) */}
           {solutionKeys.map((k) => <li><a href={href(k, lang)} aria-current={page === k ? 'page' : undefined}>{solutionPages[k].name[lang]}</a></li>)}
@@ -71,7 +71,7 @@ const socials = [
         </ul>
       </div>
       <div>
-        <h2>{d.footer.contact}</h2>
+        <p class="footer__head">{d.footer.contact}</p>
         <ul>
           <li>
             <a class="footer__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="footer">
@@ -87,7 +87,7 @@ const socials = [
         </ul>
       </div>
       <div>
-        <h2>{d.footer.company}</h2>
+        <p class="footer__head">{d.footer.company}</p>
         <ul>
           <li><a href={href('about', lang)} aria-current={page === 'about' ? 'page' : undefined}>{d.nav.about}</a></li>
           <li><a href={href('security', lang)} aria-current={page === 'security' ? 'page' : undefined}>{d.nav.security}</a></li>
@@ -209,9 +209,12 @@ const socials = [
     gap: 2rem;
   }
 
-  .footer h2 {
+  /* Column labels, not headings (2 Dec 2026, SEO: the page's own headings come first). */
+  .footer__head {
+    max-width: none;
+    margin: 0 0 1rem;
+    line-height: 1.3;
     font-family: var(--font);
-    margin-bottom: 1rem;
     color: var(--steel);
     font-size: var(--fs-small);
     font-weight: 400;

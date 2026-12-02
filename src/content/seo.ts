@@ -1,3 +1,6 @@
+// 2 Dec 2026: English and German titles and descriptions of the four pages lead with what people search for
+// (inventory tracking, purchasing and ordering software, expiry date management, POS reconciliation; German
+// Lagerverwaltung, Einkauf und Bestellsoftware, MHD-Kontrolle, Kassenabgleich) for restaurants and hotels.
 // Search titles and descriptions for the solution pages, in all four languages (round 5, 25 Nov 2026): every title
 // unique, every description 140 to 160 characters and saying what the page does, not its headline. Since 30 Nov 2026
 // four pages are built (stock, forecasting, expiry and finance, as Stock, Purchasing, Waste and Reconciliation, each
@@ -8,14 +11,14 @@ type Meta = { title: string; description: string };
 
 export const solutionSeo: Partial<Record<FeatureKey, Partial<Record<Locale, Meta>>>> = {
   stock: {
-    en: { title: "Hotel Stock Levels and Stock Takes | Tyll", description: "Stock worked out every night from sales, deliveries and logged waste, with stock takes that explain every gap. See what runs out first and where stock went." },
-    de: { title: "Lagerbestand und Inventur im Hotel | Tyll", description: "Bestand jede Nacht aus Verkäufen, Lieferungen und Abfall berechnet, mit Inventuren, die jede Lücke erklären. Sehen Sie, was zuerst ausgeht und was fehlt." },
+    en: { title: "Inventory Tracking Software for Restaurants & Hotels | Tyll", description: "Track inventory without counting it all: stock worked out every night from POS sales, deliveries and waste, with stock takes that explain every gap." },
+    de: { title: "Lagerverwaltung & Inventur für Gastronomie und Hotels | Tyll", description: "Lagerbestand ohne Komplettzählung: jede Nacht aus Kassenverkäufen, Lieferungen und Abfall berechnet, mit Inventuren, die jede Lücke erklären." },
     it: { title: "Scorte e inventari in hotel | Tyll", description: "Scorte calcolate ogni notte da vendite, consegne e sprechi, con inventari che spiegano ogni differenza. Vedi cosa finisce per primo e dove è finita la merce." },
     ar: { title: "مستويات المخزون والجرد في الفنادق | Tyll", description: "مخزون يُحسب كل ليلة من المبيعات والتوريدات والهدر المسجّل، مع جرد يفسّر كل فرق. اعرف ما ينفد أولًا وأين ذهب المخزون، قبل أن يلاحظه أحد في المطبخ." },
   },
   expiry: {
-    en: { title: "Food Waste and Expiry Tracking for Hotels | Tyll", description: "Tyll tracks every batch with its use-by date and flags what to use first. Staff log waste and breakage in two taps, so you see what it costs by outlet and why." },
-    de: { title: "Lebensmittelabfall und Haltbarkeit im Hotel | Tyll", description: "Tyll verfolgt jede Charge mit Verbrauchsdatum und zeigt, was zuerst weg muss. Abfall und Bruch in zwei Fingertipps erfasst, mit Kosten pro Outlet und Grund." },
+    en: { title: "Expiry Date Management & Food Waste Tracking | Tyll", description: "Every batch with its use-by date and what to use first. Staff log waste and breakage in two taps, so you see what expiry and waste cost, by outlet and why." },
+    de: { title: "MHD-Kontrolle und Lebensmittelabfall erfassen | Tyll", description: "Jede Charge mit Verbrauchsdatum und was zuerst weg muss. Abfall und Bruch in zwei Fingertipps erfasst, mit den Kosten pro Outlet und dem Grund." },
     it: { title: "Sprechi alimentari e scadenze negli hotel | Tyll", description: "Tyll segue ogni lotto con la sua scadenza e segnala cosa usare prima. Sprechi e rotture si registrano in due tocchi, con il costo per punto vendita e il motivo." },
     ar: { title: "هدر الطعام وتتبّع الصلاحية في الفنادق | Tyll", description: "يتتبّع Tyll كل دفعة مع تاريخ صلاحيتها وينبّهك إلى ما يجب استخدامه أولًا. يسجّل الموظفون الهدر والكسر بنقرتين، فتعرف تكلفته حسب المنفذ وسببه." },
   },
@@ -26,8 +29,8 @@ export const solutionSeo: Partial<Record<FeatureKey, Partial<Record<Locale, Meta
     ar: { title: 'تسجيل هدر الطعام والكسر في الفنادق | Tyll', description: 'سجّل الهدر والكسر بنقرتين: الصنف والكمية والسبب. اعرف تكلفته حسب المنفذ والشهر، وما الذي يُرمى أكثر من غيره، دون جداول بيانات أو أوراق أو آلات حاسبة.' },
   },
   forecasting: {
-    en: { title: "Hotel Purchasing: Forecasts, Orders and Invoices | Tyll", description: "Tyll works out what to order, sends routine orders at 06:00 within your limits, and checks every delivery and invoice against the order and the agreed price." },
-    de: { title: "Hoteleinkauf: Prognose, Bestellung, Rechnung | Tyll", description: "Tyll berechnet, was zu bestellen ist, schickt Routinebestellungen um 06:00 im Rahmen Ihrer Limits und prüft Lieferung und Rechnung gegen den vereinbarten Preis." },
+    en: { title: "Purchasing & Ordering Software for Restaurants & Hotels | Tyll", description: "Tyll works out what to order, sends routine orders at 06:00, checks every delivery and invoice, and shows how reliable each supplier is." },
+    de: { title: "Einkauf & Bestellsoftware für Gastronomie und Hotels | Tyll", description: "Tyll berechnet, was zu bestellen ist, schickt Routinebestellungen um 06:00, prüft Lieferungen und Rechnungen und zeigt, wie zuverlässig jeder Lieferant ist." },
     it: { title: "Acquisti in hotel: previsioni, ordini e fatture | Tyll", description: "Tyll calcola cosa ordinare, invia gli ordini abituali alle 06:00 entro i tuoi limiti e controlla ogni consegna e fattura con l’ordine e il prezzo concordato." },
     ar: { title: "مشتريات الفندق: التوقعات والطلبات والفواتير | Tyll", description: "يحسب Tyll ما يجب طلبه، ويرسل الطلبات الروتينية الساعة 06:00 ضمن حدودك، ويطابق كل توريد وكل فاتورة مع الطلب ومع السعر المتفق عليه مع المورّد." },
   },
@@ -56,8 +59,8 @@ export const solutionSeo: Partial<Record<FeatureKey, Partial<Record<Locale, Meta
     ar: { title: 'الإفراط في السكب: الكؤوس مقابل المبيعات | Tyll', description: 'اعرف كم كأسًا أعطت كل زجاجة فعلًا، حسب المنفذ والوردية، وكم تساوي الفجوة. وتُعدّ الزجاجات الفارغة كل ليلة حسب الملصق وتُقارن بما سُجّل في نقاط البيع.' },
   },
   finance: {
-    en: { title: "Bill Checks, Over Pouring and Revenue | Tyll", description: "Every night Tyll checks bills, room charges and covers against kitchen tickets and bookings, finds drinks poured but never billed, and shows revenue by outlet." },
-    de: { title: "Rechnungsprüfung, Überschenken und Umsatz | Tyll", description: "Jede Nacht prüft Tyll Rechnungen, Zimmerbelastungen und Gedecke gegen Bons und Buchungen, findet nie berechnete Getränke und zeigt den Umsatz je Outlet." },
+    en: { title: "POS Reconciliation and Bar Variance Checks | Tyll", description: "Every night Tyll checks bills against kitchen and bar tickets, finds drinks poured but never billed and shows revenue by outlet. You only see what needs a look." },
+    de: { title: "Kassenabgleich und Schankverlust prüfen | Tyll", description: "Jede Nacht prüft Tyll Rechnungen gegen Küchen- und Barbons, findet nie berechnete Getränke und zeigt den Umsatz je Outlet. Sie sehen nur, was zu prüfen ist." },
     it: { title: "Controllo conti, versamenti e ricavi | Tyll", description: "Ogni notte Tyll confronta conti, addebiti in camera e coperti con comande e prenotazioni, trova le bevande mai battute e mostra i ricavi per punto vendita." },
     ar: { title: "فحص الفواتير والإفراط في السكب والإيرادات | Tyll", description: "يطابق Tyll كل ليلة الفواتير ورسوم الغرف وعدد الضيوف مع تذاكر المطبخ والحجوزات، ويجد المشروبات المسكوبة دون فاتورة، ويُظهر الإيرادات حسب المنفذ." },
   },

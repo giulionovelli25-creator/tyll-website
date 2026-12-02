@@ -50,6 +50,7 @@ export const page: PageSource = {
     },
   ],
   faq: [
+    { faqId: 'inventory' },
     {
       q: t('Do we still need to count stock?', 'Müssen wir noch Bestand zählen?', 'هل ما زلنا بحاجة إلى عدّ المخزون؟', 'Dobbiamo ancora contare le scorte?'),
       a: t("Only a few items. Spot checks keep the numbers honest.", "Nur wenige Artikel. Stichproben halten die Zahlen ehrlich.", "لأصناف قليلة فقط. الفحوص السريعة تُبقي الأرقام دقيقة.", "Solo pochi articoli. I controlli a campione mantengono i numeri affidabili."),

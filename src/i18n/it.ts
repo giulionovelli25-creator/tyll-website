@@ -289,6 +289,20 @@ const it: Dict = {
     call: 'Prenota una chiamata →',
     final: 'Ancora in dubbio? Guardalo sui tuoi numeri.',
     groups: [
+      // What Tyll is (2 Dec 2026): plain answers to the searches Tyll should be found for (inventory, expiry,
+      // purchasing, supplier reliability, who it is for). Nothing here says more than the rest of the site.
+      {
+        id: 'what',
+        title: 'Cos’è Tyll',
+        items: [
+          { id: 'what', q: 'Cos’è Tyll?', a: 'Tyll è un software di magazzino e acquisti per ristoranti, caffè, hotel e catene. Ogni notte calcola le scorte da vendite, consegne e sprechi, prepara il prossimo ordine e controlla consegne e conti. Alle 7 una email ti dice cosa si è perso e cosa sistemare per primo.', link: 'how' },
+          { id: 'inventory', q: 'Tyll tiene traccia del magazzino di ristoranti e hotel?', a: 'Sì. Tyll aggiorna le scorte ogni notte dalle vendite del POS, dalle consegne dei fornitori e dagli sprechi registrati, così sai cosa c’è sugli scaffali senza contare tutto. Controlli solo pochi articoli a campione.', link: 'how' },
+          { id: 'expiry', q: 'Tyll gestisce le date di scadenza?', a: 'Sì. Tyll segue ogni lotto con la sua scadenza, segnala cosa usare prima e mostra cosa è scaduto e quanto è costato, così finisce meno cibo nel bidone.', link: 'book' },
+          { id: 'purchasing', q: 'Tyll è un software per acquisti e ordini?', a: 'Sì. Tyll calcola cosa ordinare a ogni fornitore da vendite e scorte, può inviare gli ordini abituali alle 06:00 entro i tuoi limiti e controlla ogni consegna e fattura con l’ordine e il prezzo concordato.', link: 'book' },
+          { id: 'reliability', q: 'Tyll mostra quanto sono affidabili i fornitori?', a: 'Sì. Per ogni fornitore Tyll registra ritardi, cali di peso e note di credito, e quanto spesso consegna in orario, così vedi su chi contare.', link: 'book' },
+          { id: 'who', q: 'Per chi è Tyll?', a: 'Per ristoranti, caffè, bar, hotel e gruppi che comprano cibo e bevande ogni giorno. Tyll è attivo in caffè a Berlino, e gli hotel sono i prossimi.', link: 'book' },
+        ],
+      },
       {
         id: 'start',
         title: 'Per iniziare',

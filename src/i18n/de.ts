@@ -37,7 +37,7 @@ const de: Dict = {
     title: 'Geld verlässt die Küche, bevor es jemand bemerkt.',
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
-    for: 'Bestand und Einkauf für Hotels und Restaurants',
+    for: 'Warenwirtschaft und Einkauf für Gastronomie und Hotels',
     sub: 'Tyll prüft jede Nacht, was Sie eingekauft, gelagert und verkauft haben, und sagt Ihnen, was fehlt.',
     how: 'So funktioniert’s',
     try: 'Demo ausprobieren →',
@@ -288,6 +288,20 @@ const de: Dict = {
     call: 'Gespräch buchen →',
     final: 'Noch unentschlossen? Sehen Sie es mit Ihren eigenen Zahlen.',
     groups: [
+      // What Tyll is (2 Dec 2026): plain answers to the searches Tyll should be found for (inventory, expiry,
+      // purchasing, supplier reliability, who it is for). Nothing here says more than the rest of the site.
+      {
+        id: 'what',
+        title: 'Was Tyll ist',
+        items: [
+          { id: 'what', q: 'Was ist Tyll?', a: 'Tyll ist eine Warenwirtschafts- und Einkaufssoftware für Restaurants, Cafés, Hotels und Ketten. Jede Nacht berechnet Tyll Ihren Bestand aus Verkäufen, Lieferungen und Abfall, erstellt die nächste Bestellung und prüft Lieferungen und Rechnungen. Um 7 Uhr sagt Ihnen eine E-Mail, was verloren ging und was zuerst zu tun ist.', link: 'how' },
+          { id: 'inventory', q: 'Ist Tyll eine Lagerverwaltung für Gastronomie und Hotels?', a: 'Ja. Tyll führt Ihren Lagerbestand jede Nacht aus Kassenverkäufen, Lieferungen und erfasstem Abfall fort. So wissen Sie, was im Regal steht, ohne alles zu zählen. Nur wenige Artikel prüfen Sie stichprobenartig.', link: 'how' },
+          { id: 'expiry', q: 'Verwaltet Tyll Mindesthaltbarkeits- und Verbrauchsdaten?', a: 'Ja. Tyll führt jede Charge mit ihrem Verbrauchsdatum, zeigt, was zuerst weg muss, und was abgelaufen ist und was es gekostet hat. So landet weniger im Müll.', link: 'book' },
+          { id: 'purchasing', q: 'Ist Tyll eine Einkaufs- und Bestellsoftware?', a: 'Ja. Tyll berechnet aus Verkäufen und Bestand, was bei welchem Lieferanten zu bestellen ist, kann Routinebestellungen um 06:00 im Rahmen Ihrer Limits verschicken und prüft jede Lieferung und Rechnung gegen Bestellung und vereinbarten Preis.', link: 'book' },
+          { id: 'reliability', q: 'Zeigt Tyll, wie zuverlässig unsere Lieferanten sind?', a: 'Ja. Für jeden Lieferanten hält Tyll verspätete Lieferungen, Fehlmengen und Gutschriften fest und wie oft pünktlich geliefert wird. So sehen Sie, auf wen Sie sich verlassen können.', link: 'book' },
+          { id: 'who', q: 'Für wen ist Tyll?', a: 'Für Restaurants, Cafés, Bars, Hotels und Gruppen, die jeden Tag Lebensmittel und Getränke einkaufen. Tyll läuft in Cafés in Berlin, Hotels folgen als Nächstes.', link: 'book' },
+        ],
+      },
       {
         id: 'start',
         title: 'Erste Schritte',
@@ -369,23 +383,23 @@ const de: Dict = {
     rights: 'Tyll',
   },
   meta: {
-    howTitle: 'So funktioniert’s | Tyll',
+    howTitle: 'So funktioniert Tyll in vier Schritten | Tyll',
     howDescription: 'So funktioniert Tyll in vier Schritten: ein kurzes Gespräch, ein kostenloser Einkaufsbericht, Lesezugriff auf Ihre Kasse, dann um 7 Uhr ein Morgenbericht.',
-    groupsTitle: 'Bestands- und Verlustkontrolle für Hotelgruppen | Tyll',
+    groupsTitle: 'Warenwirtschaft und Einkauf für Hotelgruppen | Tyll',
     groupsDescription: 'Ein Blick über alle Hotels: Rollen, die nur ihre eigenen Zahlen sehen, Freigabelimits je Hotel, jedes Hotel in seiner Währung, Exporte und ein Prüfprotokoll.',
-    solutionsTitle: 'Software für Bestand, Einkauf und Abgleich im Hotel | Tyll',
-    solutionsDescription: 'Neun Werkzeuge in drei Teilen: Bestand, Haltbarkeit und Abfall; Prognosen, automatische Bestellung und Lieferungen; Inventur, Überschenken und Rechnungen.',
+    solutionsTitle: 'Warenwirtschaft, Einkauf und Abfall für die Gastronomie | Tyll',
+    solutionsDescription: 'Vier Bereiche: Lagerbestand, Einkauf und Lieferantenprüfung, Haltbarkeit und Abfall sowie Kassenabgleich. Jede Nacht aus den Systemen geprüft, die Sie nutzen.',
     bookTitle: 'Kostenloses Gespräch buchen | Tyll',
-    bookDescription: 'Buchen Sie ein kurzes, kostenloses Gespräch mit dem Tyll-Team über Ihr Hotel: was Sie einkaufen, was verloren geht und wo Tyll helfen kann. Termin frei wählbar.',
-    faqTitle: 'FAQ: So arbeitet Tyll mit Ihren Systemen | Tyll',
-    faqDescription: 'Kurze Antworten zu Tyll: der kostenlose 30-Tage-Pilot, die Systeme, mit denen Tyll arbeitet, die Einrichtung, der Schutz Ihrer Daten und die Kosten danach.',
+    bookDescription: 'Buchen Sie ein kurzes, kostenloses Gespräch über Ihr Restaurant oder Hotel: was Sie einkaufen, was verloren geht und wo Tyll helfen kann. Termin in Minuten.',
+    faqTitle: 'FAQ: Warenwirtschaft, Einkauf und MHD-Kontrolle | Tyll',
+    faqDescription: 'Was Tyll ist und für wen, wie es Bestand, Haltbarkeit und Lieferanten verfolgt, welche Systeme es liest, der kostenlose Pilot, Ihre Daten und der Preis danach.',
     legalTitle: 'Impressum | Tyll',
     legalDescription: 'Impressum der Tyll-Website: wer sie betreibt, wie Sie uns erreichen, wer für den Inhalt verantwortlich ist, und die gesetzlichen Pflichtangaben.',
     privacyTitle: 'Datenschutzerklärung | Tyll',
     privacyDescription: 'Wie die Tyll-Website personenbezogene Daten behandelt: was beim Besuch, bei einer Buchung oder einem Formular erfasst wird, welche Cookies es gibt, Ihre Rechte.',
-    homeTitle: 'Tyll | Finden Sie das Geld, das Ihre Küche verlässt',
+    homeTitle: 'Tyll | Warenwirtschaft & Einkauf für Gastronomie und Hotels',
     homeDescription:
-      'Geld verlässt die Küche, bevor es jemand bemerkt. Tyll prüft nachts Einkauf, Lieferungen, Bestand und Verkäufe und zeigt, was fehlt und was zu bestellen ist.',
+      'Warenwirtschaft, Einkauf und MHD-Kontrolle für Restaurants, Cafés und Hotels. Tyll berechnet nachts den Bestand, erstellt die Bestellung und prüft Lieferungen.',
   },
 };
 

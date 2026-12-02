@@ -40,7 +40,7 @@ const en = {
     title: 'Money leaves the kitchen before anyone sees it.',
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
-    for: 'Stock and purchasing for hotels and restaurants',
+    for: 'Inventory and purchasing for restaurants and hotels',
     sub: 'Tyll checks what you bought, stocked and sold every night, and tells you what went missing.',
     how: 'See how it works',
     try: 'Try the demo →',
@@ -295,6 +295,20 @@ const en = {
     // Fifteen questions in three groups (10 Nov 2026; four added on 24 Nov 2026 for scanning, WhatsApp, credit requests and price rises).
     // Most answers end with one link: `book` (Book a demo) or `how` (See how it works).
     groups: <FaqGroup[]>[
+      // What Tyll is (2 Dec 2026): plain answers to the searches Tyll should be found for (inventory, expiry,
+      // purchasing, supplier reliability, who it is for). Nothing here says more than the rest of the site.
+      {
+        id: 'what',
+        title: 'What Tyll is',
+        items: [
+          { id: 'what', q: 'What is Tyll?', a: 'Tyll is inventory and purchasing software for restaurants, cafés, hotels and chains. Every night it works out your stock from sales, deliveries and waste, builds the next order and checks deliveries and bills. At 7 AM one email tells you what was lost and what to fix first.', link: 'how' },
+          { id: 'inventory', q: 'Is Tyll an inventory tracker for restaurants and hotels?', a: 'Yes. Tyll tracks your inventory every night from POS sales, supplier deliveries and logged waste, so you know what is on the shelf without counting everything. You only spot check a few items.', link: 'how' },
+          { id: 'expiry', q: 'Does Tyll manage expiry dates?', a: 'Yes. Tyll keeps every batch with its use-by date, flags what to use first and shows what expired and what it cost, so less food ends up in the bin.', link: 'book' },
+          { id: 'purchasing', q: 'Is Tyll purchasing and ordering software?', a: 'Yes. Tyll works out what to order from each supplier from your sales and current stock, can send routine orders at 06:00 within your limits, and checks every delivery and invoice against the order and the agreed price.', link: 'book' },
+          { id: 'reliability', q: 'Does Tyll check how reliable our suppliers are?', a: 'Yes. For every supplier Tyll records late deliveries, short weights and credits, and how often they deliver on time, so you can see who to rely on.', link: 'book' },
+          { id: 'who', q: 'Who is Tyll for?', a: 'Restaurants, cafés, bars, hotels and groups that buy food and drinks every day. Tyll is live in cafés in Berlin, with hotels next.', link: 'book' },
+        ],
+      },
       {
         id: 'start',
         title: 'Getting started',
@@ -376,23 +390,23 @@ const en = {
     rights: 'Tyll',
   },
   meta: {
-    howTitle: 'How it works | Tyll',
-    howDescription: 'How Tyll works in four steps: a short call, a free purchasing report, read-only access to your POS, then a morning brief at 7 AM of what you lost.',
-    groupsTitle: 'Stock and Loss Control for Hotel Groups | Tyll',
+    howTitle: 'How Tyll Works: From POS Export to Morning Brief | Tyll',
+    howDescription: 'A short call, a free purchasing report from your POS sales, read-only access, then a morning brief at 7 AM of what you lost and what to order next.',
+    groupsTitle: 'Inventory & Purchasing Software for Hotel Groups | Tyll',
     groupsDescription: 'One view across every hotel: roles that see only their own figures, approval limits per hotel, each hotel in its own currency, exports and an audit trail.',
-    solutionsTitle: 'Hotel Stock, Purchasing and Reconciliation Software | Tyll',
-    solutionsDescription: 'Nine tools in three parts: stock levels, expiry and waste; predictions, automatic ordering and deliveries; stock takes, over pouring and flagged bills.',
+    solutionsTitle: 'Restaurant & Hotel Inventory, Purchasing & Waste Tools | Tyll',
+    solutionsDescription: 'Four parts: inventory tracking, purchasing and supplier checks, expiry and waste, and bill reconciliation. Each checked every night from the systems you run.',
     bookTitle: 'Book a Free Call With Our Team | Tyll',
-    bookDescription: 'Book a short, free call with the Tyll team about your hotel: what you buy, what you lose and where Tyll could help. Pick a time that suits you, in minutes.',
-    faqTitle: 'FAQ: How Tyll Works With Your POS and Systems | Tyll',
-    faqDescription: 'Short answers about Tyll: the free 30 day pilot, the systems it works with, how setup works, how your data is protected, and what Tyll costs after the pilot.',
+    bookDescription: 'Book a short, free call with the Tyll team about your restaurant or hotel: what you buy, what you lose and where Tyll could help. Pick a time in minutes.',
+    faqTitle: 'FAQ: Inventory, Purchasing and Expiry Software | Tyll',
+    faqDescription: 'What Tyll is and who it is for, how it tracks inventory, expiry and suppliers, the systems it reads, the free 30 day pilot, your data and the price after it.',
     legalTitle: 'Legal notice | Tyll',
     legalDescription: 'Legal notice for the Tyll website: who runs it, how to reach us, who is responsible for the content, and the legal details required for a German website.',
     privacyTitle: 'Privacy policy | Tyll',
     privacyDescription: 'How the Tyll website handles personal data: what is collected when you visit, book a call or send a form, which cookies are used, and your rights over it.',
-    homeTitle: 'Tyll | Find the money that leaves your kitchen',
+    homeTitle: 'Tyll | Restaurant & Hotel Inventory and Purchasing Software',
     homeDescription:
-      'Money leaves the kitchen before anyone sees it. Tyll checks orders, deliveries, stock and sales every night and shows what went missing and what to order next.',
+      'Inventory, purchasing and expiry tracking for restaurants, cafés and hotels. Tyll works out your stock every night, builds the order and checks every delivery.',
   },
 };
 

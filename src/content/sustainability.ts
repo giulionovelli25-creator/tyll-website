@@ -54,7 +54,7 @@ export type SustainabilityCopy = {
 
 export const sustainability: Record<Locale, SustainabilityCopy> = {
   en: {
-    metaTitle: 'Food Waste and Sustainability in Hotels | Tyll',
+    metaTitle: 'Food Waste and Sustainability in Hospitality | Tyll',
     metaDescription: 'How much food the world wastes, what cutting kitchen waste paid back in 42 hotels, and how Tyll stops waste where it starts. Every figure links to its source.',
     hero: {
       label: 'Sustainability',
@@ -108,7 +108,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
     figures: ['1.05 billion tonnes', '19%', '8 to 10%', '21%', '70%+', '95%', '~7:1'],
   },
   de: {
-    metaTitle: 'Lebensmittelabfall und Nachhaltigkeit im Hotel | Tyll',
+    metaTitle: 'Lebensmittelabfall und Nachhaltigkeit in der Gastronomie | Tyll',
     metaDescription: 'Wie viel Essen die Welt verschwendet, was weniger Küchenabfall 42 Hotels brachte und wie Tyll Abfall beim Einkauf stoppt. Jede Zahl ist mit Quelle verlinkt.',
     hero: {
       label: 'Nachhaltigkeit',
