@@ -29,7 +29,7 @@ export const solutionSeo: Partial<Record<FeatureKey, Partial<Record<Locale, Meta
     ar: { title: 'تسجيل هدر الطعام والكسر في الفنادق | Tyll', description: 'سجّل الهدر والكسر بنقرتين: الصنف والكمية والسبب. اعرف تكلفته حسب المنفذ والشهر، وما الذي يُرمى أكثر من غيره، دون جداول بيانات أو أوراق أو آلات حاسبة.' },
   },
   forecasting: {
-    en: { title: "Purchasing & Ordering Software for Restaurants & Hotels | Tyll", description: "Tyll works out what to order, sends routine orders at 06:00, checks every delivery and invoice, and shows how reliable each supplier is." },
+    en: { title: "Purchasing & Ordering Software for Restaurants & Hotels | Tyll", description: "Tyll works out what to order, sends routine orders at 06:00 within your limits, checks every delivery and invoice, and shows how reliable each supplier is." },
     de: { title: "Einkauf & Bestellsoftware für Gastronomie und Hotels | Tyll", description: "Tyll berechnet, was zu bestellen ist, schickt Routinebestellungen um 06:00, prüft Lieferungen und Rechnungen und zeigt, wie zuverlässig jeder Lieferant ist." },
     it: { title: "Acquisti in hotel: previsioni, ordini e fatture | Tyll", description: "Tyll calcola cosa ordinare, invia gli ordini abituali alle 06:00 entro i tuoi limiti e controlla ogni consegna e fattura con l’ordine e il prezzo concordato." },
     ar: { title: "مشتريات الفندق: التوقعات والطلبات والفواتير | Tyll", description: "يحسب Tyll ما يجب طلبه، ويرسل الطلبات الروتينية الساعة 06:00 ضمن حدودك، ويطابق كل توريد وكل فاتورة مع الطلب ومع السعر المتفق عليه مع المورّد." },
