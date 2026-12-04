@@ -79,9 +79,9 @@ const guide = `<svg viewBox="-28 -30 280 141" class="guide">
 const html = `<!doctype html><meta charset="utf-8"><style>${fontsCss()}
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0}
-body{width:297mm;height:210mm;overflow:hidden;padding:12mm 16mm;font:9.5pt/1.45 'Source Sans 3',sans-serif;color:${INK};background:#fff;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:6mm 12mm}
+body{width:297mm;height:210mm;overflow:hidden;padding:12mm 16mm;font:9.5pt/1.45 'Inter Tight',sans-serif;color:${INK};background:#fff;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:6mm 12mm}
 header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:.3mm solid #dcdfe3;padding-bottom:4mm}
-h1{font:300 21pt/1.1 'Newsreader',serif}
+h1{font:400 21pt/1.1 'Newsreader',serif}
 .eyebrow{font-weight:600;font-size:7.5pt;letter-spacing:.14em;text-transform:uppercase;color:#8a9099}
 h2{font:400 12pt/1.2 'Newsreader',serif;margin:0 0 2.5mm}
 p{color:#3d424a;margin-bottom:2mm}

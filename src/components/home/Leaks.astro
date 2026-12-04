@@ -1,401 +1,889 @@
 ---
-// Where money leaves the kitchen (30 Nov 2026; the owner chose "four on one screen" from five mockups, as the four
-// chapters, a picture beside text in a box four times over, felt boxy). One section on the light grey: the heading and
-// one line on the start side, the sourced 18% (WRAP) on the end side; then the four places as tall photographs in a
-// row, each with its number and place over the photograph's foot and its problem in the serif, and under it the Tyll
-// check and how Tyll fixes it, "See how" to the solution page that shows it. The problem is the card's link, stretched
-// over the whole card. Two in a row on tablets; on phones a row to swipe, the next card peeking in. The cards rise in
-// one after another as they come into view where the browser ties animation to the scroll; never under reduced motion.
-// Since 1 Dec 2026 (the owner: keep this display, but not "the 4 ways you lose money", which read like the solution
-// pages): the four places a kitchen's answers live, in the order a kitchen works (deliveries, stock, sales, waste), each
-// with what it knows over its photograph and, under it, where it sits and what it cannot tell you; the heading says the
-// answers are already there, just not in one place, and the line what Tyll does with all four. No links to the solution
-// pages, no checks. Copy: `sources` in src/content/home-page.ts; the figure is `waste.stat`.
+// Where a kitchen's answers live, as a scroll story (2 Dec 2026, the owner: the four photo cards under a long heading
+// looked "compressed", "a way too long title page and header"; "a header then you scroll and the full page says the
+// first problem then it completely changes to the next problem", "on the side an animated, not realistic picture that
+// goes with it and changes with each problem", "professional and visually appealing"). The photo card version is in
+// review/backup-2026-11-29-homepage/Leaks-sources-cards.astro.
+//
+// 1. The intro, a screen of its own on white: the heading in two sentences, one after the other, and the line under it.
+// 2. The four places, one at a time. From 861 px wide and 600 px tall (and with JavaScript, without reduced motion) the
+//    stage holds still under the header (CSS sticky, never scroll-jacking) while the page scrolls past it: each place
+//    takes a stretch of scroll, its words and its drawing on the stage, and the next one replaces it (the words leave
+//    upwards, the next rise in; the drawings cross-fade and play). A progress line at the stage's foot names the four
+//    and fills as the reader goes; each name is a button to its place. Deliveries (an invoice with its paid stamp beside
+//    a crate), Stock (a shelf, a clipboard ticked line by line, then one jar gone: its line on the sheet turns into a
+//    question mark, joined to the gap by a dashed line), Sales (a receipt rising from the till with a line for each
+//    billed plate, a small dome beside it, and an empty dashed line; on the pass two plates ticked, the third ringed with
+//    a question mark), Waste (food falling into the bin while the log beside it stays empty, its pencil unused), with the
+//    sourced 18% (WRAP) and, after it, the one way on: the Solutions page. Since the rating of 2 Dec 2026 the drawings
+//    stand on one thin line that fades at both ends (the 07:00 sunrise's horizon), not on lilac circles; what does not
+//    add up is indigo and dashed. Later the same day (the owner: "make the text the key of the website, not the picture
+//    on the side", "a little more discreet", "right now it's trying too much"): the words take the wider column, the
+//    drawings are smaller and quiet (grey outlines, pale fills; indigo only for the stamp, the question marks and the
+//    dashed lines), each plays once in about two seconds when its place arrives and then rests (no floating, running
+//    dashes, glowing lamps or bin on a loop), and the stage's row sits near the top rather than in the middle.
+//    Phones, short screens, no JavaScript and reduced motion: the four one under another, each drawing above its words
+//    (beside them on a wide screen without JavaScript), playing once as it arrives; under reduced motion they stand still.
+// Copy: `sources` in src/content/home-page.ts (the four places' names, titles and lines are the owner's); the figure is
+// `waste.stat`. No demo content (the owner, 2 Dec 2026).
 import { Picture } from 'astro:assets';
-import jars from '../../assets/photos/how-count-jars.jpg';
-import delivery from '../../assets/photos/predictions-delivery.jpg';
-import bin from '../../assets/photos/waste-bin.jpg';
+import { SHORT, LONG } from '../../config/mark';
+// (2 Dec 2026, the owner: the drawings looked "a bit childish"; "do what you think is best") real photographs, already in
+// the project with their credits in src/assets/photos/CREDITS.md: vegetables just delivered in their crates, a
+// rack of jars of dry goods, kitchen order tickets on the rail, broccoli going into the bin
+import delivery from '../../assets/photos/leak-purchasing.jpg';
+import shelf from '../../assets/photos/how-count-jars.jpg';
 import tickets from '../../assets/photos/reconciliation-tickets.jpg';
+import bin from '../../assets/photos/waste-bin.jpg';
 import { sources, waste } from '../../content/home-page';
-import type { Locale } from '../../i18n';
+import { t, href, type Locale } from '../../i18n';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const photos = [
-  { photo: delivery, focus: '55% 45%' },
-  { photo: jars, focus: '50% 50%' },
-  { photo: tickets, focus: '62% 40%' },
-  { photo: bin, focus: '50% 40%' },
+const d = t(lang);
+const n = (i: number) => String(i + 1).padStart(2, '0');
+// the intro's two sentences, each on its own line (the first full stop ends the first)
+const title = sources.title[lang];
+const cut = title.indexOf('. ');
+const sentences = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 2)] : [title];
+// (2 Dec 2026, the owner: the photographs alone looked "like a PowerPoint"; chose the best free Pexels footage) Stock
+// and Sales are short, slow, muted video loops (public/media/places/, 720 x 900, 8 s, the last second dissolving into
+// the first so the loop never jumps; graded darker and warmer to sit with the hero; credits in CREDITS.md); Deliveries
+// and Waste keep their photographs, as Pexels had no footage good enough for them.
+const photos: { src: ImageMetadata; focus: string; video?: string }[] = [
+  { src: delivery, focus: '50% 55%' },
+  { src: shelf, focus: '55% 50%', video: 'stock' },
+  { src: tickets, focus: '35% 50%', video: 'sales' },
+  { src: bin, focus: '60% 60%' },
 ];
-const items = sources.items.map((c, i) => ({ c, ...photos[i] }));
 ---
 
-<section class="lk" id="leaks" aria-labelledby="lk-title">
-  <div class="wrap">
-    <div class="lk__head reveal">
-      <h2 id="lk-title" class="lk__title">{sources.title[lang]}</h2>
-      <p class="lk__line">{sources.line[lang]}</p>
-    </div>
-    <ol class="lk__row" role="list">
+<section class="lk" id="leaks" aria-labelledby="lk-title" data-leaks>
+  <header class="lk__intro wrap">
+    <h2 id="lk-title" class="lk__title">
       {
-        items.map(({ c, photo, focus }, i) => (
-          <li class="lk__item" style={`--i:${i}`}>
-            <div class="lk__photo">
-              <Picture
-                src={photo}
-                alt=""
-                formats={['avif', 'webp']}
-                fallbackFormat="jpg"
-                widths={[320, 480, 640]}
-                sizes="(max-width: 700px) 120px, (max-width: 860px) 45vw, 290px"
-                loading="lazy"
-                decoding="async"
-                style={`object-position: ${focus}`}
-              />
-              <span class="lk__shade" aria-hidden="true" />
-              <div class="lk__over">
-                <span class="lk__label">{c.label[lang]}</span>
-                <h3 class="lk__problem">{c.title[lang]}</h3>
-              </div>
-            </div>
-            <p class="lk__text">{c.text[lang]}</p>
-          </li>
+        sentences.map((s, i) => (
+          <>
+            {i > 0 && ' '}
+            <span class={`lk__s lk__s${i + 1}`}>{s}</span>
+          </>
         ))
       }
-    </ol>
-    <!-- (1 Dec 2026, the owner: the 18% "does not fit in" beside the heading) the sourced figure as the section's close,
-         under the cards -->
-    <p class="lk__lead reveal">{sources.close[lang]}</p>
-    <div class="lk__fact reveal">
-      <p class="lk__fig">{waste.stat.figure[lang]}</p>
-      <p class="lk__fact-text">
-        {waste.stat.text[lang]}
-        <a class="lk__source" href={waste.stat.url} target="_blank" rel="noopener">{waste.stat.source[lang]}</a>
-      </p>
+    </h2>
+    <p class="lk__line">{sources.line[lang]}</p>
+  </header>
+
+  <div class="lk__story">
+    <div class="lk__stage">
+      <div class="lk__steps wrap">
+        {
+          sources.items.map((c, i) => (
+            <div class="st" data-step={i}>
+              <div class="st__art">
+                {photos[i].video ? (
+                  <>
+                    <video
+                      class="st__video"
+                      muted
+                      playsinline
+                      loop
+                      preload="none"
+                      poster={`/media/places/${photos[i].video}.jpg`}
+                      aria-hidden="true"
+                    >
+                      <source src={`/media/places/${photos[i].video}.mp4`} type="video/mp4" />
+                    </video>
+                    <button class="st__pause" type="button" data-pause aria-pressed="false">
+                      <svg class="st__icon st__icon--pause" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14M16 5v14" />
+                      </svg>
+                      <svg class="st__icon st__icon--play" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5.5v13l10.5-6.5z" />
+                      </svg>
+                      <span class="visually-hidden" data-label-pause={d.hero.pause} data-label-play={d.hero.play}>
+                        {d.hero.pause}
+                      </span>
+                    </button>
+                  </>
+                ) : (
+                  <Picture
+                    src={photos[i].src}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    fallbackFormat="jpg"
+                    widths={[480, 720, 960, 1280]}
+                    sizes="(max-width: 860px) 100vw, 50vw"
+                    loading="lazy"
+                    decoding="async"
+                    style={`object-position: ${photos[i].focus}`}
+                  />
+                )}
+              </div>
+              <div class="st__words">
+                <p class="st__label">
+                  <span class="st__n">{n(i)}</span> {c.label[lang]}
+                </p>
+                <h3 class="st__title">{c.title[lang]}</h3>
+                <p class="st__with">
+                  <svg class="st__check" viewBox="0 0 76 71" aria-hidden="true">
+                    <path d={SHORT} />
+                    <path d={LONG} />
+                  </svg>
+                  <span>{c.with[lang]}</span>
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <nav class="lk__prog wrap" aria-label={sources.steps[lang]}>
+        <ol role="list">
+          {
+            sources.items.map((c, i) => (
+              <li>
+                <button type="button" data-go={i}>
+                  <span class="lk__pn">{n(i)}</span>
+                  <span class="lk__pname">{c.label[lang]}</span>
+                  <span class="lk__bar">
+                    <span class="lk__fill" />
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
     </div>
+  </div>
+
+  <!-- (2 Dec 2026) after the four places, once: the sourced 18% and the way on to the Solutions page -->
+  <div class="lk__after wrap">
+    <p class="st__fact">
+      <span class="st__fig">{waste.stat.figure[lang]}</span>
+      <span class="st__fact-text">
+        {waste.stat.text[lang]}{' '}
+        <a class="lk__source" href={waste.stat.url} target="_blank" rel="noopener">
+          {waste.stat.source[lang]}
+        </a>
+      </span>
+    </p>
+    <a class="lk__more" href={href('solutions', lang)}>
+      {sources.more[lang]}&nbsp;<span class="flip-rtl" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
+<script>
+  const root = document.querySelector<HTMLElement>('[data-leaks]');
+  if (root) {
+    const intro = root.querySelector<HTMLElement>('.lk__intro')!;
+    const story = root.querySelector<HTMLElement>('.lk__story')!;
+    const stage = root.querySelector<HTMLElement>('.lk__stage')!;
+    const steps = [...root.querySelectorAll<HTMLElement>('.st')];
+    const arts = steps.map((s) => s.querySelector<HTMLElement>('.st__art')!);
+    const fills = [...root.querySelectorAll<HTMLElement>('.lk__fill')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.lk__prog button')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = matchMedia('(min-width: 861px) and (min-height: 600px)');
+    let live = false;
+    let ready = false;
+    let active = -1;
+    let frame = 0;
+
+    // play a drawing from its start (taking the class off and putting it back restarts its animations)
+    const play = (art: HTMLElement) => {
+      art.classList.remove('is-on');
+      void art.getBoundingClientRect();
+      art.classList.add('is-on');
+    };
+
+    const setActive = (i: number) => {
+      if (i === active) return;
+      active = i;
+      steps.forEach((s, k) => (s.dataset.state = k < i ? 'before' : k === i ? 'active' : 'after'));
+      arts.forEach((a, k) => a.classList.toggle('is-still', k !== i));
+      play(arts[i]);
+      buttons.forEach((b, k) => (k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    };
+
+    const range = () => story.offsetHeight - stage.offsetHeight;
+    const pinTop = () => parseFloat(getComputedStyle(stage).top) || 0;
+
+    const update = () => {
+      frame = 0;
+      if (!live) return;
+      const r = range();
+      const p = r > 0 ? Math.min(1, Math.max(0, (pinTop() - story.getBoundingClientRect().top) / r)) : 0;
+      fills.forEach((f, k) => f.style.setProperty('--f', String(Math.min(1, Math.max(0, p * 4 - k)))));
+      setActive(Math.min(3, Math.floor(p * 4)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    // jump to a place: a little way into the stretch of scroll where it is on the stage
+    const go = (i: number) => {
+      const top = story.getBoundingClientRect().top + scrollY - pinTop() + ((i + 0.1) / 4) * range();
+      scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    buttons.forEach((b, i) => b.addEventListener('click', () => go(i)));
+    // a keyboard reader who tabs into a place's link brings that place onto the stage
+    root.addEventListener('focusin', (e) => {
+      const s = (e.target as HTMLElement).closest<HTMLElement>('.st');
+      if (live && s && Number(s.dataset.step) !== active) go(Number(s.dataset.step));
+    });
+
+    // one under another: each drawing plays once as it arrives and rests while it is off screen
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (live) return;
+        for (const e of entries) {
+          const art = e.target as HTMLElement;
+          if (e.isIntersecting && !art.classList.contains('is-on')) play(art);
+          art.classList.toggle('is-still', !e.isIntersecting);
+        }
+      },
+      { threshold: 0.3 },
+    );
+    // the intro's two sentences and its line come in once
+    const introSeen = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          intro.classList.add('is-in');
+          introSeen.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    // the stage's drawings rest while the stage is off screen
+    const stageSeen = new IntersectionObserver((entries) => {
+      for (const e of entries) root.classList.toggle('is-away', !e.isIntersecting);
+    });
+
+    const mode = () => {
+      const armed = !reduce.matches;
+      const want = armed && wide.matches;
+      if (ready && want === live) return;
+      ready = true;
+      live = want;
+      root.classList.toggle('is-armed', armed);
+      root.classList.toggle('is-live', live);
+      active = -1;
+      if (live) {
+        update();
+      } else {
+        // leaving the stage: the places stand one under another again, each drawing as it ends
+        steps.forEach((s) => delete s.dataset.state);
+        buttons.forEach((b) => b.removeAttribute('aria-current'));
+        arts.forEach((a) => a.classList.add('is-on'));
+      }
+    };
+
+    // the clips: a clip plays while its place is shown and on screen, unless the reader paused them (or prefers less
+    // motion, when nothing plays until asked); one button on each clip pauses or plays them all
+    const videos = [...root.querySelectorAll<HTMLVideoElement>('.st__video')];
+    const pauses = [...root.querySelectorAll<HTMLButtonElement>('[data-pause]')];
+    let held = reduce.matches;
+    const sync = () => {
+      for (const v of videos) {
+        const art = v.closest<HTMLElement>('.st__art')!;
+        const shown = art.classList.contains('is-on') && !art.classList.contains('is-still') && !root.classList.contains('is-away');
+        if (!held && (shown || reduce.matches)) {
+          if (v.paused && shown) v.play().catch(() => {});
+        } else if (!v.paused) v.pause();
+      }
+      for (const b of pauses) {
+        b.setAttribute('aria-pressed', String(held));
+        const label = b.querySelector<HTMLElement>('span')!;
+        label.textContent = held ? label.dataset.labelPlay! : label.dataset.labelPause!;
+        b.classList.toggle('is-held', held);
+      }
+    };
+    pauses.forEach((b) =>
+      b.addEventListener('click', () => {
+        held = !held;
+        if (!held && reduce.matches) videos.forEach((v) => v.closest('.st__art')!.classList.add('is-on'));
+        sync();
+        if (!held && reduce.matches) videos.forEach((v) => v.play().catch(() => {}));
+      }),
+    );
+    new MutationObserver(sync).observe(root, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    sync();
+
+    if (!reduce.matches) {
+      introSeen.observe(intro);
+      stageSeen.observe(stage);
+      mode();
+      // observed after the first mode is set, so the stage's drawings are not played twice
+      arts.forEach((a) => {
+        if (!live) a.classList.remove('is-on');
+        seen.observe(a);
+      });
+      wide.addEventListener('change', mode);
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll, { passive: true });
+    }
+  }
+</script>
+
 <style>
-  /* (1 Dec 2026, the owner: "the information is a bit too condensed") the section is no longer squeezed into one screen:
-     more room above and below, the heading and its line on their own, taller photographs, more space between the cards
-     and under each, and the 18% as a quiet close under the cards */
   .lk {
-    padding-block: var(--home-section-y);
-    /* white (1 Dec 2026, the owner: never a tinted ground, "keep with white"; it was the light grey) */
+    --stage-h: calc(100svh - var(--header-h));
+    --lk-gap: clamp(3rem, 2rem + 3vw, 6rem);
+    /* the scroll each place takes on the stage */
+    --step: 56svh;
     background: var(--paper);
     color: var(--ink);
     scroll-margin-top: var(--header-h);
   }
 
-  .lk__head {
-    max-width: 46rem;
+  /* ── 1. The intro: a screen of its own ── */
+  /* (2 Dec 2026, the owner: "this part is not good") an editorial header on the same left edge as the four places:
+     the two sentences on the start side (the second in grey), the line on the end side at their foot, a hairline under */
+  .lk__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: end;
+    padding-block: var(--home-section-y) clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    text-align: start;
+  }
+
+  .lk__intro::after {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    margin-top: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    background: var(--line);
   }
 
   .lk__title {
-    max-width: 24ch;
+    display: block;
+    max-width: 19ch;
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.25rem, 1.5rem + 2.3vw, 3.375rem);
-    font-weight: 300;
-    line-height: 1.08;
+    font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
-  }
-
-  :global([dir='rtl']) .lk__title {
-    line-height: 1.35;
   }
 
   :global(html[lang='de']) .lk__title,
   :global(html[lang='it']) .lk__title {
-    max-width: 28ch;
+    max-width: 21ch;
+    font-size: clamp(2.125rem, 1.4rem + 2.1vw, 3.375rem);
   }
 
-  .lk__line {
-    max-width: 38rem;
-    margin: 1.25rem 0 0;
-    color: var(--graphite);
-    font-size: 1.1875rem;
-    line-height: 1.55;
-  }
-
-  /* the four places */
-  .lk__row {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.5rem clamp(1.25rem, 0.5rem + 1.4vw, 2rem);
-    margin: clamp(3rem, 2rem + 3vw, 4.5rem) 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .lk__item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .lk__photo {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    border-radius: 18px;
-    background: var(--night-1);
-    isolation: isolate;
-  }
-
-  .lk__photo :global(picture),
-  .lk__photo :global(img),
-  .lk__shade {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .lk__photo :global(picture),
-  .lk__photo :global(img) {
-    z-index: -2;
-  }
-
-  /* one colour treatment for the four photographs, so the green crate, the dark shelf, the warm receipts and the white
-     kitchen read as one set: less colour, a touch more contrast */
-  .lk__photo :global(img) {
-    object-fit: cover;
-    filter: saturate(0.62) contrast(1.06) brightness(0.97);
-  }
-
-  .lk__shade {
-    z-index: -1;
-    /* deep enough up the card that a two line title and its label (German) stay readable over bright paper */
-    background: linear-gradient(0deg, rgb(var(--night-rgb) / 0.92) 0%, rgb(var(--night-rgb) / 0.8) 38%, rgb(var(--night-rgb) / 0.3) 66%, transparent 88%);
-  }
-
-  .lk__over {
-    padding: 1.5rem;
-  }
-
-  .lk__label {
-    color: var(--lilac);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  :global([dir='rtl']) .lk__label {
-    font-family: inherit;
-    font-size: 0.875rem;
+  :global([dir='rtl']) .lk__title {
+    line-height: 1.4;
     letter-spacing: 0;
   }
 
-  .lk__problem {
-    margin: 0.6rem 0 0;
-    color: var(--paper);
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 1.875rem);
-    font-weight: 300;
-    line-height: 1.12;
+  .lk__s {
+    display: block;
   }
 
-  :global([dir='rtl']) .lk__problem {
-    line-height: 1.35;
+  .lk__s2 {
+    margin-top: 0.15em;
+    color: var(--steel);
   }
 
-  /* under the card: where it sits and what it cannot tell you */
-  .lk__text {
-    margin: 1.25rem 0 0;
-    color: var(--graphite);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-
-  /* the close: a short lead-in in the serif, then the sourced figure, centred under the cards after a hairline */
-  .lk__lead {
-    max-width: none;
-    margin: clamp(4rem, 3rem + 3vw, 5.5rem) 0 0;
-    padding-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-    border-top: 1px solid var(--card-border);
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
-    font-weight: 300;
-    line-height: 1.3;
-    text-align: center;
-  }
-
-  .lk__fact {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1.25rem;
-  }
-
-  .lk__fig {
+  .lk__line {
+    max-width: 26rem;
     margin: 0;
-    color: var(--ink);
+    padding-bottom: 0.35rem;
+    color: var(--graphite);
+    font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* the intro's parts come in one after the other */
+  .lk.is-armed .lk__intro:not(.is-in) :is(.lk__s, .lk__line) {
+    opacity: 0;
+    translate: 0 18px;
+  }
+
+  .lk.is-armed .lk__intro.is-in :is(.lk__s, .lk__line) {
+    transition:
+      opacity 0.8s ease,
+      translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lk.is-armed .lk__intro.is-in .lk__s2 {
+    transition-delay: 0.45s;
+  }
+
+  .lk.is-armed .lk__intro.is-in .lk__line {
+    transition-delay: 0.8s;
+  }
+
+  /* ── 2. The four places: by default one under another ── */
+  .lk__steps {
+    display: grid;
+  }
+
+  .st {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  /* the intro's hairline already opens the list */
+  .st:first-child {
+    border-top: 0;
+  }
+
+  /* the systems chapter follows with its own hairline, so the last place needs only a little room under it */
+  .st:last-child {
+    padding-bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  }
+
+  /* one under another (phones, no JavaScript, reduced motion): the photograph above its words */
+  .st__art {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+  }
+
+  @media (min-width: 861px) {
+    .st {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(3rem, 2rem + 3vw, 6rem);
+    }
+
+    .st__art {
+      grid-column: 2;
+      grid-row: 1;
+      aspect-ratio: 4 / 5;
+    }
+
+    .st__words {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+
+  .st__words {
+    max-width: 34rem;
+  }
+
+  .st__label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    margin: 0;
+    color: var(--home-accent);
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .st__n {
+    color: var(--steel);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .st__title {
+    margin: 1rem 0 0;
     font-family: var(--font-display);
-    font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem);
-    font-weight: 300;
+    max-width: 20ch;
+    font-size: min(clamp(2.125rem, 1.4rem + 2.2vw, 3.5rem), 7.2svh);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* German and Italian titles run longer: a step smaller, so the longest place still fits the stage */
+  :global(html[lang='de']) .st__title,
+  :global(html[lang='it']) .st__title {
+    max-width: 22ch;
+    font-size: min(clamp(2rem, 1.3rem + 1.9vw, 3.125rem), 6.6svh);
+  }
+
+  :global([dir='rtl']) .st__title {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .st__text {
+    max-width: 28rem;
+    margin: 1.5rem 0 0;
+    color: var(--graphite);
+    font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* what Tyll does about it: the check from the logo, then one plain sentence */
+  .st__with {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+    max-width: 32rem;
+    margin: 1.5rem 0 0;
+    color: var(--graphite);
+    font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+    line-height: 1.5;
+  }
+
+  .st__check {
+    flex: none;
+    width: 1.05em;
+    height: auto;
+    translate: 0 0.12em;
+    fill: var(--home-accent);
+  }
+
+  /* on the stage the progress line names each place, so the label above the sentence is for phones only */
+  .lk.is-live .st__label {
+    display: none;
+  }
+
+  /* the sourced figure under the last place */
+  .st__fact {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    max-width: 30rem;
+    margin: 2.25rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .st__fig {
+    flex: none;
+    color: var(--home-accent);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 2rem + 1.5vw, 3.25rem);
+    font-weight: 400;
     line-height: 1;
   }
 
-  .lk__fact-text {
-    max-width: 24rem;
-    margin: 0;
-    color: var(--graphite);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+  .st__fact-text {
+    color: var(--steel);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 
   .lk__source {
     display: inline-block;
-    /* at least 24 px to tap */
     padding-block: 0.2rem;
-    margin-inline-start: 0.35rem;
-    color: var(--steel);
-    font-size: 0.9375rem;
+    color: var(--ink);
+    font-weight: 600;
     text-decoration: underline;
+    text-decoration-color: var(--sand-600);
     text-underline-offset: 3px;
   }
 
   .lk__source:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .lk__source:focus-visible {
+    border-radius: 3px;
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
+  }
+
+  .lk__prog {
+    display: none;
+  }
+
+  /* ── On a large screen: the stage holds still and the places replace each other ── */
+  /* the stage is as tall as its words and progress line, and the scroll it holds still for comes after it: so when the
+     last place leaves, the next section follows right under the progress line, with no empty screen between */
+  .lk.is-live .lk__story::after {
+    content: '';
+    display: block;
+    height: calc(4 * var(--step));
+  }
+
+  /* (2 Dec 2026, photographs) the stage is a full screen: the words on the start half, the photograph filling the end
+     half from the column to the screen's edge, top to bottom; the progress line under the words */
+  .lk.is-live .lk__stage {
+    position: sticky;
+    top: var(--header-h);
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    height: var(--stage-h);
+  }
+
+  .lk.is-live .lk__steps {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--lk-gap);
+    align-items: center;
+    min-height: 0;
+  }
+
+  .lk.is-live .st {
+    display: contents;
+  }
+
+  .lk.is-live .st__words,
+  .lk.is-live .st__art {
+    grid-row: 1;
+  }
+
+  .lk.is-live .st__words {
+    grid-column: 1;
+    transition:
+      opacity 0.45s ease,
+      translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lk.is-live .st__art {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: calc(50vw - var(--lk-gap) / 2);
+    aspect-ratio: auto;
+    border-radius: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .lk.is-live .st:not([data-state='active']) :is(.st__words, .st__art) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .lk.is-live .st[data-state='after'] .st__words {
+    translate: 0 32px;
+  }
+
+  .lk.is-live .st[data-state='before'] .st__words {
+    translate: 0 -32px;
+  }
+
+  /* the progress line follows the words closely, so the stage reads as one block */
+  .lk.is-live .lk__prog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--lk-gap);
+    padding-block: 1rem clamp(1.5rem, 4svh, 2.5rem);
+  }
+
+  .lk__prog ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lk__prog button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.35rem 0.6rem;
+    align-items: baseline;
+    width: 100%;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--steel);
+    font: inherit;
+    font-size: 0.9375rem;
+    text-align: start;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .lk__prog button:hover,
+  .lk__prog button[aria-current] {
     color: var(--ink);
   }
 
-  /* the cards rise in one after another as they come into view */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .lk__item {
-        animation: lk-rise linear both;
-        animation-timeline: view();
-        animation-range: entry calc(5% + var(--i) * 6%) cover calc(28% + var(--i) * 6%);
-      }
-    }
+  .lk__prog button:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid var(--home-accent);
+    outline-offset: 4px;
   }
 
-  @keyframes lk-rise {
-    from {
-      opacity: 0;
-      translate: 0 20px;
-    }
+  .lk__pn {
+    font-variant-numeric: tabular-nums;
   }
 
-  /* small laptops and tablets in landscape: four narrow columns */
-  @media (min-width: 861px) and (max-width: 1100px) {
-    .lk__over {
-      padding: 1.1rem;
-    }
-
-    .lk__problem {
-      font-size: 1.375rem;
-    }
-
-    .lk__text {
-      font-size: 1rem;
-    }
+  /* the names wrap rather than being cut, on a narrow half (German at 1024 px) */
+  .lk__pname {
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
-  /* small tablets: two in a row */
-  @media (min-width: 701px) and (max-width: 860px) {
-    .lk__row {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 3rem;
-    }
-
-    .lk__photo {
-      aspect-ratio: 4 / 3;
-    }
+  .lk__bar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    height: 2px;
+    margin-bottom: 0.6rem;
+    background: var(--line);
+    overflow: hidden;
   }
 
-  /* phones (1 Dec 2026): a list, so all four show without a swipe. Each place is a row under a hairline: a small
-     photograph on the start side, and beside it its name, what it knows and what it cannot tell you */
-  @media (max-width: 700px) {
-    .lk__line {
+  .lk__fill {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: scaleX(var(--f, 0));
+    transform-origin: left;
+  }
+
+  :global([dir='rtl']) .lk__fill {
+    transform-origin: right;
+  }
+
+  /* ── The photographs ── */
+  .st__art {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .st__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* the clip's pause button: small, on the photo's corner, with its own dark ground so it reads on any frame */
+  .st__pause {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--ink-rgb) / 0.55);
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .st__pause:hover {
+    background: rgb(var(--ink-rgb) / 0.75);
+  }
+
+  .st__pause:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
+  }
+
+  .st__icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .st__icon--play {
+    display: none;
+    fill: currentColor;
+  }
+
+  .st__pause.is-held .st__icon--pause {
+    display: none;
+  }
+
+  .st__pause.is-held .st__icon--play {
+    display: block;
+  }
+
+  .st__art :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: var(--photo-warm);
+  }
+
+  /* waiting to arrive (armed, not yet shown): hidden, then a slow fade */
+  .lk.is-armed .st__art:not(.is-on) {
+    opacity: 0;
+  }
+
+  .lk.is-armed:not(.is-live) .st__art {
+    transition: opacity 0.8s ease;
+  }
+
+  /* after the four places: the 18% and the way on, in one row */
+  .lk__after {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem clamp(2rem, 1rem + 4vw, 6rem);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+  }
+
+  .lk__after .st__fact {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .lk__after .lk__more {
+    margin: 0;
+  }
+
+  /* short laptop screens: the stage's words a step tighter, so the longest place (German Waste) fits above the line */
+  @media (max-height: 880px) {
+
+
+    .lk.is-live .st__with {
+      margin-top: 1.1rem;
+    }
+
+    .lk.is-live .st__text {
+      margin-top: 1rem;
       font-size: 1.125rem;
     }
 
-    .lk__row {
+    .lk.is-live .st__fact {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+    }
+
+    .lk.is-live .lk__more {
+      margin-top: 0.75rem;
+    }
+
+    .lk.is-live .lk__prog {
+      padding-block: 0.75rem 1.25rem;
+    }
+  }
+
+  /* phones and tablets: one column */
+  @media (max-width: 860px) {
+    .lk__intro {
+      min-height: 0;
+    }
+
+    .lk__intro {
       grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      margin-top: 2.5rem;
-      border-top: 1px solid var(--card-border);
     }
 
-    .lk__item {
-      display: grid;
-      grid-template-columns: 6.5rem minmax(0, 1fr);
-      column-gap: 1.125rem;
-      align-content: start;
-      padding-block: 1.5rem;
-      border-bottom: 1px solid var(--card-border);
+
+    .st__title {
+      margin-top: 0.75rem;
     }
 
-    .lk__photo {
-      display: contents;
-    }
-
-    .lk__photo :global(picture) {
-      position: relative;
-      z-index: auto;
-      grid-row: 1 / span 2;
-      grid-column: 1;
-      width: 6.5rem;
-      height: 8.25rem;
-      overflow: hidden;
-      border-radius: 14px;
-      background: var(--night-1);
-    }
-
-    .lk__photo :global(img) {
-      position: absolute;
-      inset: 0;
-      z-index: auto;
-    }
-
-    .lk__shade {
-      display: none;
-    }
-
-    .lk__over {
-      grid-column: 2;
-      padding: 0;
-    }
-
-    .lk__label {
-      color: var(--home-accent);
-    }
-
-    .lk__problem {
-      margin-top: 0.35rem;
-      color: var(--ink);
-      font-size: 1.5rem;
-    }
-
-    .lk__text {
-      grid-column: 2;
-      margin-top: 0.5rem;
-      font-size: 1.0625rem;
-    }
-
-    .lk__lead {
-      margin-top: 2.5rem;
-      padding-top: 0;
-      border-top: 0;
-      text-align: start;
-    }
-
-    .lk__fact {
-      justify-content: flex-start;
+    .st__text {
       margin-top: 1rem;
     }
   }

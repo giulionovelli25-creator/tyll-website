@@ -57,7 +57,7 @@ export const today = {
   ),
   live: {
     status: t('Live', 'Live', 'يعمل الآن', 'Attivo'),
-    place: t('Coffee shops in Berlin', 'Cafés in Berlin', 'مقاهٍ في برلين', 'Caffetterie a Berlino'),
+    place: t('Pilots in Berlin', 'Piloten in Berlin', 'تجارب في برلين', 'Progetti pilota a Berlino'),
     text: t(
       'Tyll runs there every night. It is where we test each part and keep improving it.',
       'Dort läuft Tyll jede Nacht. Hier testen wir jeden Teil und verbessern ihn laufend.',

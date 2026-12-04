@@ -1,5 +1,7 @@
 ---
-// The first screen (29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage"). The photograph stays the owner's
+// The first screen (back on the homepage 3 Dec 2026: the owner asked whether the white opening was better than the live
+// one; the live one is, so it returned, with the line that says what Tyll is, `hero.sub` in home2.ts, and See how it works
+// going to the platform, #platform). (29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage"). The photograph stays the owner's
 // pick of 29 Nov 2026 (a restaurant kitchen at night, cooks at the pass under the heat lamps; Pexels, Willian Justen de
 // Vasconcellos, see src/assets/photos/CREDITS.md; public/media/hero/kitchen-*.webp: 1920 and 1280 wide at 16:9, an
 // upright 9:16 crop for screens narrower than 9:10), loaded first (eager, high priority), under the brief's shade (night
@@ -10,7 +12,10 @@
 // the final section). On load the label, headline, line and buttons rise in one after another (0, 0.15, 0.3 and 0.5 s);
 // none of it under reduced motion. About 820 px tall on laptops and desktops, one screen on phones.
 import { href } from '../../i18n/routes';
+import { Picture } from 'astro:assets';
 import { t, type Locale } from '../../i18n';
+import kitchen from '../../assets/photos/home2-kitchen.jpg';
+import { hero as home2Hero } from '../../content/home2';
 
 interface Props {
   lang: Locale;
@@ -21,28 +26,25 @@ const d = t(lang);
 ---
 
 <section class="hero on-dark" data-hero data-dark aria-labelledby="hero-title">
-  <picture class="hero__photo">
-    <source media="(max-aspect-ratio: 9/10)" srcset="/media/hero/kitchen-portrait-456.webp 456w, /media/hero/kitchen-portrait.webp 608w" sizes="100vw" width="608" height="1080" />
-    <img
-      src="/media/hero/kitchen-1920.webp"
-      srcset="/media/hero/kitchen-1280.webp 1280w, /media/hero/kitchen-1920.webp 1920w"
-      sizes="100vw"
-      alt=""
-      width="1920"
-      height="1080"
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-  </picture>
+  <!-- the kitchen at night cropped above the bottle at the pass (the owner: never the uncropped kitchen-*.webp again) -->
+  <Picture
+    class="hero__photo"
+    src={kitchen}
+    alt=""
+    widths={[960, 1440, 1920]}
+    sizes="100vw"
+    formats={['avif', 'webp']}
+    loading="eager"
+    fetchpriority="high"
+  />
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="wrap hero__inner">
     <p class="hero__label rise" style="--d:0s">{d.hero.for}</p>
     <h1 id="hero-title" class="hero__title rise" style="--d:0.15s">{d.hero.title}</h1>
-    <p class="hero__sub rise" style="--d:0.3s">{d.hero.sub}</p>
+    <p class="hero__sub rise" style="--d:0.3s">{home2Hero.sub[lang]}</p>
     <div class="hero__actions rise" style="--d:0.5s">
       <a class="hero__book" href={href('book', lang)} data-track="book_demo_click" data-track-from="hero">{d.cta.book}</a>
-      <a class="hero__how" href="#leaks">
+      <a class="hero__how" href="#platform">
         {d.hero.how} <span aria-hidden="true">↓</span>
       </a>
     </div>
@@ -82,10 +84,15 @@ const d = t(lang);
     z-index: -1;
   }
 
-  .hero__photo img {
+  /* the photograph is an <img> from Astro's Picture, which this component's scoping does not reach */
+  .hero :global(img.hero__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 60%;
   }
 
   /* the brief's shade, and a soft oval behind the words so the line under the headline keeps 4.5:1 over the lamps */
@@ -115,12 +122,10 @@ const d = t(lang);
     max-width: none;
     margin: 0;
     color: var(--lilac);
-    font-family: var(--mono);
-    font-size: 0.75rem;
+    font-size: 0.95rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    line-height: 1.6;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
   }
 
   /* Arabic has no mono face: the label in the text face, a step larger */
@@ -136,7 +141,7 @@ const d = t(lang);
     color: var(--paper);
     font-family: var(--font-display);
     font-size: clamp(2.875rem, 6.6vw, 5.5rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.03;
     letter-spacing: -0.02em;
     text-wrap: balance;

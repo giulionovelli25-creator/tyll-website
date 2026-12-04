@@ -46,10 +46,10 @@ export const linkedin: Record<PersonId, string> = {
 export const about: Record<Locale, AboutCopy> = {
   en: {
     metaTitle: 'About Tyll: Built From a Hotel Night Shift | Tyll',
-    metaDescription: 'Tyll was built by hoteliers, from six months on a Zürich hotel’s night shift. Meet the team, see our pilots and markets, and learn how we work with hotels.',
+    metaDescription: 'Tyll started on six months of night shifts at a Zürich hotel and is built in Berlin. Meet the team, see our pilots and markets, and how we work with hotels.',
     hero: {
       label: 'About Tyll',
-      title: 'Built by hoteliers, from the night shift up.',
+      title: 'Started on a hotel night shift in Zürich. Built in Berlin.',
       text: 'Tyll began with six months of closing a Zürich hotel’s night by hand. Now it checks every line, every night, so nobody has to.',
       team: 'Meet the team',
       creds: [
@@ -71,12 +71,12 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'The team',
       title: 'Hotel people who build software.',
-      text: 'We have run the operations Tyll fixes: nights at the Mandarin Oriental, stock for consumer brands, a café in Berlin and software for stealth startups. Shaped by EHL and TU Delft, and now all four at CODE University, Berlin.',
+      text: 'We have run the operations Tyll fixes: nights at the Mandarin Oriental, stock for consumer brands and software for stealth startups. Shaped by EHL and TU Delft, and now all four at CODE University, Berlin.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Founder & CEO', bio: 'Closed the night at the Mandarin Oriental Savoy, Zürich, where Tyll was born. Two years at EHL, a world-leading hospitality school, then CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Entrepreneurial roots in Bangkok’s startup scene. Ran inventory and stock for direct-to-consumer brands.' },
         { id: 'pawel', name: names.pawel, role: 'Co-founder & CTO', bio: 'Software engineer and TU Delft alumnus. Shipped working software for stealth startups in electrical engineering.' },
-        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Leads sales and hotel partnerships at Tyll, from the first call to the pilot. Also owns a café in central Berlin.' },
+        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Leads sales and hotel partnerships at Tyll, from the first call to the pilot.' },
       ],
       linkedin: '{name} on LinkedIn',
     },
@@ -85,8 +85,8 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Started September 2026',
       steps: [
         { label: 'The first build', value: 'Hotel hackathon', done: true },
-        { label: 'Pilots', value: 'Cafés in Berlin', done: true },
-        { label: 'In talks', value: 'A major international hotel group', done: true },
+        { label: 'Pilots', value: 'Berlin', done: true },
+        { label: 'In talks', value: 'Hotels and hotel groups', done: true },
         { label: 'Next', value: 'Middle East and Southeast Asia', done: false },
       ],
     },
@@ -94,7 +94,7 @@ export const about: Record<Locale, AboutCopy> = {
       title: 'Where we are.',
       cards: [
         { id: 'zurich', city: 'Zürich', status: 'Started here', line: 'Where the night shift happened.', next: false, alt: 'The old town of Zürich along the Limmat, with the tower of St. Peter’s church.' },
-        { id: 'berlin', city: 'Berlin', status: 'Built here', line: 'Where the product is built. Live in cafés.', next: false, alt: 'The Spree in Berlin, with a bridge and the TV tower behind it.' },
+        { id: 'berlin', city: 'Berlin', status: 'Built here', line: 'Where the product is built and piloted.', next: false, alt: 'The Spree in Berlin, with a bridge and the TV tower behind it.' },
         { id: 'singapore', city: 'Singapore', status: 'On the ground', line: 'Our team for Southeast Asia.', next: false, alt: 'The Singapore River, with old shophouses in front of the city’s towers.' },
         { id: 'dubai', city: 'Dubai', status: 'Next', line: 'Our next market in the Middle East.', next: true, alt: 'The Dubai skyline with the Burj Khalifa at sunset.' },
       ],
@@ -103,20 +103,20 @@ export const about: Record<Locale, AboutCopy> = {
       title: 'How we work.',
       items: [
         { icon: 'eye', title: 'Read only', text: 'Never changes, deletes or posts anything in your systems.' },
-        { icon: 'plug', title: 'Nothing to install', text: 'Read only access or a sales export is enough.' },
+        { icon: 'plug', title: 'Nothing to install', text: 'Read-only access or a sales export is enough.' },
         { icon: 'sliders-horizontal', title: 'You decide', text: 'Orders wait for your approval, or go out within your limits.' },
-        { icon: 'shield-check', title: 'No result, no fee', text: 'Free 30 day pilot on your own data. No savings found, nothing to pay.' },
+        { icon: 'shield-check', title: 'No result, no fee', text: 'Free 30-day pilot on your own data. No savings found, nothing to pay.' },
       ],
       security: 'How we keep your data safe →',
     },
-    close: { title: 'See it on your own numbers.', investors: 'Investing in hospitality software?', investorsLink: 'Investor enquiries →' },
+    close: { title: 'Meet the team on a 15-minute call.', investors: 'Investing in hospitality software?', investorsLink: 'Investor enquiries →' },
   },
   de: {
     metaTitle: 'Über Tyll: Aus der Nachtschicht eines Hotels | Tyll',
-    metaDescription: 'Tyll wurde von Hoteliers gebaut, aus sechs Monaten Nachtschicht in einem Zürcher Hotel. Lernen Sie das Team kennen, unsere Piloten, Märkte und Arbeitsweise.',
+    metaDescription: 'Tyll entstand aus sechs Monaten Nachtschicht in einem Zürcher Hotel, gebaut in Berlin. Lernen Sie das Team kennen, unsere Piloten, Märkte und Arbeitsweise.',
     hero: {
       label: 'Über Tyll',
-      title: 'Von Hoteliers gebaut, aus der Nachtschicht heraus.',
+      title: 'Entstanden in einer Hotel-Nachtschicht in Zürich. Gebaut in Berlin.',
       text: 'Tyll begann mit sechs Monaten, in denen die Nacht eines Zürcher Hotels von Hand abgeschlossen wurde. Heute prüft es jede Zeile, jede Nacht, damit es niemand mehr tun muss.',
       team: 'Das Team kennenlernen',
       creds: [
@@ -138,12 +138,12 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'Das Team',
       title: 'Hotelleute, die Software bauen.',
-      text: 'Wir kennen den Alltag, den Tyll in Ordnung bringt, aus eigener Arbeit: Nächte im Mandarin Oriental, Bestände für Konsumgütermarken, ein Café in Berlin und Software für Stealth-Startups. Geprägt von EHL und TU Delft, heute alle vier an der CODE University, Berlin.',
+      text: 'Wir kennen den Alltag, den Tyll in Ordnung bringt, aus eigener Arbeit: Nächte im Mandarin Oriental, Bestände für Konsumgütermarken und Software für Stealth-Startups. Geprägt von EHL und TU Delft, heute alle vier an der CODE University, Berlin.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Gründer & CEO', bio: 'Nachtabschluss im Mandarin Oriental Savoy, Zürich, wo Tyll entstand. Zwei Jahre an der EHL, einer weltweit führenden Hotelhochschule, dann CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Unternehmerische Wurzeln in der Startup-Szene von Bangkok. Hat Lager und Bestände für Direct-to-Consumer-Marken verantwortet.' },
         { id: 'pawel', name: names.pawel, role: 'Mitgründer & CTO', bio: 'Softwareingenieur und Absolvent der TU Delft. Hat Software für Stealth-Startups in der Elektrotechnik gebaut und ausgeliefert.' },
-        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Verantwortet bei Tyll Vertrieb und Hotelpartnerschaften, vom ersten Gespräch bis zum Pilot. Besitzt außerdem ein Café im Zentrum Berlins.' },
+        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Verantwortet bei Tyll Vertrieb und Hotelpartnerschaften, vom ersten Gespräch bis zum Pilot.' },
       ],
       linkedin: '{name} auf LinkedIn',
     },
@@ -152,8 +152,8 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Gestartet im September 2026',
       steps: [
         { label: 'Der erste Prototyp', value: 'Hackathon für Hotels', done: true },
-        { label: 'Piloten', value: 'Cafés in Berlin', done: true },
-        { label: 'Im Gespräch', value: 'Eine große internationale Hotelgruppe', done: true },
+        { label: 'Piloten', value: 'Berlin', done: true },
+        { label: 'Im Gespräch', value: 'Hotels und Hotelgruppen', done: true },
         { label: 'Als Nächstes', value: 'Naher Osten und Südostasien', done: false },
       ],
     },
@@ -161,7 +161,7 @@ export const about: Record<Locale, AboutCopy> = {
       title: 'Wo wir sind.',
       cards: [
         { id: 'zurich', city: 'Zürich', status: 'Hier gestartet', line: 'Wo die Nachtschicht war.', next: false, alt: 'Die Altstadt von Zürich an der Limmat, mit dem Turm von St. Peter.' },
-        { id: 'berlin', city: 'Berlin', status: 'Hier gebaut', line: 'Wo das Produkt entsteht. Live in Cafés.', next: false, alt: 'Die Spree in Berlin, mit einer Brücke und dem Fernsehturm dahinter.' },
+        { id: 'berlin', city: 'Berlin', status: 'Hier gebaut', line: 'Wo das Produkt entsteht und erprobt wird.', next: false, alt: 'Die Spree in Berlin, mit einer Brücke und dem Fernsehturm dahinter.' },
         { id: 'singapore', city: 'Singapur', status: 'Vor Ort', line: 'Unser Team für Südostasien.', next: false, alt: 'Der Singapore River mit alten Ladenhäusern vor den Hochhäusern der Stadt.' },
         { id: 'dubai', city: 'Dubai', status: 'Als Nächstes', line: 'Unser nächster Markt im Nahen Osten.', next: true, alt: 'Die Skyline von Dubai mit dem Burj Khalifa bei Sonnenuntergang.' },
       ],
@@ -176,14 +176,14 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'So schützen wir Ihre Daten →',
     },
-    close: { title: 'Sehen Sie es mit Ihren eigenen Zahlen.', investors: 'Sie investieren in Software für die Hotellerie?', investorsLink: 'Anfragen von Investoren →' },
+    close: { title: 'Lernen Sie das Team in einem Gespräch von 15 Minuten kennen.', investors: 'Sie investieren in Software für die Hotellerie?', investorsLink: 'Anfragen von Investoren →' },
   },
   it: {
     metaTitle: 'Chi siamo: Tyll nasce da un turno di notte in hotel | Tyll',
-    metaDescription: 'Tyll è stato costruito da albergatori, da sei mesi di turni di notte in un hotel di Zurigo. Conosci il team, i nostri piloti, i mercati e il nostro metodo.',
+    metaDescription: 'Tyll è nato da sei mesi di turni di notte in un hotel di Zurigo e si costruisce a Berlino. Conosci il team, i nostri piloti, i mercati e il nostro metodo.',
     hero: {
       label: 'Chi siamo',
-      title: 'Costruito da albergatori, a partire dal turno di notte.',
+      title: 'Nato durante un turno di notte in un hotel di Zurigo. Costruito a Berlino.',
       text: 'Tyll è nato da sei mesi passati a chiudere a mano la notte di un hotel di Zurigo. Oggi controlla ogni riga, ogni notte, così nessuno deve più farlo.',
       team: 'Conosci il team',
       creds: [
@@ -205,12 +205,12 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'Il team',
       title: 'Persone d’albergo che costruiscono software.',
-      text: 'Abbiamo gestito in prima persona ciò che Tyll sistema: notti al Mandarin Oriental, scorte per marchi di consumo, un caffè a Berlino e software per startup in stealth. Formati tra EHL e TU Delft, oggi tutti e quattro alla CODE University di Berlino.',
+      text: 'Abbiamo gestito in prima persona ciò che Tyll sistema: notti al Mandarin Oriental, scorte per marchi di consumo e software per startup in stealth. Formati tra EHL e TU Delft, oggi tutti e quattro alla CODE University di Berlino.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Fondatore & CEO', bio: 'Ha chiuso le notti al Mandarin Oriental Savoy di Zurigo, dove è nato Tyll. Due anni all’EHL, scuola di ospitalità di livello mondiale, poi la CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Radici imprenditoriali nella scena startup di Bangkok. Ha guidato inventario e scorte per marchi direct-to-consumer.' },
         { id: 'pawel', name: names.pawel, role: 'Cofondatore & CTO', bio: 'Ingegnere del software e alumnus della TU Delft. Ha rilasciato software funzionante per startup in stealth nell’ingegneria elettrica.' },
-        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Guida vendite e partnership con gli hotel per Tyll, dalla prima chiamata al pilota. Possiede anche un caffè nel centro di Berlino.' },
+        { id: 'besher', name: names.besher, role: 'CSO', bio: 'Guida vendite e partnership con gli hotel per Tyll, dalla prima chiamata al pilota.' },
       ],
       linkedin: '{name} su LinkedIn',
     },
@@ -219,8 +219,8 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'Iniziato a settembre 2026',
       steps: [
         { label: 'Il primo prototipo', value: 'Hackathon per hotel', done: true },
-        { label: 'Progetti pilota', value: 'Caffetterie a Berlino', done: true },
-        { label: 'In trattativa', value: 'Un grande gruppo alberghiero internazionale', done: true },
+        { label: 'Progetti pilota', value: 'Berlino', done: true },
+        { label: 'In trattativa', value: 'Hotel e gruppi alberghieri', done: true },
         { label: 'Prossimo passo', value: 'Medio Oriente e Asia sudorientale', done: false },
       ],
     },
@@ -228,7 +228,7 @@ export const about: Record<Locale, AboutCopy> = {
       title: 'Dove siamo.',
       cards: [
         { id: 'zurich', city: 'Zurigo', status: 'Qui è iniziato', line: 'Dove c’era il turno di notte.', next: false, alt: 'La città vecchia di Zurigo lungo la Limmat, con il campanile di San Pietro.' },
-        { id: 'berlin', city: 'Berlino', status: 'Qui lo costruiamo', line: 'Dove nasce il prodotto. Attivo in caffetterie.', next: false, alt: 'La Sprea a Berlino, con un ponte e la torre della televisione sullo sfondo.' },
+        { id: 'berlin', city: 'Berlino', status: 'Qui lo costruiamo', line: 'Dove nasce e si mette alla prova il prodotto.', next: false, alt: 'La Sprea a Berlino, con un ponte e la torre della televisione sullo sfondo.' },
         { id: 'singapore', city: 'Singapore', status: 'Sul posto', line: 'Il nostro team per l’Asia sudorientale.', next: false, alt: 'Il Singapore River, con le vecchie shophouse davanti ai grattacieli della città.' },
         { id: 'dubai', city: 'Dubai', status: 'Prossimo', line: 'Il nostro prossimo mercato in Medio Oriente.', next: true, alt: 'Lo skyline di Dubai con il Burj Khalifa al tramonto.' },
       ],
@@ -243,14 +243,14 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'Come proteggiamo i tuoi dati →',
     },
-    close: { title: 'Guardalo sui tuoi numeri.', investors: 'Investi in software per l’ospitalità?', investorsLink: 'Richieste degli investitori →' },
+    close: { title: 'Conosci il team in una chiamata di 15 minuti.', investors: 'Investi in software per l’ospitalità?', investorsLink: 'Richieste degli investitori →' },
   },
   ar: {
     metaTitle: 'عن Tyll: وُلد من مناوبة ليلية في فندق | Tyll',
-    metaDescription: 'بنى Tyll أهلُ فنادق، انطلاقًا من ستة أشهر من المناوبة الليلية في فندق في زيورخ. تعرّف على الفريق وتجاربنا وأسواقنا وطريقة عملنا مع الفنادق خطوة بخطوة.',
+    metaDescription: 'وُلد Tyll من ستة أشهر من المناوبة الليلية في فندق في زيورخ، ويُبنى في برلين. تعرّف على الفريق وتجاربنا وأسواقنا وطريقة عملنا مع الفنادق خطوة بخطوة.',
     hero: {
       label: 'عن Tyll',
-      title: 'بناه أهل الفنادق، انطلاقًا من المناوبة الليلية.',
+      title: 'وُلد في مناوبة ليلية بفندق في زيورخ. ويُبنى في برلين.',
       text: 'بدأ Tyll بستة أشهر من إغلاق ليلة فندق في زيورخ يدويًا. اليوم يدقق في كل بند، كل ليلة، كي لا يضطر أحد إلى ذلك.',
       team: 'تعرّف على الفريق',
       creds: [
@@ -272,12 +272,12 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'الفريق',
       title: 'أهل فنادق يبنون البرمجيات.',
-      text: 'أدرنا بأنفسنا ما يصلحه Tyll: ليالٍ في ماندارين أورينتال، ومخزون لعلامات استهلاكية، ومقهى في برلين، وبرمجيات لشركات ناشئة غير معلنة. تكوّنّا بين EHL وTU Delft، ونحن الأربعة اليوم في CODE University في برلين.',
+      text: 'أدرنا بأنفسنا ما يصلحه Tyll: ليالٍ في ماندارين أورينتال، ومخزون لعلامات استهلاكية، وبرمجيات لشركات ناشئة غير معلنة. تكوّنّا بين EHL وTU Delft، ونحن الأربعة اليوم في CODE University في برلين.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'المؤسس وCEO', bio: 'أغلق الليالي في ماندارين أورينتال سافوي، زيورخ، حيث وُلد Tyll. عامان في EHL، إحدى أبرز مدارس الضيافة عالميًا، ثم CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'جذور ريادية في مشهد الشركات الناشئة في بانكوك. أدار المخزون والبضائع لعلامات تجارية تبيع مباشرة للمستهلك.' },
         { id: 'pawel', name: names.pawel, role: 'شريك مؤسس وCTO', bio: 'مهندس برمجيات وخريج TU Delft. أطلق برمجيات عاملة لشركات ناشئة غير معلنة في مجال الهندسة الكهربائية.' },
-        { id: 'besher', name: names.besher, role: 'CSO', bio: 'يقود مبيعات Tyll وشراكاته مع الفنادق، من أول مكالمة حتى التجربة. ويملك أيضًا مقهى في وسط برلين.' },
+        { id: 'besher', name: names.besher, role: 'CSO', bio: 'يقود مبيعات Tyll وشراكاته مع الفنادق، من أول مكالمة حتى التجربة.' },
       ],
       linkedin: '{name} على LinkedIn',
     },
@@ -286,8 +286,8 @@ export const about: Record<Locale, AboutCopy> = {
       started: 'بدأنا في سبتمبر 2026',
       steps: [
         { label: 'النسخة الأولى', value: 'هاكاثون للفنادق', done: true },
-        { label: 'التجارب', value: 'مقاهٍ في برلين', done: true },
-        { label: 'في محادثات', value: 'مع مجموعة فندقية دولية كبرى', done: true },
+        { label: 'التجارب', value: 'برلين', done: true },
+        { label: 'في محادثات', value: 'مع فنادق ومجموعات فندقية', done: true },
         { label: 'التالي', value: 'الشرق الأوسط وجنوب شرق آسيا', done: false },
       ],
     },
@@ -295,7 +295,7 @@ export const about: Record<Locale, AboutCopy> = {
       title: 'أين نحن.',
       cards: [
         { id: 'zurich', city: 'زيورخ', status: 'هنا بدأنا', line: 'حيث كانت المناوبة الليلية.', next: false, alt: 'البلدة القديمة في زيورخ على نهر ليمات، مع برج كنيسة القديس بطرس.' },
-        { id: 'berlin', city: 'برلين', status: 'هنا نبني', line: 'حيث يُبنى المنتج. يعمل الآن في مقاهٍ.', next: false, alt: 'نهر شبريه في برلين، مع جسر وبرج التلفزيون خلفه.' },
+        { id: 'berlin', city: 'برلين', status: 'هنا نبني', line: 'حيث يُبنى المنتج ويُجرَّب.', next: false, alt: 'نهر شبريه في برلين، مع جسر وبرج التلفزيون خلفه.' },
         { id: 'singapore', city: 'سنغافورة', status: 'على الأرض', line: 'فريقنا لجنوب شرق آسيا.', next: false, alt: 'نهر سنغافورة، مع البيوت التجارية القديمة أمام أبراج المدينة.' },
         { id: 'dubai', city: 'دبي', status: 'التالي', line: 'سوقنا التالية في الشرق الأوسط.', next: true, alt: 'أفق دبي مع برج خليفة عند الغروب.' },
       ],
@@ -310,6 +310,6 @@ export const about: Record<Locale, AboutCopy> = {
       ],
       security: 'كيف نحمي بياناتك ←',
     },
-    close: { title: 'شاهده على أرقامك أنت.', investors: 'تستثمر في برمجيات الضيافة؟', investorsLink: 'استفسارات المستثمرين ←' },
+    close: { title: 'تعرّف على الفريق في مكالمة مدتها 15 دقيقة.', investors: 'تستثمر في برمجيات الضيافة؟', investorsLink: 'استفسارات المستثمرين ←' },
   },
 };

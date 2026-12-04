@@ -1,0 +1,434 @@
+---
+/**
+ * The solution pages' drawings (4 Dec 2026, the owner: "the same type of food picture" as the homepage's egg tray on
+ * the example card of each solution page, food where the page is about food or stock, something in the same style that
+ * fits for reconciliation). One per page, all in one isometric projection (iso.ts). Since 4 Dec 2026 (the owner: "not
+ * cartoony, like the Nory ones") in nory.ai's manner, as the egg tray: thin ink outlines, flat indigo, lilac and greys,
+ * darker side faces and fine hatching for shade; no highlights, sparkles or bounce:
+ *   stock         the egg tray (StockArt, without its note): eggs are used until three are left
+ *   forecasting   a crate on the shelf, and the order arriving: twelve tomatoes drop in, back row first
+ *   expiry        a bin on the floor: a bread roll, a leaf and a tomato fall in
+ *   finance       a till printing its bill beside a cake on its plate: the bill has an empty line, and the cake is ringed
+ * Each plays once when its card comes into view (`is-on` on the `[data-sol]` card, `is-armed` on its section, both set
+ * by the page's script); finished at once without JavaScript or under reduced motion. Illustrative only.
+ */
+import StockArt from '../home/StockArt.astro';
+import { iso } from './iso';
+
+interface Props {
+  kind: string;
+}
+const { kind } = Astro.props;
+
+// ── Purchasing: a crate on the shelf, filled with tomatoes as the order arrives ──
+// (4 Dec 2026: milk cartons read as little houses, so the crate holds round produce, each with its calyx on top)
+const F = iso(250, 132);
+const FM = 26;
+const FSH = 18;
+const FC = 48; // one tomato's cell
+const CW = 4 * FC;
+const CD = 3 * FC;
+const Z0 = FSH;
+const Z1 = FSH + 46;
+const fShelf = F.box(-FM, -FM, CW + FM, CD + FM, 0, FSH);
+const crate = {
+  floor: F.poly([[0, 0, Z0], [CW, 0, Z0], [CW, CD, Z0], [0, CD, Z0]]),
+  back: F.poly([[0, 0, Z0], [CW, 0, Z0], [CW, 0, Z1], [0, 0, Z1]]),
+  left: F.poly([[0, 0, Z0], [0, CD, Z0], [0, CD, Z1], [0, 0, Z1]]),
+  front: F.poly([[0, CD, Z0], [CW, CD, Z0], [CW, CD, Z1], [0, CD, Z1]]),
+  right: F.poly([[CW, 0, Z0], [CW, CD, Z0], [CW, CD, Z1], [CW, 0, Z1]]),
+  grip: F.poly([[CW / 2 - 30, CD, Z1 - 12], [CW / 2 + 30, CD, Z1 - 12], [CW / 2 + 30, CD, Z1 - 24], [CW / 2 - 30, CD, Z1 - 24]]),
+};
+const fShelfHatch = F.hatchRight(CW + FM, -FM, CD + FM, 0, FSH, 9);
+const crateHatch = F.hatchRight(CW, 0, CD, Z0, Z1, 7);
+const TR = 22; // a tomato's radius on screen
+// a tomato's shade: short strokes down its right side, clipped to it
+const roundHatch = (x: number, y: number, r: number) => {
+  let d = '';
+  for (let k = 0; k < 5; k++) {
+    const xo = x + r * 0.2 + k * 3.4;
+    d += `M${xo.toFixed(1)} ${(y - r).toFixed(1)}L${(xo - 3).toFixed(1)} ${(y + r).toFixed(1)}`;
+  }
+  return d;
+};
+const star = (x: number, y: number) => {
+  const pts: string[] = [];
+  for (let k = 0; k < 10; k++) {
+    const a = (Math.PI / 5) * k - Math.PI / 2;
+    const r = k % 2 ? 3 : 9;
+    pts.push(`${(x + Math.cos(a) * r).toFixed(1)},${(y + Math.sin(a) * r * 0.55).toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+const tomatoes: { key: string; d: number; x: number; y: number; calyx: string }[] = [];
+{
+  const cells: [number, number][] = [];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) cells.push([i, j]);
+  // drawn back to front, and they arrive in that order, so each lands in front of the one before
+  cells.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
+  cells.forEach(([i, j], k) => {
+    const [x, y] = F.P(i * FC + FC / 2, j * FC + FC / 2, Z0 + 38);
+    tomatoes.push({ key: `${i}${j}`, d: k * 60, x, y, calyx: star(x + 2, y - TR * 0.62) });
+  });
+}
+
+// ── Waste: a bin on the floor and what goes in ──
+const BX = 262;
+const BT = 168; // the opening's centre
+const BR = 74; // its half width
+const BRY = 34;
+const BB = 300; // the foot
+const BBR = 64;
+const binBody = `M${BX - BR} ${BT} L${BX - BBR} ${BB} A${BBR} ${BBR * 0.46} 0 0 0 ${BX + BBR} ${BB} L${BX + BR} ${BT} A${BR} ${BRY} 0 0 1 ${BX - BR} ${BT} Z`;
+// the floor tile it stands on, in the same projection as the other drawings
+const FL = iso(BX, BB + 4 - 70);
+const floor = FL.box(0, 0, 140, 140, -18, 0);
+const floorHatch = FL.hatchRight(140, 0, 140, -18, 0, 9);
+// the bin's shade: strokes down its right side, clipped to its body
+const binHatch = (() => {
+  let d = '';
+  for (let x = BX + 26; x < BX + BR; x += 6) d += `M${x} ${BT - 10}L${x - 4} ${BB + 40}`;
+  return d;
+})();
+// the clip lets what falls in show only above the bin's front rim
+const binClip = `M0 0 H520 V${BT} H${BX + BR} A${BR} ${BRY} 0 0 1 ${BX - BR} ${BT} H0 Z`;
+
+// ── Reconciliation: a till, its bill and a cake ──
+const R = iso(230, 178);
+const RM = 26;
+const RSH = 18;
+const rShelf = R.box(-RM, -RM, 274, 134 + RM, 0, RSH);
+const till = R.box(0, 30, 96, 130, RSH, RSH + 44);
+const rShelfHatch = R.hatchRight(274, -RM, 134 + RM, 0, RSH, 9);
+const tillHatch = R.hatchRight(96, 30, 130, RSH, RSH + 44, 7);
+const tillScreen = R.poly([[14, 44, RSH + 44], [82, 44, RSH + 44], [82, 92, RSH + 44], [14, 92, RSH + 44]]);
+// the bill stands in the plane y = 40, rising from the till's top
+const BY = 40;
+const bz0 = RSH + 44;
+const bz1 = bz0 + 128;
+const zig = (() => {
+  const pts: [number, number, number][] = [];
+  for (let x = 84, k = 0; x >= 12; x -= 9, k++) pts.push([x, BY, bz1 - (k % 2 ? 6 : 0)]);
+  return pts;
+})();
+const bill = R.poly([[12, BY, bz0], [84, BY, bz0], [84, BY, bz1], ...zig, [12, BY, bz1]]);
+const billLine = (z: number, x1: number) => {
+  const [a, b] = R.P(22, BY, z);
+  const [c, e] = R.P(x1, BY, z);
+  return `M${a.toFixed(1)} ${b.toFixed(1)} L${c.toFixed(1)} ${e.toFixed(1)}`;
+};
+const billLines = [
+  { d: billLine(bz1 - 30, 70), cls: '' },
+  { d: billLine(bz1 - 52, 60), cls: '' },
+  { d: billLine(bz1 - 74, 74), cls: '' },
+];
+const missing = billLine(bz1 - 96, 66);
+const total = billLine(bz1 - 116, 74);
+// the cake on its plate
+const plate = R.disc(208, 96, RSH, 52);
+const plateIn = R.disc(208, 96, RSH + 2, 38);
+const ring = R.disc(208, 96, RSH, 66);
+const CZ0 = RSH + 4;
+const CZ1 = CZ0 + 38;
+const tip: [number, number] = [176, 112];
+const bk: [number, number] = [238, 66];
+const fr: [number, number] = [246, 122];
+const cake = {
+  top: R.poly([[tip[0], tip[1], CZ1], [bk[0], bk[1], CZ1], [fr[0], fr[1], CZ1]]),
+  side: R.poly([[tip[0], tip[1], CZ1], [fr[0], fr[1], CZ1], [fr[0], fr[1], CZ0], [tip[0], tip[1], CZ0]]),
+  back: R.poly([[bk[0], bk[1], CZ1], [fr[0], fr[1], CZ1], [fr[0], fr[1], CZ0], [bk[0], bk[1], CZ0]]),
+  layer: R.poly([[tip[0], tip[1], CZ0 + 22], [fr[0], fr[1], CZ0 + 22], [fr[0], fr[1], CZ0 + 14], [tip[0], tip[1], CZ0 + 14]]),
+  layerB: R.poly([[bk[0], bk[1], CZ0 + 22], [fr[0], fr[1], CZ0 + 22], [fr[0], fr[1], CZ0 + 14], [bk[0], bk[1], CZ0 + 14]]),
+  berry: R.P(222, 92, CZ1 + 7),
+};
+---
+
+{kind === 'stock' && <StockArt />}
+
+{
+  kind === 'forecasting' && (
+    <svg class="sa" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+      <polygon class="f-lilac-soft" points={fShelf.top} />
+      <polygon class="f-side" points={fShelf.front} />
+      <polygon class="f-side-deep" points={fShelf.right} />
+      <path class="sa-hatch sa-hatch--light" d={fShelfHatch} />
+      <polygon class="f-g200" points={crate.floor} />
+      <polygon class="f-g300" points={crate.back} />
+      <polygon class="f-g500" points={crate.left} />
+      <defs>
+        {tomatoes.map((m) => (
+          <clipPath id={`sa-tom-${m.key}`}>
+            <circle cx={m.x} cy={m.y} r={TR} />
+          </clipPath>
+        ))}
+      </defs>
+      {tomatoes.map((m) => (
+        <g class="sa-drop" style={`--d:${m.d}ms`}>
+          <circle class="f-lilac" cx={m.x} cy={m.y} r={TR} />
+          <path class="sa-hatch" d={roundHatch(m.x, m.y, TR)} clip-path={`url(#sa-tom-${m.key})`} />
+          <circle class="sa-line" cx={m.x} cy={m.y} r={TR} />
+          <polygon class="f-lilac-deep sa-calyx" points={m.calyx} />
+        </g>
+      ))}
+      <polygon class="f-g500" points={crate.front} />
+      <polygon class="f-g600" points={crate.right} />
+      <path class="sa-hatch" d={crateHatch} />
+      <polygon class="f-g600" points={crate.grip} />
+    </svg>
+  )
+}
+
+{
+  kind === 'expiry' && (
+    <svg class="sa" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="sa-bin-clip">
+          <path d={binClip} />
+        </clipPath>
+        <clipPath id="sa-bin-body">
+          <path d={binBody} />
+        </clipPath>
+      </defs>
+      <polygon class="f-lilac-soft" points={floor.top} />
+      <polygon class="f-side" points={floor.front} />
+      <polygon class="f-side-deep" points={floor.right} />
+      <path class="sa-hatch sa-hatch--light" d={floorHatch} />
+      <!-- the lid, lifted behind -->
+      <g>
+        <ellipse class="f-g300" cx={BX + 18} cy={BT - 50} rx={BR + 4} ry="22" transform={`rotate(-14 ${BX + 18} ${BT - 50})`} />
+        <path class="sa-line" d={`M${BX + 2} ${BT - 70} q16 -12 34 -4`} />
+      </g>
+      <path class="f-g500" d={binBody} />
+      <path class="sa-hatch" d={binHatch} clip-path="url(#sa-bin-body)" />
+      <path class="sa-line" d={binBody} />
+      <ellipse class="f-g300" cx={BX} cy={BT} rx={BR} ry={BRY} />
+      <ellipse class="f-steel" cx={BX} cy={BT + 3} rx={BR - 10} ry={BRY - 7} />
+      <rect class="f-lilac" x={BX - 22} y={BB + 6} width="44" height="12" rx="4" />
+      <g clip-path="url(#sa-bin-clip)">
+        <!-- a bread roll -->
+        <g class="sa-fall" style="--d:0ms">
+          <ellipse class="f-paper" cx={BX - 26} cy={BT - 6} rx="26" ry="16" transform={`rotate(-18 ${BX - 26} ${BT - 6})`} />
+          <path class="sa-line" d={`M${BX - 40} ${BT - 8} q6 -10 12 -14 M${BX - 28} ${BT - 2} q6 -10 12 -14`} />
+        </g>
+        <!-- a leaf -->
+        <g class="sa-fall" style="--d:160ms">
+          <path class="f-lilac" d={`M${BX + 4} ${BT - 4} C${BX + 14} ${BT - 40} ${BX + 44} ${BT - 44} ${BX + 54} ${BT - 34} C${BX + 46} ${BT - 6} ${BX + 24} ${BT + 4} ${BX + 4} ${BT - 4} Z`} />
+          <path class="sa-line" d={`M${BX + 4} ${BT - 4} L${BX + 50} ${BT - 32}`} />
+        </g>
+        <!-- a tomato -->
+        <g class="sa-fall" style="--d:320ms">
+          <circle class="f-lilac-deep" cx={BX + 36} cy={BT - 2} r="17" />
+          <path class="sa-line" d={`M${BX + 30} ${BT - 19} l6 4 l6 -4`} />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
+{
+  kind === 'finance' && (
+    <svg class="sa" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+      <polygon class="f-lilac-soft" points={rShelf.top} />
+      <polygon class="f-side" points={rShelf.front} />
+      <polygon class="f-side-deep" points={rShelf.right} />
+      <path class="sa-hatch sa-hatch--light" d={rShelfHatch} />
+      <!-- the bill, printing up out of the till -->
+      <g class="sa-print">
+        <polygon class="f-paper" points={bill} />
+        {billLines.map((l) => <path class="sa-line sa-line--thin" d={l.d} />)}
+        <path class="sa-miss" d={missing} />
+        <path class="sa-line sa-line--thick" d={total} />
+      </g>
+      <polygon class="f-g300" points={till.top} />
+      <polygon class="f-g500" points={till.front} />
+      <polygon class="f-g600" points={till.right} />
+      <path class="sa-hatch" d={tillHatch} />
+      <polygon class="f-screen" points={tillScreen} />
+      <!-- the cake -->
+      <ellipse class="f-paper" cx={plate.cx} cy={plate.cy} rx={plate.rx} ry={plate.ry} />
+      <ellipse class="f-g200 sa-noline" cx={plateIn.cx} cy={plateIn.cy} rx={plateIn.rx} ry={plateIn.ry} />
+      <polygon class="f-paper" points={cake.back} />
+      <polygon class="f-lilac sa-noline" points={cake.layerB} />
+      <polygon class="f-paper" points={cake.side} />
+      <polygon class="f-lilac sa-noline" points={cake.layer} />
+      <polygon class="f-paper sa-joins" points={cake.side} />
+      <polygon class="f-paper" points={cake.top} />
+      <circle class="f-lilac-deep" cx={cake.berry[0]} cy={cake.berry[1]} r="8" />
+      <ellipse class="sa-ring" cx={ring.cx} cy={ring.cy} rx={ring.rx} ry={ring.ry} pathLength="100" />
+    </svg>
+  )
+}
+
+<style>
+  .sa {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  :global([dir='rtl']) .sa {
+    transform: scaleX(-1);
+  }
+
+  .sa :is(polygon, ellipse, circle, rect, path) {
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .sa .sa-hatch {
+    fill: none;
+    stroke-width: 0.9;
+    opacity: 0.5;
+  }
+
+  .sa .sa-hatch--light {
+    stroke: var(--paper);
+    opacity: 0.45;
+  }
+
+  .sa .sa-noline {
+    stroke: none;
+  }
+
+  .sa .sa-joins {
+    fill: none;
+  }
+
+  .sa-line {
+    fill: none;
+  }
+
+  .sa .sa-line--thin {
+    stroke: var(--steel);
+    stroke-width: 1.6;
+  }
+
+  .sa .sa-line--thick {
+    stroke-width: 2.2;
+  }
+
+  .sa .sa-miss {
+    fill: none;
+    stroke: var(--home-accent);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+  }
+
+  .sa .sa-ring {
+    fill: none;
+    stroke: var(--home-accent);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 5;
+  }
+
+  .f-paper {
+    fill: var(--paper);
+  }
+
+  .f-g200 {
+    fill: var(--sand-200);
+  }
+
+  .f-g300 {
+    fill: var(--sand-300);
+  }
+
+  .f-g500 {
+    fill: var(--sand-500);
+  }
+
+  .f-g600 {
+    fill: var(--sand-600);
+  }
+
+  .f-steel {
+    fill: color-mix(in srgb, var(--steel) 55%, var(--sand-600));
+  }
+
+  .f-screen {
+    fill: var(--home-accent);
+  }
+
+  .f-lilac {
+    fill: var(--lilac);
+  }
+
+  /* the shelves and floors as the egg tray's: a pale top, solid indigo sides */
+  .f-lilac-soft {
+    fill: var(--home-accent-soft);
+  }
+
+  .f-side {
+    fill: color-mix(in srgb, var(--home-accent) 82%, var(--lilac));
+  }
+
+  .f-side-deep {
+    fill: var(--home-accent);
+  }
+
+  .f-lilac-deep {
+    fill: color-mix(in srgb, var(--lilac) 52%, var(--home-accent));
+  }
+
+  .sa .sa-calyx {
+    stroke-width: 1;
+  }
+
+  .sa-print {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* waiting (set at once): the crate empty, nothing in the bin's mouth yet, the bill still in the till, no ring */
+  :global(.is-armed [data-sol]:not(.is-on)) .sa-drop {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+
+  :global(.is-armed [data-sol]:not(.is-on)) .sa-fall {
+    opacity: 0;
+    transform: translate(-40px, -150px) rotate(-30deg);
+  }
+
+  :global(.is-armed [data-sol]:not(.is-on)) .sa-print {
+    transform: scaleY(0.12);
+  }
+
+  :global(.is-armed [data-sol]:not(.is-on)) .sa-ring,
+  :global(.is-armed [data-sol]:not(.is-on)) .sa-miss {
+    opacity: 0;
+  }
+
+
+  .sa-fall {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  :global(.is-armed [data-sol].is-on) .sa-drop {
+    transition:
+      opacity 0.3s ease var(--d),
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d);
+  }
+
+  :global(.is-armed [data-sol].is-on) .sa-fall {
+    transition:
+      opacity 0.2s ease var(--d),
+      transform 0.7s cubic-bezier(0.5, 0, 0.75, 0.4) var(--d);
+  }
+
+  :global(.is-armed [data-sol].is-on) .sa-print {
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  :global(.is-armed [data-sol].is-on) .sa-miss {
+    transition: opacity 0.3s ease 0.9s;
+  }
+
+  :global(.is-armed [data-sol].is-on) .sa-ring {
+    transition: opacity 0.4s ease 1.15s;
+  }
+</style>

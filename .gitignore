@@ -33,3 +33,5 @@ refs/*
 # Playwright output
 test-results/
 playwright-report/
+assets/video/pexels/
+public/drafts/

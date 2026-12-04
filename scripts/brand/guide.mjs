@@ -17,7 +17,7 @@ const OUT = R('brand/');
 const PAGES = R('brand/brand-identity-pages/');
 rmSync(PAGES, { recursive: true, force: true });
 mkdirSync(PAGES, { recursive: true });
-const DATE = '16 November 2026';
+const DATE = '3 December 2026';
 
 // ---- the site's tokens, read from global.css so the guide never drifts from the website ----
 const css = readFileSync(R('src/styles/global.css'), 'utf8');
@@ -115,7 +115,7 @@ ${opts.bare ? '' : `<footer><span>Tyll brand identity</span><span>${DATE}</span>
 const pages = [
   // 1 cover
   P(1, '', `<div class="cover">${waveSvg(NIGHT, { id: 'cw', stroke: 1.6, strength: 1.3 })}
-    <div class="cover-in">${logo(WHITE, 'clogo')}<h1>Brand identity</h1><p>The logo, colour, type, imagery and voice of Tyll, and how they come together.</p><span class="meta">Version 1 · ${DATE}</span></div></div>`, { bare: true, cls: 'dark' }),
+    <div class="cover-in">${logo(WHITE, 'clogo')}<h1>Brand identity</h1><p>The logo, colour, type, imagery and voice of Tyll, and how they come together.</p><span class="meta">Version 2 · ${DATE}</span></div></div>`, { bare: true, cls: 'dark' }),
 
   // 2 contents and the brand in one page
   P(2, 'The brand', `<div class="grid2">
@@ -191,8 +191,8 @@ const pages = [
 
   // 8 typography
   P(8, 'Typography', `<div class="grid2 type">
-    <div class="spec"><span class="eyebrow">Headings</span><div class="aa serif">Aa</div><b>Newsreader Light</b><p class="alpha serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % ×</p><p class="note">Light, open, never bold or tightly spaced. Regular only in print that must carry across a hall.</p></div>
-    <div class="spec"><span class="eyebrow">Everything you read</span><div class="aa sans">Aa</div><b>Source Sans 3 Regular and Semibold</b><p class="alpha sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % ×</p><p class="note">Text, buttons and labels. Semibold for buttons and small spaced capitals.</p></div>
+    <div class="spec"><span class="eyebrow">Headings</span><div class="aa serif">Aa</div><b>Newsreader Regular</b><p class="alpha serif">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % ×</p><p class="note">Regular, open, never bold or tightly spaced.</p></div>
+    <div class="spec"><span class="eyebrow">Everything you read</span><div class="aa sans">Aa</div><b>Inter Tight Regular and Semibold</b><p class="alpha sans">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € % ×</p><p class="note">Text, buttons and labels. Semibold for buttons and small spaced capitals.</p></div>
   </div>
   <div class="scale">
     <div><span>Hero · 56–72 px</span><p class="serif" style="font-size:25pt">Know what your hotel lost last night.</p></div>
@@ -247,21 +247,21 @@ const html = `<!doctype html><html lang="en"><meta charset="utf-8"><style>${font
 @page{size:297mm 210mm;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
-body{font:9.6pt/1.5 'Source Sans 3',sans-serif;color:${INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:9.6pt/1.5 'Inter Tight',sans-serif;color:${INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:297mm;height:210mm;position:relative;overflow:hidden;padding:16mm 18mm 15mm;display:flex;flex-direction:column;gap:7mm;break-after:page;background:#fff}
 .page>header{display:flex;justify-content:space-between;align-items:center;height:6mm;flex:none}
 .hlogo{height:5.2mm}
 .page>footer{position:absolute;left:18mm;right:18mm;bottom:8mm;display:flex;justify-content:space-between;font-size:7pt;color:#8a9099;letter-spacing:.04em}
 .eyebrow{font-weight:600;font-size:7pt;letter-spacing:.16em;text-transform:uppercase;color:#8a9099;display:block}
-h1{font:300 46pt/1.05 'Newsreader',serif}
-h2{font:300 22pt/1.15 'Newsreader',serif;margin-bottom:4mm}
+h1{font:400 46pt/1.05 'Newsreader',serif}
+h2{font:400 22pt/1.15 'Newsreader',serif;margin-bottom:4mm}
 h2.big{font-size:30pt;margin-bottom:6mm}
 h3{font:400 12.5pt/1.25 'Newsreader',serif;margin:0 0 2mm}
 p{color:#3d424a}
 .lead{font-size:11.5pt;line-height:1.55;color:#2a2e34}
 .narrow{max-width:190mm;margin-top:-2mm}
 .note{font-size:7.8pt;color:#6b717a;margin-top:2.5mm}
-.serif{font-family:'Newsreader',serif;font-weight:300}
+.serif{font-family:'Newsreader',serif;font-weight:400}
 .tile{border-radius:3mm;background:#f4f5f7;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .tile.night,.night{background:${NIGHT}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12mm;flex:1;min-height:0}
@@ -282,8 +282,8 @@ p{color:#3d424a}
 .three p{font-size:9pt}
 .toc{background:#f4f5f7;border-radius:3mm;padding:9mm 10mm;align-self:start}
 .toc ol{list-style:none;margin-top:4mm}
-.toc li{display:flex;gap:6mm;padding:2.1mm 0;border-bottom:.25mm solid #e1e4e8;font:300 12.5pt 'Newsreader',serif}
-.toc li span{font:600 8pt 'Source Sans 3';color:#8a9099;width:6mm;padding-top:1.2mm}
+.toc li{display:flex;gap:6mm;padding:2.1mm 0;border-bottom:.25mm solid #e1e4e8;font:400 12.5pt 'Newsreader',serif}
+.toc li span{font:600 8pt 'Inter Tight';color:#8a9099;width:6mm;padding-top:1.2mm}
 /* page 3 */
 .logo-hero{display:grid;grid-template-columns:1fr 1fr;gap:6mm;flex:1;min-height:0}
 .lg{width:62%}
@@ -295,9 +295,9 @@ p{color:#3d424a}
 .construct svg{width:94%}
 .construct .g{stroke:#c8ccd2;stroke-width:.3}
 .construct .a{stroke:#8a9099;stroke-width:.35;stroke-dasharray:1.6 1.2}
-.gl{font:3.6px 'Source Sans 3';fill:#8a9099;text-anchor:end}
+.gl{font:3.6px 'Inter Tight';fill:#8a9099;text-anchor:end}
 .gl.c{text-anchor:middle}
-.al{font:600 4.2px 'Source Sans 3';fill:#5d636c}
+.al{font:600 4.2px 'Inter Tight';fill:#5d636c}
 .facts{list-style:none}
 .facts li{padding:2mm 0 2mm 5mm;border-bottom:.25mm solid #e6e8eb;position:relative;color:#3d424a;font-size:9.4pt}
 .facts li::before{content:'';position:absolute;left:0;top:4.1mm;width:2mm;height:.35mm;background:${INK}}
@@ -347,16 +347,16 @@ p{color:#3d424a}
 .tone b{display:block;font-size:10pt}
 .tone span,.tone em{display:block;font-size:7.6pt;color:#6b717a;font-style:normal}
 .example{flex-direction:column;align-items:flex-start;padding:9mm 10mm;height:auto;margin-bottom:6mm;background:#fff;border:.3mm solid #e1e4e8}
-.example .q{font:300 21pt/1.15 'Newsreader',serif;color:${INK};margin:2mm 0 5mm}
+.example .q{font:400 21pt/1.15 'Newsreader',serif;color:${INK};margin:2mm 0 5mm}
 .see{display:flex;gap:3mm}
 .see span{width:8mm;height:8mm;border-radius:50%;border:.35mm solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:8pt}
 /* page 8 */
 .type{flex:none;gap:10mm}
 .aa{font-size:58pt;line-height:1;margin:1mm 0 2mm}
-.aa.serif{font-weight:300}.aa.sans{font-family:'Source Sans 3'}
+.aa.serif{font-weight:400}.aa.sans{font-family:'Inter Tight'}
 .spec b{font-size:10pt}
 .alpha{font-size:11pt;line-height:1.45;color:${INK};margin-top:1.5mm}
-.alpha.sans{font-family:'Source Sans 3'}
+.alpha.sans{font-family:'Inter Tight'}
 .scale{display:grid;grid-template-columns:repeat(5,auto);gap:7mm;align-items:end;border-top:.25mm solid #e1e4e8;padding-top:4mm;flex:none}
 .scale span{font-size:6.8pt;color:#8a9099;display:block;margin-bottom:1mm;letter-spacing:.04em}
 .scale p{color:${INK};line-height:1.15}
@@ -382,7 +382,7 @@ p{color:#3d424a}
 .b.link{text-decoration:underline;text-underline-offset:1mm;padding-left:1mm}
 .cardrow{display:flex;gap:6mm;align-items:center}
 .cd{border-radius:22px;border:.3mm solid #e6e8eb;box-shadow:0 1px 2px rgba(20,22,26,.04),0 8px 24px -14px rgba(20,22,26,.25);padding:4mm 5mm;width:52mm;flex:none}
-.cd b{font:300 22pt/1 'Newsreader',serif;display:block;margin-bottom:1mm}
+.cd b{font:400 22pt/1 'Newsreader',serif;display:block;margin-bottom:1mm}
 .cd span{font-size:8pt;color:#3d424a}
 /* page 10 */
 .photos{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:3mm;flex:1;min-height:0}

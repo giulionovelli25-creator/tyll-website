@@ -164,7 +164,7 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
       ],
       with: [
         t('Every batch with its use-by date.', 'Jede Charge mit ihrem Verbrauchsdatum.', 'كل دفعة مع تاريخ انتهاء صلاحيتها.', 'Ogni lotto con la sua data di scadenza.'),
-        t("What won’t be used in time.", "Was nicht rechtzeitig verbraucht wird.", "ما لن يُستهلك في الوقت.", "Ciò che non si userà in tempo."),
+        t("What won’t be used in time, while you can still use it.", "Was nicht rechtzeitig verbraucht wird, solange Sie es noch nutzen können.", "ما لن يُستهلك في الوقت، ما دام يمكنك استخدامه.", "Ciò che non si userà in tempo, finché puoi ancora usarlo."),
         t("Use it first, like tonight’s special.", "Zuerst verbrauchen, etwa als Tagesgericht.", "استخدمه أولًا، كطبق الليلة الخاص.", "Usalo prima, come piatto del giorno."),
       ],
     },
@@ -243,7 +243,7 @@ export const stockWaste: Record<'stock' | 'expiry' | 'waste', Solution> = {
       with: [
         t('Two taps: the item, then the amount.', 'Zwei Fingertipps: der Artikel, dann die Menge.', 'نقرتان: الصنف ثم الكمية.', 'Due tocchi: l’articolo, poi la quantità.'),
         t('Each entry with its cost, per outlet.', 'Jeder Eintrag mit seinen Kosten, pro Outlet.', 'كل إدخال مع تكلفته، لكل منفذ.', 'Ogni voce con il suo costo, per punto vendita.'),
-        t("Reasons and a 30 day trend.", "Gründe und ein 30-Tage-Verlauf.", "الأسباب واتجاه 30 يومًا.", "Motivi e andamento a 30 giorni."),
+        t("Reasons and a 30-day trend.", "Gründe und ein 30-Tage-Verlauf.", "الأسباب واتجاه 30 يومًا.", "Motivi e andamento a 30 giorni."),
       ],
     },
     see: [

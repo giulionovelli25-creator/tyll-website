@@ -34,11 +34,11 @@ const de: Dict = {
     comingSoon: 'Demnächst',
   },
   hero: {
-    title: 'Geld verlässt die Küche, bevor es jemand bemerkt.',
+    title: 'Genau bestellen, was Sie brauchen. Verbrauchen, bevor es abläuft.',
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
-    for: 'Bestand und Einkauf für Hotels und Restaurants',
-    sub: 'Tyll prüft jede Nacht, was Sie eingekauft, gelagert und verkauft haben, und sagt Ihnen, was fehlt.',
+    for: 'Für Hotels und Restaurants',
+    sub: 'Tyll automatisiert den Einkauf für Hotels und Restaurants: Bestand jede Nacht berechnet, Ablaufendes markiert, die Bestellung für morgen geschrieben.',
     how: 'So funktioniert’s',
     try: 'Demo ausprobieren →',
     watch: 'So sieht es aus →',
@@ -49,20 +49,20 @@ const de: Dict = {
     play: 'Hintergrundvideo abspielen',
     // The flagged receipt lines' labels and the example morning card (fictional data, as the footer says)
     flags: ['Entfernt, ohne Grund', 'Ausschank nicht berechnet', 'Nicht auf der Zimmerrechnung', 'Doppelt berechnet', 'Kein Lieferschein'],
-    card: { title: 'Morgenbericht · Grand Hotel Lumière', lost: 'Gestern verloren', total: '52 €', split: '38 € Abfall, 0 € Bruch, 14 € nicht berechnete Getränke', yesterday: ['Umsatz 7.342 € mit 205 Gästen', '13 markierte Rechnungen noch offen, 1.237 € gefährdet'], todo: 'Drei Dinge für heute', rows: <[string, string, string][]>[['Wagyu-Hackfleisch morgen vor dem Mittagessen knapp', 'Mercado, gefährdet', '159 €'], ['Coca-Cola, 375 Dosen nicht nachvollziehbar', '30-Tage-Prüfung, geschätzt', '506 €'], ['Ausschank prüfen in der Bar Azulejo, Freitag Spätschicht', 'Bar Azulejo, nicht berechnet', '333 €']], month: 'Letzte 30 Tage: 11.228 € verloren, 4.634 € gespart, 41,3 % des Verlusts', cta: 'Morgenbericht öffnen →' },
+    card: { title: 'Morgenbericht · Grand Hotel Lumière', lost: 'In den letzten 30 Tagen verloren', total: '11.228 €', split: 'Davon bereits 4.634 € gespart (41 %)', yesterday: ['1.565 € um 06:00 bestellt, innerhalb Ihrer Grenzen', 'Die Bestellung für heute ist bereit, 1.203 € zur Freigabe'], todo: 'Drei Dinge für heute', rows: <[string, string, string][]>[['Wagyu-Hackfleisch reicht nicht bis morgen Mittag', 'Mercado. Steht auf der Bestellung für heute.', '159 €'], ['Brioche-Brötchen vor dem Verbrauch abgelaufen', 'Weniger bestellen. 5 weitere bis morgen verbrauchen.', '71 €'], ['Lachsfilet: 10 berechnet, 9 geliefert', 'Gutschrift beim Lieferanten angefordert', '35 €']], month: 'Gestern: 52 € verloren, davon 38 € Abfall und 14 € nicht berechnete Getränke.', cta: 'Morgenbericht öffnen →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
     pilot: { more: 'Warum Lebensmittelabfall zählt →' },
     founder: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen, 45 bis 60 Minuten pro Nacht. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll.', link: 'Die ganze Geschichte lesen →' },
-    investors: { title: 'Anfragen von Investoren', text: 'Wir bauen Tyll in Berlin, wo es in Cafés läuft, und sind im Gespräch mit Hotelgruppen. Wenn Sie in Software für Hotellerie oder gegen Lebensmittelabfall investieren, freuen wir uns, von Ihnen zu hören.', name: 'Name', email: 'E-Mail', firm: 'Firma oder Fonds', message: 'Nachricht', required: 'Pflichtfeld', send: 'Anfrage senden', sending: 'Wird gesendet…', thanks: 'Vielen Dank. Wir antworten innerhalb von zwei Werktagen.', errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', errEmailBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@fonds.de.', failed: 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an', subject: 'Anfrage eines Investors' },
+    investors: { title: 'Anfragen von Investoren', text: 'Wir bauen Tyll in Berlin, wo unsere Piloten laufen, und sind im Gespräch mit Hotelgruppen. Wenn Sie in Software für Hotellerie oder gegen Lebensmittelabfall investieren, freuen wir uns, von Ihnen zu hören.', name: 'Name', email: 'E-Mail', firm: 'Firma oder Fonds', message: 'Nachricht', required: 'Pflichtfeld', send: 'Anfrage senden', sending: 'Wird gesendet…', thanks: 'Vielen Dank. Wir antworten innerhalb von zwei Werktagen.', errName: 'Bitte geben Sie Ihren Namen ein.', errEmail: 'Bitte geben Sie Ihre E-Mail-Adresse ein.', errEmailBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@fonds.de.', failed: 'Das hat nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie an', subject: 'Anfrage eines Investors' },
     reel: {
       // Der Hotelfilm als Video, eine Tyll-Karte je Szene mit den Zahlen der Demo (28 Nov 2026)
       cards: [
         { title: 'Morgenbericht · 07:00', figure: '11.228 €', unit: 'verloren in den letzten 30 Tagen', note: 'Gestern: 52 €. Bisher gespart: 4.634 €.', next: 'Drei Dinge für heute' },
-        { title: 'Lagerbestand', figure: '159 €', unit: 'gefährdet vor dem Mittagessen morgen', note: 'Wagyu-Hackfleisch wird im Mercado knapp', next: 'Heute bestellen' },
-        { title: 'Markierte Transaktionen', figure: '506 €', unit: 'nicht nachvollziehbar', note: 'Coca-Cola: 375 Dosen in 30 Tagen, geschätzt', next: 'Dem Barmanager zuweisen' },
-        { title: 'Automatische Bestellung', figure: '06:00', unit: 'heutige Bestellung, automatisch aufgegeben', note: '36 Artikel, aus echtem Verbrauch berechnet', next: 'Nichts freizugeben: innerhalb Ihrer Limits' },
+        { title: 'Einkauf', figure: '06:00', unit: 'heutige Bestellung, automatisch aufgegeben', note: '36 Artikel, aus echtem Verbrauch berechnet', next: 'Nichts freizugeben: innerhalb Ihrer Limits' },
+        { title: 'Bestand', figure: '159 €', unit: 'gefährdet vor dem Mittagessen morgen', note: 'Wagyu-Hackfleisch wird im Mercado knapp', next: 'Heute bestellen' },
+        { title: 'Abfall', figure: '71 €', unit: 'vor dem Verbrauch abgelaufen', note: 'Brioche-Brötchen: 5 weitere bis morgen verbrauchen', next: 'Weniger bestellen' },
       ],
       nextLabel: 'Nächster Schritt',
       example: 'Beispielzahlen aus dem Demo-Hotel',
@@ -72,7 +72,7 @@ const de: Dict = {
     },
     tour: {
       title: 'Drei Stellen, an denen Sie Geld verlieren.',
-      text: 'Tyll prüft alle vier jede Nacht und fasst das Ergebnis um 7 Uhr in einem Bericht zusammen.',
+      text: 'Ein System, gebaut um Ihren Einkauf. Am Morgen ist die Bestellung geschrieben und der Rest geprüft.',
       scene: 'Ein Grandhotel, zunächst nur eine Zeichnung, umgeben von losen Rechnungen, einem unordentlichen Lager und zu viel Ware vor der Tür. Tyll löst ein Problem nach dem anderen, jeder Teil des Gebäudes wird fertig, und das vollendete Hotel öffnet am Abend mit ankommenden und abreisenden Gästen.',
       play: 'Abspielen',
       pause: 'Pause',
@@ -167,24 +167,24 @@ const de: Dict = {
   },
   // The dark band under the hero (9 Nov 2026): one list every morning, in three steps
   // The homepage's short version of How it works (9 Nov 2026), in place of Getting set up
-  teaser: { steps: ['Gespräch buchen', 'Kostenloser Einkaufsbericht', 'Wir lesen Ihre Kasse', 'Ihr Morgenbericht'], link: 'So funktioniert’s →' },
+  teaser: { steps: ['Gespräch buchen', 'Kostenloser Einkaufsbericht', 'Wir lesen Umsätze und Rechnungen', 'Ihr Morgenbericht'], link: 'So funktioniert’s →' },
   // The How it works page (9 Nov 2026)
   howPage: {
-    story: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen: 45 bis 60 Minuten pro Nacht, Summen vergleichen. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll. Heute läuft Tyll in Cafés in Berlin, als Nächstes kommen Hotels.' },
+    story: { title: 'Woher Tyll kommt', text: 'Unser CEO hat sechs Monate lang in einem Luxushotel in Zürich jede Nacht von Hand abgeschlossen: 45 bis 60 Minuten pro Nacht, Summen vergleichen. Was verloren geht, zeigt sich nie in einer Summe. Daraus wurde Tyll. Heute läuft Tyll in Piloten in Berlin, als Nächstes kommen Hotels.' },
     eyebrow: 'So funktioniert’s',
-    title: 'Vier Schritte. Danach sehen Sie jeden Morgen, was Sie verloren haben.',
+    title: 'Vier Schritte. Danach ist Ihre Bestellung jeden Morgen bereit.',
     // The page's own heading (round 5); `title` stays the homepage teaser's heading
     h1: 'Vom ersten Gespräch zum ersten Morgenbericht.',
-    sub: 'Nur lesend. Nichts zu installieren. Nichts zu ersetzen.',
+    sub: 'Nichts zu installieren. Nichts zu ersetzen. Bestellungen nur innerhalb Ihrer Grenzen.',
     // When each step happens, under its name at the top of How it works (28 Nov 2026)
     when: <[string, string, string, string]>['15 Minuten', 'Innerhalb von 48 Stunden', 'Nur lesend, jede Nacht', 'Jeden Morgen um 7 Uhr'],
     // The phone at the top: the morning brief arriving by email at 07:00 (Tyll has no phone app; the brief is an email)
     phone: { day: 'Dienstag', app: 'E-Mail', from: 'Tyll', things: '3 Dinge für heute', example: 'Beispiel aus dem Demo-Hotel' },
-    steps: <[string, string][]>[['Ein 15-Minuten-Gespräch buchen', 'Wir schauen uns gemeinsam Ihre Outlets an und prüfen, ob Tyll passt.'], ['Kostenloser Einkaufsbericht', 'Senden Sie einen Monat Kassenumsätze, Sie erhalten den Bericht innerhalb von 48 Stunden.'], ['Wir lesen Ihre Kasse', 'Tyll liest die Umsätze der letzten Nacht aus dem System, das Sie schon nutzen.'], ['Ihr Morgenbericht', 'Jeden Morgen um 7 Uhr per E-Mail an die Führungskräfte, die ihn wählen. 30 Tage kostenlos.']],
+    steps: <[string, string][]>[['Ein 15-Minuten-Gespräch buchen', 'Wir schauen uns gemeinsam Ihre Outlets an und prüfen, ob Tyll passt.'], ['Kostenloser Einkaufsbericht', 'Senden Sie einen Monat Kassenumsätze, Sie erhalten den Bericht innerhalb von 48 Stunden.'], ['Wir lesen Umsätze und Rechnungen', 'Tyll liest die Umsätze der letzten Nacht aus dem System, das Sie schon nutzen.'], ['Ihr Morgenbericht', 'Um 7 Uhr per E-Mail an jede Führungskraft, die Sie wählen. 30 Tage kostenlos.']],
     // the morning brief as three points under its one line (28 Nov 2026)
-    briefList: ['Der Verlust von gestern, nach Abfall, Bruch und nicht berechneten Getränken', 'Umsatz, Gäste und offene markierte Rechnungen', 'Die drei Dinge für heute und die letzten 30 Tage, verloren gegen gespart'],
+    briefList: ['Die Bestellung für heute, über Nacht geschrieben und bereit zur Freigabe', 'Was ausgeht und was zuerst abläuft', 'Die drei Dinge für heute und die letzten 30 Tage, verloren gegen gespart'],
     // the words on the step pictures: the calendar, the report, the inbox (28 Nov 2026)
-    shot: { booked: 'Gebucht', video: 'Videoanruf', period: 'Ein Monat Kassenumsätze', order: 'Was Sie bestellen sollten', missing: 'Wo Ware verschwindet', water: 'Stilles Wasser: 218 übrig, reicht noch 2 Tage', inbox: 'Posteingang' },
+    shot: { booked: 'Gebucht', video: 'Videoanruf', period: 'Ein Monat Kassenumsätze', order: 'Was Sie bestellen sollten', missing: 'Ablaufendes und Fehlmengen', water: 'Stilles Wasser: 218 übrig, reicht noch 2 Tage', inbox: 'Posteingang' },
     call: { title: 'Tyll Einführung · 15 Min.', day: 'Dienstag', slots: ['09:30', '11:00', '14:30'] },
     readOnly: 'Nur lesend',
     strip: ['Nur lesend', 'Nichts zu ersetzen', 'Keine Gebühr, wenn der Pilot kein echtes Geld findet'],
@@ -199,10 +199,10 @@ const de: Dict = {
     sections: <[string, string][]>[
       ['Jede Rolle sieht, was sie braucht.', 'Vom Eigentümer bis zum Küchenchef sieht jede Rolle nur ihre Hotels, Outlets und Zahlen. Das Controlling sieht die ganze Gruppe.'],
       ['Freigabelimits je Hotel.', 'Jedes Hotel legt seine eigene Freigabekette und Limits fest. Niemand gibt eine Bestellung frei, die er selbst angelegt hat.'],
-      ['Mehrere Hotels, mehrere Länder.', 'Jedes Hotel in seiner Währung und Mehrwertsteuer, nie zusammengerechnet. Die Demo zeigt ein Hotel.'],
+      ['Mehrere Hotels, mehrere Länder.', 'Jedes Hotel behält seine Währung und Mehrwertsteuer, nebeneinander in einer Gruppenansicht.'],
       ['Passt zu den Systemen Ihrer Gruppe.', '{systems} Bestellungen, Wareneingänge und Rechnungen als CSV oder JSON exportieren.'],
       ['Jede Änderung dokumentiert.', 'Jede Anmeldung und jede Änderung wird protokolliert, einsehbar für Eigentümer und Controlling.'],
-      ['Vertrauen.', 'Nur lesend: Tyll ändert nichts in Ihren Systemen. Daten in Europa gehostet, nach der DSGVO.'],
+      ['Nur lesend, in Europa gehostet.', 'Tyll ändert nichts in Ihren Systemen. Daten in Europa gehostet, nach der DSGVO.'],
     ],
   },
   solutionPage: {
@@ -242,7 +242,7 @@ const de: Dict = {
         ['Mehrere Hotels', 'Eine Gruppenansicht, jedes Hotel in seiner Währung.'],
       ],
     },
-    indexTitle: 'Wo verlieren Sie Geld?',
+    indexTitle: 'Von der Bestellung bis zum Teller.',
     step: 'Schritt',
     pause: 'Rundgang anhalten',
     play: 'Rundgang abspielen',
@@ -260,8 +260,8 @@ const de: Dict = {
   },
   book: {
     title: 'Buchen Sie Ihre Demo.',
-    intro: 'Ein Videogespräch von 15 Minuten über Ihre Küche, Ihre Outlets und Ihren Einkauf. Wir zeigen Ihnen Tyll an Ihrer heutigen Arbeitsweise.',
-    next: { title: 'Wie es weitergeht', steps: <[string, string][]>[['Das Gespräch', 'Wir sehen uns Ihre Outlets gemeinsam an und prüfen, ob Tyll passt.'], ['Innerhalb von 48 Stunden', 'Ihr erster Morgenbericht, aus Lesezugriff oder einem Umsatzexport.'], ['30 Tage kostenlos', 'Der Pilot läuft mit Ihren eigenen Daten. Findet er keine Einsparung, zahlen Sie nichts.']] },
+    intro: 'Ein Videogespräch von 15 Minuten. Sie erzählen, wie Sie heute bestellen und den Bestand zählen, und wir zeigen, was Tyll daran ändern würde.',
+    next: { title: 'Wie es weitergeht', steps: <[string, string][]>[['Das Gespräch', 'Wir sehen uns Ihre Outlets gemeinsam an und prüfen, ob Tyll passt.'], ['Innerhalb von 48 Stunden', 'Ihr kostenloser Einkaufsbericht, aus einem Monat Umsätzen.'], ['Danach jeden Morgen', 'Ihr Morgenbericht, kostenlos im Pilot über 30 Tage. Findet er keine Einsparung, zahlen Sie nichts.']] },
     consentTitle: 'Wählen Sie einen Termin in unserem Buchungskalender',
     consentText:
       'Der Kalender wird von Calendly bereitgestellt. Wenn Sie ihn öffnen, verbindet sich Ihr Browser mit Calendly; dabei können Daten in den USA verarbeitet werden, und Calendly nutzt eigene Dienste, etwa für Statistik und Spam-Schutz. Ihre Eingaben gehen direkt an Calendly, um den Termin zu vereinbaren.',
@@ -286,13 +286,13 @@ const de: Dict = {
     more: 'Noch eine Frage?',
     moreText: 'Ein Gespräch von 15 Minuten, unverbindlich. Oder schreiben Sie uns: Wir antworten innerhalb von 24 Stunden.',
     call: 'Gespräch buchen →',
-    final: 'Noch unentschlossen? Sehen Sie es mit Ihren eigenen Zahlen.',
+    final: 'Noch unentschlossen? Fragen Sie uns in einem Gespräch von 15 Minuten.',
     groups: [
       {
         id: 'start',
         title: 'Erste Schritte',
         items: [
-          { id: 'test', q: 'Können wir Tyll in unserem Hotel testen?', a: 'Ja. Wir beginnen mit einem kostenlosen 30-Tage-Piloten mit Ihren eigenen Daten. Findet der Pilot kein echtes Geld, zahlen Sie nichts.', link: 'book' },
+          { id: 'test', q: 'Können wir Tyll zuerst testen?', a: 'Ja. Wir beginnen mit einem kostenlosen 30-Tage-Piloten mit Ihren eigenen Daten. Findet der Pilot kein echtes Geld, zahlen Sie nichts.', link: 'book' },
           { id: 'replace', q: 'Müssen wir unsere Kasse oder Hotelsoftware ersetzen?', a: 'Nein. Tyll arbeitet neben den Systemen, die Sie bereits nutzen. Nichts zu installieren und nichts zu ersetzen.', link: 'how' },
           { id: 'systems', q: 'Mit welchen Systemen arbeiten Sie?', a: '{systems} Sie nutzen etwas anderes? {book:Fragen Sie uns}, wir prüfen Ihr System. Für Pilotpartner ist eine eigene Anbindung an ein hauseigenes System kostenlos.' },
           { id: 'setup', q: 'Wie lange dauert die Einrichtung?', a: 'Ein kurzes Gespräch. Ihr erster Morgenbericht folgt innerhalb von 48 Stunden. Kein Besuch und kein IT-Projekt: Lesezugriff oder ein Umsatzexport genügt.', link: 'how' },
@@ -310,7 +310,7 @@ const de: Dict = {
         id: 'data',
         title: 'Daten und Vertrauen',
         items: [
-          { id: 'readonly', q: 'Kann Tyll etwas in unseren Systemen ändern?', a: 'Nein. Tyll arbeitet nur lesend. Es liest Ihre Umsätze und Rechnungen und ändert, löscht oder bucht niemals etwas.', link: 'book' },
+          { id: 'readonly', q: 'Kann Tyll etwas in unseren Systemen ändern?', a: 'Nein. Tyll arbeitet nur lesend. Es liest Ihre Umsätze und Rechnungen und ändert, löscht oder bucht darin niemals etwas. Lieferanten kontaktiert es nur, wenn Sie das einschalten.', link: 'book' },
           { id: 'storage', q: 'Wo werden unsere Daten gespeichert, und wer kann sie sehen?', a: 'Ihre Daten liegen in Europa und werden nach der DSGVO verarbeitet. Jede Rolle sieht nur ihre eigenen Hotels, Outlets und Zahlen: Eigentümer, Hoteldirektion, Finanzcontrolling, F&B-Direktion, Restaurantleitung, Einkauf, Küchenchef und operative Mitarbeitende; der Lagerist bestätigt Lieferungen. Rezeption, Housekeeping, Concierge, Bell Captain und Eventleitung kommen mit den Modulen Zimmer und Events, die in Entwicklung sind. Ein Küchenchef sieht seine Küche, eine Finanzcontrollerin die ganze Gruppe. Außer Ihrem Team sehen nur die Tyll-Mitarbeitenden, die Ihren Piloten betreuen, Ihre Daten.', link: 'book' },
           { id: 'security', q: 'Wie sind unsere Daten geschützt?', a: 'Tyll liest Ihre Systeme nur und ändert nichts darin. Ihre Daten sind im Ruhezustand und bei der Übertragung verschlüsselt und werden in der EU gehostet, bei AWS über Supabase. Kartennummern und personenbezogene Gästedaten werden nicht gespeichert, und Ihre Daten werden nie verkauft oder weitergegeben.', link: 'book' },
           { id: 'cash', q: 'Prüft Tyll das Bargeld?', a: 'Ja: das am Ende jeder Schicht gezählte Bargeld gegen die Barumsätze der Kasse. Kartenzahlungen gleicht Ihr Zahlungsanbieter ab; der Abgleich der Kasse mit den Abrechnungen der Kartenanbieter und den Kontoauszügen ist ein eigenes Tyll-Produkt.', link: 'book' },
@@ -373,8 +373,8 @@ const de: Dict = {
     howDescription: 'So funktioniert Tyll in vier Schritten: ein kurzes Gespräch, ein kostenloser Einkaufsbericht, Lesezugriff auf Ihre Kasse, dann um 7 Uhr ein Morgenbericht.',
     groupsTitle: 'Bestands- und Verlustkontrolle für Hotelgruppen | Tyll',
     groupsDescription: 'Ein Blick über alle Hotels: Rollen, die nur ihre eigenen Zahlen sehen, Freigabelimits je Hotel, jedes Hotel in seiner Währung, Exporte und ein Prüfprotokoll.',
-    solutionsTitle: 'Software für Bestand, Einkauf und Abgleich im Hotel | Tyll',
-    solutionsDescription: 'Neun Werkzeuge in drei Teilen: Bestand, Haltbarkeit und Abfall; Prognosen, automatische Bestellung und Lieferungen; Inventur, Überschenken und Rechnungen.',
+    solutionsTitle: 'Software für Einkauf, Bestand, Abfall und Abgleich | Tyll',
+    solutionsDescription: 'Vier Teile eines Systems: automatischer Einkauf und Lieferantenprüfung, Bestand ohne Zählen, Ware vor dem Ablauf verbrauchen, jede Rechnung nachts geprüft.',
     bookTitle: 'Kostenloses Gespräch buchen | Tyll',
     bookDescription: 'Buchen Sie ein kurzes, kostenloses Gespräch mit dem Tyll-Team über Ihr Hotel: was Sie einkaufen, was verloren geht und wo Tyll helfen kann. Termin frei wählbar.',
     faqTitle: 'FAQ: So arbeitet Tyll mit Ihren Systemen | Tyll',
@@ -383,9 +383,9 @@ const de: Dict = {
     legalDescription: 'Impressum der Tyll-Website: wer sie betreibt, wie Sie uns erreichen, wer für den Inhalt verantwortlich ist, und die gesetzlichen Pflichtangaben.',
     privacyTitle: 'Datenschutzerklärung | Tyll',
     privacyDescription: 'Wie die Tyll-Website personenbezogene Daten behandelt: was beim Besuch, bei einer Buchung oder einem Formular erfasst wird, welche Cookies es gibt, Ihre Rechte.',
-    homeTitle: 'Tyll | Finden Sie das Geld, das Ihre Küche verlässt',
+    homeTitle: 'Tyll | Einkaufsautomatisierung für Hotels und Restaurants',
     homeDescription:
-      'Geld verlässt die Küche, bevor es jemand bemerkt. Tyll prüft nachts Einkauf, Lieferungen, Bestand und Verkäufe und zeigt, was fehlt und was zu bestellen ist.',
+      'Tyll berechnet jede Nacht Ihren Bestand, zeigt, was bald abläuft, und schreibt die Bestellung für morgen. Für Hotels und Restaurants, um 06:00 versandbereit.',
   },
 };
 

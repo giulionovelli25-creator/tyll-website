@@ -6,6 +6,7 @@ import sharp from 'sharp';
 import { test, expect, type Page } from '@playwright/test';
 import { pages, locales, solutionKeys, featureHref, type Locale, type PageKey } from '../src/i18n/routes';
 import { dict } from '../src/i18n';
+import { closeLines } from '../src/content/home-page';
 import type { Solution } from '../src/content/solutions';
 import type { SustainabilityCopy } from '../src/content/sustainability';
 
@@ -286,34 +287,6 @@ for (const lang of locales)
 
 // ── 4. The homepage: back to its round 4 version at the owner's request (25 Nov 2026); see tests/site.spec.ts ──
 
-// 29 Nov 2026 (the owner: not hotels only, cafés and fast food too): the first screen is a restaurant kitchen at night,
-// who Tyll is for above the headline, and a headline that names no hotel; the upright crop on tall screens
-for (const lang of locales)
-  test(`homepage hero: the kitchen at night, for all of hospitality (${lang})`, async ({ page }, info) => {
-    await page.goto(pages.home[lang]);
-    const d = dict[lang];
-    const hero = page.locator('[data-hero]');
-    // the label, the headline, its line, Book a demo, the way down and the free pilot (29 Nov 2026, the homepage brief)
-    expect(d.hero.title).not.toMatch(/hotel|Hotel|فندق/);
-    await expect(hero.locator('.hero__label')).toHaveText(d.hero.for);
-    await expect(hero.locator('h1')).toHaveText(d.hero.title);
-    await expect(hero.locator('a')).toHaveCount(2);
-    await expect(hero.locator('.hero__how')).toHaveAttribute('href', '#leaks');
-    await expect(hero.locator('.hero__offer')).toHaveText(d.home.tour.offer);
-    const img = hero.locator('.hero__photo img');
-    // the first image the page needs: loaded at once, at high priority
-    await expect(img).toHaveAttribute('fetchpriority', 'high');
-    await expect(img).toHaveAttribute('loading', 'eager');
-    await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-    const src = await img.evaluate((i: HTMLImageElement) => i.currentSrc);
-    expect(src).toMatch(width(info) / height(info) < 0.9 ? /kitchen-portrait/ : /kitchen-(1280|1920)/);
-    expect(await img.getAttribute('alt')).toBe('');
-    // the headline holds two sentences, each on its own line, inside the screen
-    const box = (await hero.locator('h1').boundingBox())!;
-    expect(box.x).toBeGreaterThanOrEqual(0);
-    expect(box.x + box.width).toBeLessThanOrEqual(width(info));
-  });
-
 // ── 6. Every "Try this in the demo →" opens the right story, in this language, in a new tab ──
 for (const lang of locales)
   test(`Try this in the demo links (${lang})`, async ({ page }, info) => {
@@ -404,10 +377,9 @@ for (const lang of locales)
       const text = (await page.locator('[data-about]').innerText()).toLowerCase();
       expect(text).not.toMatch(/live in hotels|%|tonnes|tonnen|tonnellate|طن/);
       expect(text).not.toMatch(/[—–]|\s-\s/);
-      // 29 Nov 2026 (the owner): live in cafés in Berlin, hotels next; no pilot is said to run in Zürich or in hotels
+      // no pilot is said to run in Zürich or in hotels; 4 Dec 2026 (the owner): no cafés anywhere, the market is hotels and restaurants
       expect(text).not.toMatch(/pilot running|pilot läuft|pilota in corso|التجربة جارية|berlin and zürich|berlin und zürich|berlino e zurigo|برلين وزيورخ/);
-      const cafes = { en: 'cafés in berlin', de: 'cafés in berlin', it: 'caffetterie a berlino', ar: 'مقاهٍ في برلين' }[lang];
-      expect(text).toContain(cafes);
+      expect(text).not.toMatch(/café|caffè|caffetter|مقاه|مقهى/);
       // every link and button at least 44 px tall
       const short = await page.locator('[data-about] a, [data-about] button').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent));
       expect(short).toEqual([]);
@@ -650,17 +622,15 @@ for (const lang of locales)
 // teal) were replaced by the solution template's in tests/site.spec.ts.
 
 for (const lang of locales)
-  test(`closing band: own numbers, the free pilot, Book a demo and the live demo (${lang})`, async ({ page }) => {
-    const d = dict[lang];
-    // the solution pages have the template's own close since 29 Nov 2026 (tests/site.spec.ts); the Solutions page keeps this band
+  test(`closing band: the page's own line, Book a demo and the live demo (${lang})`, async ({ page }) => {
+    // the solution pages have the template's own close since 29 Nov 2026 (tests/site.spec.ts); the Solutions page keeps this
+    // band, since 1 Dec 2026 with its own closing line and no repeated pilot line or ticks
     for (const p of [pages.solutions[lang]]) {
       await page.goto(p);
       const band = page.locator('.cb');
-      await expect(band.locator('.cb__title')).toHaveText(d.home.invite.title);
-      await expect(band.locator('.cb__offer')).toHaveText(d.home.tour.offer);
-      await expect(band.locator('.cb__ticks li')).toHaveCount(2);
+      await expect(band.locator('.cb__title')).toHaveText(closeLines.solutions[lang]);
+      await expect(band.locator('.cb__offer, .cb__ticks')).toHaveCount(0);
       await expect(band.locator('.cb__book')).toHaveAttribute('href', pages.book[lang]);
       await expect(band.locator('.cb__demo')).toHaveAttribute('target', '_blank');
-      expect(d.home.invite.title).not.toMatch(/hotel|Hotel|فندق/);
     }
   });

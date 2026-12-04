@@ -35,11 +35,11 @@ const it: Dict = {
     comingSoon: 'In arrivo',
   },
   hero: {
-    title: 'Il denaro esce dalla cucina prima che qualcuno se ne accorga.',
+    title: 'Ordina esattamente ciò che serve. Usalo prima che scada.',
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
-    for: 'Scorte e acquisti per hotel e ristoranti',
-    sub: 'Ogni notte Tyll controlla cosa hai comprato, immagazzinato e venduto, e ti dice cosa manca.',
+    for: 'Per hotel e ristoranti',
+    sub: 'Tyll automatizza gli acquisti per hotel e ristoranti: scorte calcolate ogni notte, prodotti in scadenza segnalati, l’ordine di domani pronto.',
     how: 'Scopri come funziona',
     try: 'Prova la demo →',
     watch: 'Guardalo all’opera →',
@@ -50,20 +50,20 @@ const it: Dict = {
     play: 'Riproduci il video di sfondo',
     // The flagged receipt lines' labels and the example morning card (fictional data, as the footer says)
     flags: ['Rimosso, senza motivo', 'Versato, non fatturato', 'Non sul conto camera', 'Fatturato due volte', 'Nessuna bolla'],
-    card: { title: 'Brief del mattino · Grand Hotel Lumière', lost: 'Perso ieri', total: '52 €', split: '38 € sprechi, 0 € rotture, 14 € bevande non fatturate', yesterday: ['Ricavi 7.342 € da 205 ospiti', '13 conti segnalati ancora aperti, 1.237 € a rischio'], todo: 'Tre cose da fare oggi', rows: <[string, string, string][]>[['Carne macinata di wagyu insufficiente prima del pranzo di domani', 'Mercado, a rischio', '159 €'], ['Coca-Cola, 375 lattine non giustificate', 'Controllo a 30 giorni, una stima', '506 €'], ['Controlla la mescita al Bar Azulejo, venerdì turno serale', 'Bar Azulejo, non fatturato', '333 €']], month: 'Ultimi 30 giorni: 11.228 € persi, 4.634 € risparmiati, il 41,3% della perdita', cta: 'Apri il brief del mattino →' },
+    card: { title: 'Brief del mattino · Grand Hotel Lumière', lost: 'Perso negli ultimi 30 giorni', total: '11.228 €', split: 'Di cui 4.634 € già risparmiati (41%)', yesterday: ['1.565 € ordinati alle 06:00, entro i tuoi limiti', 'L’ordine di oggi è pronto, 1.203 € da approvare'], todo: 'Tre cose da fare oggi', rows: <[string, string, string][]>[['La carne macinata di wagyu finisce prima del pranzo di domani', 'Mercado. È nell’ordine di oggi.', '159 €'], ['Panini brioche scaduti prima dell’uso', 'Ordinane meno. Altri 5 da usare entro domani.', '71 €'], ['Filetto di salmone: 10 fatturati, 9 consegnati', 'Nota di credito chiesta al fornitore', '35 €']], month: 'Ieri: 52 € persi, di cui 38 € di sprechi e 14 € di bevande non battute.', cta: 'Apri il brief del mattino →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
     pilot: { more: 'Perché lo spreco alimentare conta →' },
     founder: { title: 'Da dove nasce Tyll', text: 'Il nostro CEO ha chiuso la notte a mano per sei mesi in un hotel di lusso a Zurigo, da 45 a 60 minuti ogni notte. Ciò che si perde non si vede mai in un totale. Così è nato Tyll.', link: 'Leggi tutta la storia →' },
-    investors: { title: 'Richieste degli investitori', text: 'Stiamo costruendo Tyll a Berlino, dove è attivo in caffetterie, e parliamo con gruppi alberghieri. Se investi in software per l’ospitalità o contro lo spreco alimentare, ci farebbe piacere sentirti.', name: 'Nome', email: 'Email', firm: 'Società o fondo', message: 'Messaggio', required: 'obbligatorio', send: 'Invia richiesta', sending: 'Invio…', thanks: 'Grazie. Ti rispondiamo entro due giorni lavorativi.', errName: 'Inserisci il tuo nome.', errEmail: 'Inserisci il tuo indirizzo email.', errEmailBad: 'Inserisci un indirizzo email valido, ad esempio nome@fondo.com.', failed: 'Invio non riuscito. Riprova o scrivici a', subject: 'Richiesta di un investitore' },
+    investors: { title: 'Richieste degli investitori', text: 'Stiamo costruendo Tyll a Berlino, dove sono attivi i nostri progetti pilota, e parliamo con gruppi alberghieri. Se investi in software per l’ospitalità o contro lo spreco alimentare, ci farebbe piacere sentirti.', name: 'Nome', email: 'Email', firm: 'Società o fondo', message: 'Messaggio', required: 'obbligatorio', send: 'Invia richiesta', sending: 'Invio…', thanks: 'Grazie. Ti rispondiamo entro due giorni lavorativi.', errName: 'Inserisci il tuo nome.', errEmail: 'Inserisci il tuo indirizzo email.', errEmailBad: 'Inserisci un indirizzo email valido, ad esempio nome@fondo.com.', failed: 'Invio non riuscito. Riprova o scrivici a', subject: 'Richiesta di un investitore' },
     reel: {
       // Il film dell'hotel come video, una scheda Tyll per scena con le cifre della demo (28 Nov 2026)
       cards: [
         { title: 'Brief del mattino · 07:00', figure: '11.228 €', unit: 'persi negli ultimi 30 giorni', note: 'Ieri: 52 €. Risparmiati finora: 4.634 €.', next: 'Tre cose da fare oggi' },
-        { title: 'Livelli di scorta', figure: '159 €', unit: 'a rischio prima del pranzo di domani', note: 'Carne macinata di wagyu insufficiente al Mercado', next: 'Ordina oggi' },
-        { title: 'Transazioni segnalate', figure: '506 €', unit: 'non giustificati', note: 'Coca-Cola: 375 lattine in 30 giorni, una stima', next: 'Assegnala al bar manager' },
-        { title: 'Ordine automatico', figure: '06:00', unit: 'ordine di oggi, inviato da solo', note: '36 articoli, calcolati dal consumo reale', next: 'Niente da approvare: entro i tuoi limiti' },
+        { title: 'Acquisti', figure: '06:00', unit: 'ordine di oggi, inviato da solo', note: '36 articoli, calcolati dal consumo reale', next: 'Niente da approvare: entro i tuoi limiti' },
+        { title: 'Scorte', figure: '159 €', unit: 'a rischio prima del pranzo di domani', note: 'Carne macinata di wagyu insufficiente al Mercado', next: 'Ordina oggi' },
+        { title: 'Sprechi', figure: '71 €', unit: 'scaduti prima dell’uso', note: 'Panini brioche: altri 5 da usare entro domani', next: 'Ordinane meno' },
       ],
       nextLabel: 'Prossimo passo',
       example: 'Cifre di esempio dall’hotel demo',
@@ -73,7 +73,7 @@ const it: Dict = {
     },
     tour: {
       title: 'Tre punti in cui perdi denaro.',
-      text: 'Tyll controlla tutti e quattro ogni notte e alle 7 ti manda tutto in un solo brief.',
+      text: 'Un solo sistema, costruito intorno a ciò che compri. Al mattino l’ordine è pronto e il resto è controllato.',
       scene: 'Un grand hotel, all’inizio solo un disegno circondato da fatture sparse, un magazzino in disordine e troppa merce fuori. Tyll risolve un problema dopo l’altro, ogni parte dell’edificio viene completata e l’hotel finito apre la sera con ospiti che arrivano e partono.',
       play: 'Riproduci',
       pause: 'Pausa',
@@ -168,24 +168,24 @@ const it: Dict = {
   },
   // The dark band under the hero (9 Nov 2026): one list every morning, in three steps
   // The homepage's short version of How it works (9 Nov 2026), in place of Getting set up
-  teaser: { steps: ['Prenota una chiamata', 'Report acquisti gratuito', 'Leggiamo il tuo POS', 'Il tuo brief del mattino'], link: 'Scopri come funziona →' },
+  teaser: { steps: ['Prenota una chiamata', 'Report acquisti gratuito', 'Leggiamo vendite e fatture', 'Il tuo brief del mattino'], link: 'Scopri come funziona →' },
   // The How it works page (9 Nov 2026)
   howPage: {
-    story: { title: 'Da dove nasce Tyll', text: 'Il nostro CEO ha chiuso la notte a mano per sei mesi in un hotel di lusso a Zurigo: da 45 a 60 minuti ogni notte, a confrontare i totali. Ciò che si perde non si vede mai in un totale. Così è nato Tyll. Oggi Tyll è attivo in caffetterie a Berlino, e i prossimi saranno gli hotel.' },
+    story: { title: 'Da dove nasce Tyll', text: 'Il nostro CEO ha chiuso la notte a mano per sei mesi in un hotel di lusso a Zurigo: da 45 a 60 minuti ogni notte, a confrontare i totali. Ciò che si perde non si vede mai in un totale. Così è nato Tyll. Oggi Tyll è attivo in progetti pilota a Berlino, e i prossimi saranno gli hotel.' },
     eyebrow: 'Come funziona',
-    title: 'Quattro passi. Poi ogni mattina vedi cosa hai perso.',
+    title: 'Quattro passi. Poi ogni mattina il tuo ordine è pronto.',
     // The page's own heading (round 5); `title` stays the homepage teaser's heading
     h1: 'Da una chiamata al tuo primo brief del mattino.',
-    sub: 'Sola lettura. Niente da installare. Niente da sostituire.',
+    sub: 'Niente da installare. Niente da sostituire. Gli ordini partono solo entro i tuoi limiti.',
     // When each step happens, under its name at the top of How it works (28 Nov 2026)
     when: <[string, string, string, string]>['15 minuti', 'Entro 48 ore', 'Sola lettura, ogni notte', 'Ogni mattina alle 7'],
     // The phone at the top: the morning brief arriving by email at 07:00 (Tyll has no phone app; the brief is an email)
     phone: { day: 'Martedì', app: 'Email', from: 'Tyll', things: '3 cose da fare oggi', example: 'Esempio dall’hotel demo' },
-    steps: <[string, string][]>[['Prenota una chiamata di 15 minuti', 'Guardiamo insieme i tuoi punti vendita e verifichiamo che Tyll faccia per te.'], ['Report acquisti gratuito', 'Invia un mese di vendite POS, ricevi il report entro 48 ore.'], ['Leggiamo il tuo POS', 'Tyll legge le vendite di ieri sera dal sistema che usi già.'], ['Il tuo brief del mattino', 'Ogni mattina alle 7, via email ai responsabili che lo scelgono. 30 giorni gratis.']],
+    steps: <[string, string][]>[['Prenota una chiamata di 15 minuti', 'Guardiamo insieme i tuoi punti vendita e verifichiamo che Tyll faccia per te.'], ['Report acquisti gratuito', 'Invia un mese di vendite POS, ricevi il report entro 48 ore.'], ['Leggiamo vendite e fatture', 'Tyll legge le vendite di ieri sera dal sistema che usi già.'], ['Il tuo brief del mattino', 'Alle 7, via email, a ogni responsabile che scegli. 30 giorni gratis.']],
     // the morning brief as three points under its one line (28 Nov 2026)
-    briefList: ['La perdita di ieri, divisa tra sprechi, rotture e bevande non fatturate', 'Ricavi, ospiti e conti segnalati ancora aperti', 'Le tre cose da fare oggi e gli ultimi 30 giorni, perso contro risparmiato'],
+    briefList: ['L’ordine di oggi, preparato di notte e pronto da approvare', 'Cosa finisce e cosa scade per primo', 'Le tre cose da fare oggi e gli ultimi 30 giorni, perso contro risparmiato'],
     // the words on the step pictures: the calendar, the report, the inbox (28 Nov 2026)
-    shot: { booked: 'Prenotato', video: 'Videochiamata', period: 'Un mese di vendite POS', order: 'Cosa ordinare', missing: 'Dove sparisce la merce', water: 'Acqua naturale: 218 rimaste, finisce tra 2 giorni', inbox: 'Posta in arrivo' },
+    shot: { booked: 'Prenotato', video: 'Videochiamata', period: 'Un mese di vendite POS', order: 'Cosa ordinare', missing: 'In scadenza e consegne incomplete', water: 'Acqua naturale: 218 rimaste, finisce tra 2 giorni', inbox: 'Posta in arrivo' },
     call: { title: 'Introduzione a Tyll · 15 min', day: 'Martedì', slots: ['09:30', '11:00', '14:30'] },
     readOnly: 'Sola lettura',
     strip: ['Sola lettura', 'Niente da sostituire', 'Nessun costo se il pilota non trova soldi veri'],
@@ -200,10 +200,10 @@ const it: Dict = {
     sections: <[string, string][]>[
       ['Ogni ruolo vede ciò che gli serve.', 'Dal proprietario allo chef, ogni ruolo vede solo i propri hotel, punti vendita e numeri. La finanza vede tutto il gruppo.'],
       ['Limiti di approvazione per hotel.', 'Ogni hotel imposta la sua catena di approvazione e i suoi limiti. Nessuno approva un ordine che ha creato.'],
-      ['Più hotel, più paesi.', 'Ogni hotel nella sua valuta e IVA, mai sommati tra loro. La demo mostra un solo hotel.'],
+      ['Più hotel, più paesi.', 'Ogni hotel mantiene la sua valuta e IVA, uno accanto all’altro in una vista di gruppo.'],
       ['Si adatta ai sistemi del tuo gruppo.', '{systems} Ordini, entrate merci e fatture si esportano in CSV o JSON.'],
       ['Ogni modifica registrata.', 'Ogni accesso e ogni modifica vengono registrati, visibili a proprietari e finanza.'],
-      ['Fiducia.', 'Sola lettura: Tyll non cambia nulla nei tuoi sistemi. Dati ospitati in Europa secondo il GDPR.'],
+      ['Sola lettura, ospitato in Europa.', 'Tyll non cambia nulla nei tuoi sistemi. Dati ospitati in Europa secondo il GDPR.'],
     ],
   },
   solutionPage: {
@@ -243,7 +243,7 @@ const it: Dict = {
         ['Più hotel', 'Una vista di gruppo, ogni hotel nella sua valuta.'],
       ],
     },
-    indexTitle: 'Dove stai perdendo denaro?',
+    indexTitle: 'Dall’ordine al piatto.',
     step: 'Passo',
     pause: 'Metti in pausa la presentazione',
     play: 'Riproduci la presentazione',
@@ -261,8 +261,8 @@ const it: Dict = {
   },
   book: {
     title: 'Prenota la tua demo.',
-    intro: 'Una videochiamata di 15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Ti mostriamo Tyll sul modo in cui lavori oggi.',
-    next: { title: 'Cosa succede poi', steps: <[string, string][]>[['La chiamata', 'Guardiamo insieme i tuoi punti vendita e verifichiamo che Tyll faccia per te.'], ['Entro 48 ore', 'Il tuo primo brief del mattino, dall’accesso in sola lettura o da un export delle vendite.'], ['30 giorni gratis', 'Il pilota gira sui tuoi dati. Nessun risparmio trovato, niente da pagare.']] },
+    intro: 'Una videochiamata di 15 minuti. Raccontaci come ordini e conti le scorte oggi, e ti mostriamo cosa cambierebbe con Tyll.',
+    next: { title: 'Cosa succede poi', steps: <[string, string][]>[['La chiamata', 'Guardiamo insieme i tuoi punti vendita e verifichiamo che Tyll faccia per te.'], ['Entro 48 ore', 'Il tuo report acquisti gratuito, da un mese di vendite.'], ['Poi ogni mattina', 'Il tuo brief del mattino, gratis per i 30 giorni del pilota. Nessun risparmio trovato, niente da pagare.']] },
     consentTitle: 'Scegli un orario nel nostro calendario',
     consentText:
       'Il calendario è fornito da Calendly. Quando lo apri, il tuo browser si collega a Calendly, che può trattare i tuoi dati negli Stati Uniti e utilizza servizi propri, ad esempio per statistiche e protezione dallo spam. I dati che inserisci vanno direttamente a Calendly per organizzare la chiamata.',
@@ -287,13 +287,13 @@ const it: Dict = {
     more: 'Hai un’altra domanda?',
     moreText: 'Una chiamata di 15 minuti, senza impegno. Oppure scrivici: rispondiamo entro 24 ore.',
     call: 'Prenota una chiamata →',
-    final: 'Ancora in dubbio? Guardalo sui tuoi numeri.',
+    final: 'Ancora in dubbio? Chiedicelo in una chiamata di 15 minuti.',
     groups: [
       {
         id: 'start',
         title: 'Per iniziare',
         items: [
-          { id: 'test', q: 'Possiamo provare Tyll nel nostro hotel?', a: 'Sì. Iniziamo con un pilota gratuito di 30 giorni sui tuoi dati. Se il pilota non trova soldi veri, non paghi nulla.', link: 'book' },
+          { id: 'test', q: 'Possiamo provare Tyll prima?', a: 'Sì. Iniziamo con un pilota gratuito di 30 giorni sui tuoi dati. Se il pilota non trova soldi veri, non paghi nulla.', link: 'book' },
           { id: 'replace', q: 'Dobbiamo sostituire il nostro POS o il software dell’hotel?', a: 'No. Tyll lavora accanto ai sistemi che usi già. Niente da installare e niente da sostituire.', link: 'how' },
           { id: 'systems', q: 'Con quali sistemi lavorate?', a: '{systems} Usi altro? {book:Chiedicelo} e verifichiamo il tuo sistema. Per i partner del pilota, una connessione dedicata a un sistema interno è gratuita.' },
           { id: 'setup', q: 'Quanto tempo richiede l’avvio?', a: 'Una breve chiamata. Il tuo primo brief del mattino arriva entro 48 ore. Nessuna visita e nessun progetto IT: basta l’accesso in sola lettura o un export delle vendite.', link: 'how' },
@@ -311,7 +311,7 @@ const it: Dict = {
         id: 'data',
         title: 'Dati e fiducia',
         items: [
-          { id: 'readonly', q: 'Tyll può modificare qualcosa nei nostri sistemi?', a: 'No. Tyll è in sola lettura. Legge vendite e fatture e non modifica, cancella o registra mai nulla.', link: 'book' },
+          { id: 'readonly', q: 'Tyll può modificare qualcosa nei nostri sistemi?', a: 'No. Tyll è in sola lettura. Legge vendite e fatture e non vi modifica, cancella o registra mai nulla. Contatta i fornitori solo se lo attivi.', link: 'book' },
           { id: 'storage', q: 'Dove sono conservati i nostri dati e chi può vederli?', a: 'I tuoi dati sono ospitati in Europa e trattati secondo il GDPR. Ogni ruolo vede solo i propri hotel, punti vendita e numeri: proprietario, direttore generale, controller finanziario, direttore F&B, responsabile di ristorante, acquisti, capo chef e personale operativo; il magazziniere conferma le consegne. Front office, housekeeping, concierge, bell captain e responsabile eventi arrivano con i moduli Camere ed Eventi, in sviluppo. Un capo chef vede la sua cucina, un controller finanziario l’intero gruppo. Oltre al tuo team, solo il personale Tyll che segue il tuo pilota può vedere i tuoi dati.', link: 'book' },
           { id: 'security', q: 'Come sono protetti i nostri dati?', a: 'Tyll legge i tuoi sistemi in sola lettura e non modifica nulla. I tuoi dati sono cifrati sia archiviati sia in transito e ospitati nell’UE, su AWS tramite Supabase. Non vengono conservati numeri di carta né dati personali degli ospiti, e i tuoi dati non vengono mai venduti o condivisi.', link: 'book' },
           { id: 'cash', q: 'Tyll controlla i contanti?', a: 'Sì: i contanti contati a fine turno contro le vendite in contanti della cassa. I pagamenti con carta li riconcilia il tuo fornitore di pagamenti; il confronto della cassa con gli estratti dei circuiti delle carte e delle banche è un prodotto Tyll separato.', link: 'book' },
@@ -374,8 +374,8 @@ const it: Dict = {
     howDescription: 'Come funziona Tyll in quattro passi: una breve chiamata, un report d’acquisto gratuito, accesso in sola lettura alla cassa, poi ogni mattina alle 7 un brief.',
     groupsTitle: 'Controllo di scorte e perdite per gruppi alberghieri | Tyll',
     groupsDescription: 'Una vista su ogni hotel: ruoli che vedono solo i propri numeri, limiti di approvazione per hotel, ogni hotel nella sua valuta ed esportazioni.',
-    solutionsTitle: 'Software per scorte, acquisti e riconciliazione in hotel | Tyll',
-    solutionsDescription: 'Nove strumenti in tre parti: scorte, scadenze e sprechi; previsioni, ordini automatici e consegne; inventari, versamento eccessivo e transazioni segnalate.',
+    solutionsTitle: 'Software per acquisti, scorte, sprechi e riconciliazione | Tyll',
+    solutionsDescription: 'Quattro parti di un sistema: acquisti automatici e controllo dei fornitori, scorte senza contare, cibo usato prima che scada, ogni conto controllato di notte.',
     bookTitle: 'Prenota una demo | Tyll',
     bookDescription: 'Prenota una breve chiamata gratuita con il team Tyll sul tuo hotel: cosa compri, cosa perdi e dove Tyll può aiutarti. Scegli tu l’orario che ti è più comodo.',
     faqTitle: 'Domande frequenti | Tyll',
@@ -384,9 +384,9 @@ const it: Dict = {
     legalDescription: 'Note legali del sito di Tyll: chi lo gestisce, come contattarci, chi è responsabile dei contenuti e le informazioni legali richieste per un sito web tedesco.',
     privacyTitle: 'Informativa sulla privacy | Tyll',
     privacyDescription: 'Come il sito di Tyll tratta i dati personali: cosa viene raccolto quando visiti, prenoti una chiamata o invii un modulo, i cookie e i tuoi diritti.',
-    homeTitle: 'Tyll | Trova il denaro che esce dalla tua cucina',
+    homeTitle: 'Tyll | Acquisti automatici per hotel e ristoranti',
     homeDescription:
-      'Il denaro esce dalla cucina prima che qualcuno se ne accorga. Tyll controlla ogni notte ordini, consegne, scorte e vendite e mostra cosa manca e cosa ordinare.',
+      'Tyll calcola ogni notte le scorte, segnala il cibo in scadenza e prepara l’ordine di domani per hotel e ristoranti. Lo approvi, o parte da solo alle 06:00.',
   },
 };
 

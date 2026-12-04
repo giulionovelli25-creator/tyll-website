@@ -1,9 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Hero from './Hero.astro';
-import Leaks from './Leaks.astro';
-import NightlyBand from './NightlyBand.astro';
-import BookDemo from './BookDemo.astro';
+import Home2 from './Home2.astro';
 import { site } from '../../config/site';
 import { t, type Locale } from '../../i18n';
 
@@ -45,7 +42,7 @@ const schema = {
 };
 ---
 
-<Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription} overHero>
+<Base lang={lang} page="home" title={d.meta.homeTitle} description={d.meta.homeDescription}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <!-- 29 Nov 2026, the owner's brief "Rebuild the tyll.ai homepage": the kitchen at night with the headline, four
        chapters (01 Stock and 02 Purchasing on light grounds, 02 mirrored; 03 Waste full bleed and dark with the sourced
@@ -64,8 +61,7 @@ const schema = {
   <!-- 1 Dec 2026, last (the owner: "i like the original tyll.ai one more ... put it back"): the homepage as live on
        tyll.ai (the four places, the morning brief with the systems strip), ending on the new "Book a personalised demo."
        section without the founders' faces; the founders' block is off the page. The approved hero stays. -->
-  <Hero lang={lang} />
-  <Leaks lang={lang} />
-  <NightlyBand lang={lang} />
-  <BookDemo lang={lang} />
+  <!-- 2 Dec 2026: rebuilt from the owner's approved draft (Aman and Rosewood restraint with Nory and Supy's clarity);
+       Home2.astro holds every section; the earlier ones (Hero, Leaks, NightlyBand, BookDemo) stay in the project, unused. -->
+  <Home2 lang={lang} />
 </Base>

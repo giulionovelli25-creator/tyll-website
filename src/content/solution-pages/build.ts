@@ -110,7 +110,12 @@ export function buildSolutionPage(key: SolutionKey, lang: Locale): SolutionPageP
     },
     howSteps: src.howSteps.map((x) => x[lang]),
     comparisonRows,
-    example: { figure: s.detail.figure[lang], label: s.detail.label[lang], rows: s.detail.rows.map((r) => ({ k: r.k[lang], v: r.v[lang] })) },
+    // (2 Dec 2026, an independent review: the Waste page led with "€71 of brioche buns" while the same page has €1,608 a
+    // week) the Waste page's card shows the waste the week logged, from its Waste and breakage feature
+    example: (() => {
+      const dx = key === 'expiry' ? solutions.waste.detail : s.detail;
+      return { figure: dx.figure[lang], label: dx.label[lang], rows: dx.rows.map((r) => ({ k: r.k[lang], v: r.v[lang] })) };
+    })(),
     features,
     allFeatures,
     allPoints,

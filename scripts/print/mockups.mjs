@@ -8,7 +8,7 @@
 import { readFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import puppeteer from 'puppeteer-core';
-import { ROOT } from './lib.mjs';
+import { ROOT, fontsCss } from './lib.mjs';
 
 const OUT = join(ROOT, 'print', 'mockups');
 mkdirSync(OUT, { recursive: true });
@@ -50,7 +50,8 @@ const measure = (x, y0, y1, label, side = 'left') => `
 const roomCss = `
 *{box-sizing:border-box}
 html,body{margin:0}
-body{font-family:'Source Sans 3',system-ui,sans-serif}
+${fontsCss()}
+body{font-family:'Inter Tight',system-ui,sans-serif}
 .room{position:relative;overflow:hidden;background:linear-gradient(180deg,#f6f7f9 0%,#eceef1 70%,#e3e6ea 100%)}
 .floor{position:absolute;left:0;right:0;bottom:0;top:${mm(FLOOR - 4)};background:linear-gradient(180deg,#c3c7cd 0%,#d2d5da 18%,#dcdfe3 100%)}
 .floor:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:#b3b8bf}
@@ -106,7 +107,8 @@ const FOLD = 38; // degrees each side panel is turned
 const lit = (deg) => `linear-gradient(${deg}deg,rgba(0,0,0,.2),rgba(0,0,0,0) 70%)`;
 const folded = `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0}
-body{font-family:'Source Sans 3',system-ui,sans-serif}
+${fontsCss()}
+body{font-family:'Inter Tight',system-ui,sans-serif}
 .desk{position:relative;width:2400px;height:1240px;overflow:hidden;background:linear-gradient(180deg,#f5f6f8 0%,#eceef1 62%,#dfe2e6 62%,#e9ebee 100%);perspective:3200px;perspective-origin:50% 22%}
 .obj{position:absolute;bottom:300px;display:flex;transform-style:preserve-3d}
 .p{position:relative;flex:none;transform-style:preserve-3d;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
@@ -149,7 +151,8 @@ const farSizes = [
 ];
 const far = `<!doctype html><meta charset="utf-8"><style>
 html,body{margin:0}
-body{font-family:'Source Sans 3',system-ui,sans-serif}
+${fontsCss()}
+body{font-family:'Inter Tight',system-ui,sans-serif}
 .hall{width:1500px;height:980px;display:flex;align-items:flex-end;justify-content:center;gap:150px;background:linear-gradient(180deg,#f6f7f9,#e6e8ec);padding-bottom:120px;box-sizing:border-box;position:relative}
 .b{display:flex;flex-direction:column;align-items:center}
 .b img{display:block;box-shadow:0 8px 22px rgba(20,24,32,.22)}

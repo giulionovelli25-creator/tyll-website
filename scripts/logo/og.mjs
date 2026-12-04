@@ -24,10 +24,10 @@ const page = (lang) => `<!doctype html><html lang="${lang}" dir="${lang === 'ar'
 body{width:1200px;height:630px;position:relative;overflow:hidden;background:#0e1219 url(${photo}) center 52%/cover;color:#fff}
 body::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,18,.62) 0%,rgba(9,12,18,.5) 38%,rgba(9,12,18,.82) 100%)}
 .logo{position:absolute;top:52px;inset-inline-start:64px;height:52px}
-h1{position:absolute;inset-inline:64px;bottom:96px;font:300 ${SIZE[lang]}px/1.12 'Newsreader',serif;text-wrap:balance}
+h1{position:absolute;inset-inline:64px;bottom:96px;font:400 ${SIZE[lang]}px/1.12 'Newsreader',serif;text-wrap:balance}
 h1 span{display:block}
 [dir=rtl] h1{font-family:'Naskh',serif;font-weight:400;line-height:1.5;bottom:84px}
-p{position:absolute;inset-inline-start:64px;bottom:44px;font:400 22px/1 'Source Sans 3',sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.78);direction:ltr}
+p{position:absolute;inset-inline-start:64px;bottom:44px;font:400 22px/1 'Inter Tight',sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.78);direction:ltr}
 </style>${logo}<h1>${headline(lang).map((s) => `<span>${s}</span>`).join('')}</h1><p>tyll.ai</p></html>`;
 
 const browser = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true });

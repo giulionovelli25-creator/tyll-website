@@ -27,9 +27,10 @@ interface Props {
 const { lang } = Astro.props;
 const d = t(lang);
 const p = d.howPage;
-// The email's subject, in the morning brief card's own words: "Morning brief: Lost yesterday €52"
+// The email's subject, in the morning brief card's own words; since 1 Dec 2026 its strongest line ("Morning brief: 13 flagged
+// bills still open, €1,237 at risk"), as yesterday's €52 told a hotel the problem was small
 const brief = d.hero.card;
-const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
+const subject = `${brief.title.split(' · ')[0]}: ${brief.yesterday[1]}`;
 ---
 
 <Base lang={lang} page="how" title={d.meta.howTitle} description={d.meta.howDescription} overHero>
@@ -240,7 +241,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     margin: 0;
     color: var(--on-dark);
     font-size: clamp(2.75rem, 1.4rem + 4.6vw, 5.75rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.04;
   }
 
@@ -307,7 +308,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     color: var(--on-dark);
     font-family: var(--font-display);
     font-size: calc(var(--ph) * 0.17);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1;
     letter-spacing: -0.01em;
   }
@@ -463,7 +464,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     color: var(--on-dark);
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.2;
   }
 
@@ -642,7 +643,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(3.75rem, 2.75rem + 3vw, 6rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 0.78;
   }
 
@@ -658,7 +659,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     margin: 0;
     color: var(--ink);
     font-size: clamp(1.875rem, 1.35rem + 1.7vw, 2.875rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.08;
   }
 
@@ -766,7 +767,7 @@ const subject = `${brief.title.split(' · ')[0]}: ${brief.lost} ${brief.total}`;
     color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.25;
     text-align: center;
   }

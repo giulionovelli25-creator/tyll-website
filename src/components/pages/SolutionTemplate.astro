@@ -19,6 +19,7 @@ import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
 import SolutionIcon from '../SolutionIcon.astro';
 import SolutionFilm from '../SolutionFilm.astro';
+import SolArt from '../art/SolArt.astro';
 import { Picture } from 'astro:assets';
 import { tpl } from '../../content/solution-pages/template';
 import { security } from '../../content/security';
@@ -44,7 +45,6 @@ const everything = tpl.everything[lang].replace('{name}', page.name);
 /** a compound word (use-by) does not break at its hyphen in the large serif lines: it is kept whole in a span */
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nb = (x: string) => esc(x).replace(/(?<!\S)(\S*\p{L}-\p{L}\S*)/gu, (w) => (w.length <= 10 ? `<span class="nowrap">${w}</span>` : w));
-const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
 ---
 
 <Base lang={lang} page={page.key} title={page.meta.title} description={page.meta.description}>
@@ -74,47 +74,29 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
           <span>{d.home.tour.offer}</span>
         </p>
       </div>
-      <div class="sh__film rise" style="--d:0.5s" id="film">
-        <SolutionFilm src={hero.video.src} poster={hero.video.poster} label={hero.video.label} pause={tpl.pause[lang]} play={tpl.play[lang]} />
-        <p class="sh__sim">{tpl.simulated[lang]}</p>
-        <p class="sh__callout">
-          <strong>{hero.callout.figure}</strong>
-          <span>{hero.callout.label}</span>
-        </p>
-      </div>
     </div>
-    <!-- 2. How it works, in three steps, at the foot of the first screen (29 Nov 2026: until then a thin strip of its own) -->
-    <div class="wrap sh__how reveal">
-      <h2 id="how-title" class="lbl lbl--accent">{tpl.how[lang]}</h2>
-      <ol class="how__steps" role="list">
-        {
-          howSteps.map((step, i) => (
-            <li class="how__step">
-              <span class="how__num" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span class="how__text" set:html={nb(step)} />
-              {i < howSteps.length - 1 && (
-                <span class="how__arrow" aria-hidden="true">
-                  {rtl ? '←' : '→'}
-                </span>
-              )}
-            </li>
-          ))
-        }
-      </ol>
+  </section>
+
+  <!-- 2. The film, on a screen of its own (4 Dec 2026, the owner: the words first, then scroll to the demo full screen) -->
+  <section class="sf" aria-label={hero.video.label}>
+    <div class="wrap sf__in reveal" id="film">
+      <SolutionFilm src={hero.video.src} poster={hero.video.poster} label={hero.video.label} pause={tpl.pause[lang]} play={tpl.play[lang]} />
+      <p class="sh__sim">{tpl.simulated[lang]}</p>
     </div>
   </section>
 
   <!-- 3. What changes with Tyll -->
   <section class="chg on-dark" data-dark aria-labelledby="chg-title">
     <div class="chg__wave" aria-hidden="true">
-      <SilverWave phase={0.3} move stroke="var(--lilac)" opacity={0.2} />
+      <!-- (1 Dec 2026) no wave in this band: the closing band keeps the page's one wave -->
     </div>
     <div class="wrap chg__in">
       <div class="chg__start reveal">
         <h2 id="chg-title" class="h2 chg__title">{p.compareTitle}</h2>
-        <div class="excard">
+        <div class="excard" data-sol>
+          <div class="excard__art">
+            <SolArt kind={page.key} />
+          </div>
           <p class="excard__figure">{example.figure}</p>
           <p class="excard__label">{example.label}</p>
           <dl class="excard__rows">
@@ -143,7 +125,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
                 <p class="cmp__label">{row.label}</p>
                 <p class="cmp__without">
                   <span class="visually-hidden">{p.without}: </span>
-                  <s class="cmp__strike">{row.without}</s>
+                  <span class="cmp__was">{row.without}</span>
                 </p>
                 <p class="cmp__with">
                   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -175,12 +157,6 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
               <li class="fcard reveal">
                 <h3 class="fcard__title">{f.title}</h3>
                 <p class="fcard__line">{f.line}</p>
-                {f.chip && (
-                  <p class="fcard__demo">
-                    <span class="fcard__demo-label">{tpl.inDemo[lang]}</span>
-                    <span>{f.chip}</span>
-                  </p>
-                )}
               </li>
             ))}
           </ol>
@@ -227,25 +203,6 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     )
   }
 
-  <!-- 5. Questions kitchens ask -->
-  {
-    faq.length > 0 && (
-      <section class="faq" aria-labelledby="faq-title">
-        <div class="wrap faq__wrap">
-          <h2 id="faq-title" class="lbl lbl--accent reveal">{tpl.questions[lang]}</h2>
-          <div class="faq__cols">
-            {faq.map((f) => (
-              <div class="faq__item reveal">
-                <h3 class="faq__q">{f.q}</h3>
-                <p class="faq__a">{f.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    )
-  }
-
   <!-- 6. More in the section -->
   <section class="rel" aria-labelledby="rel-title">
     <div class="wrap">
@@ -276,19 +233,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     <SilverWave phase={0.4} move tone="dark" />
     <div class="wrap cta__in reveal">
       <div>
-        <h2 id="cta-title" class="cta__title">{closeCopy.title[lang]}</h2>
-        <ul class="cta__ticks" role="list">
-          {
-            ticks.map((tick) => (
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12.5l4.5 4.5L19 7.5" />
-                </svg>
-                {tick}
-              </li>
-            ))
-          }
-        </ul>
+        <h2 id="cta-title" class="cta__title">{(tpl.close[page.key] ?? closeCopy.title)[lang]}</h2>
       </div>
       <div class="cta__actions">
         <a class="cta__book" href={href('book', lang)} data-track="book_demo_click" data-track-from={`${page.key}-final`}>{d.cta.book}</a>
@@ -309,11 +254,10 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
   /* ── Shared ── */
   .lbl {
     margin: 0;
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .lbl--accent {
@@ -333,7 +277,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.08;
     letter-spacing: -0.01em;
     text-wrap: balance;
@@ -372,16 +316,33 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
 
   /* ── 1. Hero ── */
   .sh {
-    padding-block: calc(var(--header-h) + clamp(2rem, 1rem + 3vw, 4rem)) clamp(3.5rem, 2.5rem + 3vw, 5rem);
-    background: linear-gradient(180deg, var(--paper), var(--page-deep));
+    padding-block: calc(var(--header-h) + clamp(1.5rem, 3svh, 3rem)) clamp(1rem, 2svh, 2rem);
+    background: var(--paper);
     color: var(--ink);
   }
 
+  /* the words alone, centred, as the homepage opens (4 Dec 2026); the film follows on its own screen */
+  /* the words fill the first screen less about nine rem, so the top of the film shows under them as the way on */
   .sh__in {
     display: grid;
-    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-    gap: clamp(2.5rem, 1rem + 4vw, 4rem);
-    align-items: center;
+    min-height: max(26rem, calc(100svh - 2 * var(--header-h) - 12rem));
+    place-items: center;
+    text-align: center;
+  }
+
+  .sh__copy {
+    display: grid;
+    justify-items: center;
+    max-width: 52rem;
+  }
+
+  .sh__line {
+    margin-inline: auto;
+  }
+
+  .sh__actions,
+  .sh__offer {
+    justify-content: center;
   }
 
   .sh__chip {
@@ -413,7 +374,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(2.875rem, 5.6vw, 4.75rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.04;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -506,8 +467,16 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     stroke: var(--home-accent);
   }
 
-  .sh__film {
-    position: relative;
+  /* ── 2. The film, as large as one screen allows ── */
+  .sf {
+    padding-block: clamp(1rem, 3svh, 2.5rem) clamp(4rem, 3rem + 4vw, 6.5rem);
+    background: var(--paper);
+  }
+
+  .sf__in {
+    width: min(100% - 2 * var(--gut, 20px), 1320px, calc((100svh - var(--header-h) - 6.5rem) * 1.6));
+    margin-inline: auto;
+    padding-inline: 0;
   }
 
   .sh__sim {
@@ -660,12 +629,18 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     box-shadow: 0 24px 50px -24px rgb(var(--night-rgb) / 0.6);
   }
 
+  /* the drawing at the card's head, in the homepage's manner (SolArt) */
+  .excard__art {
+    width: min(100%, 340px);
+    margin: -4px auto 18px;
+  }
+
   .excard__figure {
     margin: 0;
     color: var(--ink);
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 2rem + 1.5vw, 3.25rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1;
   }
 
@@ -755,11 +730,10 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     grid-area: label;
     margin: 0;
     color: var(--lilac);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   .cmp__without,
@@ -774,21 +748,8 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     line-height: 1.5;
   }
 
-  /* struck through: a line drawn across each line of the words (final state without JavaScript) */
-  .cmp__strike {
-    text-decoration: none;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-repeat: no-repeat;
-    background-position: 0 58%;
-    background-size: 100% 1.5px;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
-
-  :global([dir='rtl']) .cmp__strike {
-    background-position: 100% 58%;
-  }
-
+  /* (1 Dec 2026, after an independent review: a struck-through "without" column is a template pattern) the old way is
+     simply quieter than the new way, with nothing drawn through it */
   .cmp__with {
     display: flex;
     grid-area: with;
@@ -815,15 +776,6 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     stroke: var(--lilac);
   }
 
-  /* waiting for its row to arrive (set by the script, never without it) */
-  .cmp.is-armed .cmp__strike {
-    background-size: 0% 1.5px;
-  }
-
-  .cmp.is-armed .cmp__row.is-in .cmp__strike {
-    background-size: 100% 1.5px;
-    transition: background-size 0.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 0.6s);
-  }
 
   /* ── 4. Everything else ── */
   .feat {
@@ -885,30 +837,16 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     margin: auto 0 0;
     padding-top: 1rem;
     border-top: 1px solid var(--card-border);
-    color: var(--ink);
+    /* (1 Dec 2026) an example from the demo hotel, quieter, without the "In the demo" tag on every card */
+    color: var(--steel);
     font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: 1.4;
+    font-weight: 400;
+    line-height: 1.45;
   }
 
   /* room above the example, which sits at the card's foot so every card's lines up */
   .fcard__line:has(+ .fcard__demo) {
     margin-bottom: 1.5rem;
-  }
-
-  .fcard__demo-label {
-    color: var(--home-accent);
-    font-family: var(--mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  :global([dir='rtl']) .fcard__demo-label {
-    font-family: inherit;
-    font-size: 0.8125rem;
-    letter-spacing: 0;
   }
 
   /* every feature, behind "See every feature" */
@@ -1171,7 +1109,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
   .rcard__line {
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.15;
   }
 
@@ -1198,7 +1136,7 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     color: var(--paper);
     font-family: var(--font-display);
     font-size: clamp(2.375rem, 1.6rem + 3vw, 4rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.05;
   }
 
@@ -1296,55 +1234,9 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
     }
   }
 
-  /* The first screen on laptops and desktops (30 Nov 2026, the owner: the question, the film and How it works fit in
-     one screen): the spacing, the title and the film follow the screen's height as well as its width. On tall
-     screens every value reaches the size it had before; on a 1280 x 720 laptop the steps end above the fold. */
-  @media (min-width: 861px) {
-    .sh {
-      padding-block: calc(var(--header-h) + clamp(1rem, 4.5svh, 4rem)) clamp(1.5rem, 4.5svh, 5rem);
-    }
-
-    .sh__title {
-      margin-top: clamp(0.75rem, 2svh, 1.25rem);
-      font-size: clamp(2.25rem, min(5.6vw, 7.6svh), 4.75rem);
-    }
-
-    .sh__line {
-      margin-top: clamp(0.75rem, 2svh, 1.25rem);
-      font-size: clamp(1.0625rem, 2.4svh, 1.25rem);
-    }
-
-    .sh__actions {
-      margin-top: clamp(1rem, 3svh, 2rem);
-    }
-
-    .sh__offer {
-      margin-top: clamp(0.75rem, 1.8svh, 1.25rem);
-    }
-
-    /* the film no taller than the screen leaves it: its width follows the height left over (16:10 under a 38 px bar) */
-    .sh__film {
-      width: min(100%, calc((100svh - var(--header-h) - 22rem) * 1.6));
-      justify-self: end;
-    }
-
-    .sh__how {
-      margin-top: clamp(1.5rem, 5svh, 4.5rem);
-    }
-
-    .sh__how .how__steps {
-      margin-top: clamp(0.6rem, 1.6svh, 1.25rem);
-      padding-top: clamp(1rem, 2.8svh, 1.75rem);
-    }
-
-    .how__text {
-      font-size: clamp(1.0625rem, min(1.1rem + 0.45vw, 2.6svh), 1.4375rem);
-    }
-  }
-
   @media (max-width: 860px) {
     .sh__in {
-      grid-template-columns: minmax(0, 1fr);
+      min-height: max(24rem, calc(100svh - 2 * var(--header-h) - 10rem));
     }
 
     /* the card under the frame's corner, then the small note */
@@ -1456,6 +1348,20 @@ const ticks = [d.howPage.strip[0], d.howPage.strip[1], tpl.hosted[lang]];
       { threshold: 0.35 },
     );
     io.observe(cmp);
+  }
+
+  const card = document.querySelector<HTMLElement>('.excard[data-sol]');
+  if (card && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    card.closest('section')?.classList.add('is-armed');
+    const cio = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting || e.boundingClientRect.top < 0)) return;
+        card.classList.add('is-on');
+        cio.disconnect();
+      },
+      { threshold: 0.45 },
+    );
+    cio.observe(card);
   }
 
   const every = document.querySelector<HTMLDetailsElement>('[data-every]');

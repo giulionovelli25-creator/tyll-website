@@ -60,7 +60,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       label: 'Sustainability',
       title: ['Less food in the bin.', 'Less money with it.'],
       text: 'Tyll cuts waste where it starts: in what your kitchen buys.',
-      cta: 'See what waste costs you →',
+      cta: 'See how Tyll cuts waste →',
     },
     less: {
       title: 'The greenest kilo is the one you never buy.',
@@ -102,8 +102,8 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
     },
     close: {
       title: 'See what you throw away.',
-      text: 'Free 30 day pilot on your own data. No savings found, nothing to pay.',
-      waste: 'See what waste costs you →',
+      text: 'Free 30-day pilot on your own data. No savings found, nothing to pay.',
+      waste: 'See how Tyll cuts waste →',
     },
     figures: ['1.05 billion tonnes', '19%', '8 to 10%', '21%', '70%+', '95%', '~7:1'],
   },
@@ -114,7 +114,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       label: 'Nachhaltigkeit',
       title: ['Weniger Essen im Müll.', 'Weniger Geld gleich mit.'],
       text: 'Tyll senkt Abfall dort, wo er entsteht: beim Einkauf Ihrer Küche.',
-      cta: 'Sehen, was Abfall Sie kostet →',
+      cta: 'So senkt Tyll den Abfall →',
     },
     less: {
       title: 'Das grünste Kilo ist das, das Sie nie kaufen.',
@@ -157,7 +157,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
     close: {
       title: 'Sehen Sie, was Sie wegwerfen.',
       text: 'Kostenloser Pilot über 30 Tage mit Ihren eigenen Daten. Findet er keine Einsparung, zahlen Sie nichts.',
-      waste: 'Sehen, was Abfall Sie kostet →',
+      waste: 'So senkt Tyll den Abfall →',
     },
     figures: ['1,05 Milliarden Tonnen', '19 %', '8 bis 10 %', '21 %', '70 %+', '95 %', '~7:1'],
   },
@@ -168,7 +168,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       label: 'Sostenibilità',
       title: ['Meno cibo nel cestino.', 'E meno soldi con lui.'],
       text: 'Tyll riduce lo spreco dove nasce: in ciò che compra la tua cucina.',
-      cta: 'Scopri quanto ti costa lo spreco →',
+      cta: 'Scopri come Tyll riduce lo spreco →',
     },
     less: {
       title: 'Il chilo più verde è quello che non compri mai.',
@@ -211,7 +211,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
     close: {
       title: 'Scopri cosa butti via.',
       text: 'Pilota gratuito di 30 giorni sui tuoi dati. Nessun risparmio trovato, niente da pagare.',
-      waste: 'Scopri quanto ti costa lo spreco →',
+      waste: 'Scopri come Tyll riduce lo spreco →',
     },
     figures: ['1,05 miliardi di tonnellate', '19%', 'dall’8 al 10%', '21%', '70%+', '95%', '~7:1'],
   },
@@ -222,7 +222,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
       label: 'الاستدامة',
       title: ['طعام أقل في سلة المهملات.', 'ومال أقل معه.'],
       text: 'يخفض Tyll الهدر من حيث يبدأ: فيما يشتريه مطبخك.',
-      cta: 'اعرف كم يكلفك الهدر ←',
+      cta: 'اكتشف كيف يقلّل Tyll الهدر ←',
     },
     less: {
       title: 'أنظف كيلوغرام للبيئة هو الذي لا تشتريه أبدًا.',
@@ -265,7 +265,7 @@ export const sustainability: Record<Locale, SustainabilityCopy> = {
     close: {
       title: 'اعرف ما ترميه.',
       text: 'تجربة مجانية لمدة 30 يومًا على بياناتك أنت. إن لم نجد توفيرًا، فلا تدفع شيئًا.',
-      waste: 'اعرف كم يكلفك الهدر ←',
+      waste: 'اكتشف كيف يقلّل Tyll الهدر ←',
     },
     figures: ['1.05 مليار طن', '19%', '8 إلى 10%', '21%', '+70%', '95%', '~7:1'],
   },

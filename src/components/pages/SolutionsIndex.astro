@@ -5,13 +5,13 @@
 // three points and a link to its page; one open at a time, closed again by a second click, another tile or Escape.
 // Then More in Tyll (Revenue and reports, Suppliers, the morning brief, Scan), the In development line, Also in Tyll
 // (collapsed) and the closing Book a demo band.
-import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PageIntro from '../PageIntro.astro';
 import SolutionIcon from '../SolutionIcon.astro';
 import SilverWave from '../SilverWave.astro';
 import CloseBand from '../CloseBand.astro';
+import { closeLines } from '../../content/home-page';
 import { solutions, solutionPages } from '../../content/solutions';
 import { tpl } from '../../content/solution-pages/template';
 import { t, href, solutionKeys, holds, type Locale } from '../../i18n';
@@ -114,25 +114,13 @@ const more = [
         }
       </ul>
     </section>
-    <p class="index__soon">{d.home.parts.soon}</p>
-    <details class="also">
-      <summary>{d.solutionPage.also.title}</summary>
-      <ul class="also__list" role="list">
-        {
-          d.solutionPage.also.items.map(([name, text]) => (
-            <li>
-              <h3>{name}</h3>
-              <p>{text}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </details>
+    <!-- (1 Dec 2026, an independent review: the In development line and a folded "Also in Tyll" list made the page look
+         unfinished) both removed; More in Tyll ends the page's content -->
   </div>
 
-  <NextPages lang={lang} current="solutions" tight />
+  <!-- (2 Dec 2026, an independent review: "Keep exploring" on seven pages read as a template) not on this page -->
 
-  <CloseBand lang={lang} from="solutions-final" id="index-final" />
+  <CloseBand lang={lang} from="solutions-final" id="index-final" title={closeLines.solutions[lang]} />
 </Base>
 
 <style>
@@ -276,7 +264,8 @@ const more = [
     margin-bottom: 0.5rem;
     border-radius: 12px;
     background: var(--paper);
-    color: var(--acc);
+    /* one colour for all four (1 Dec 2026), not each product's own */
+    color: var(--ink);
   }
 
   .tile__chip :global(svg) {
@@ -285,8 +274,10 @@ const more = [
   }
 
   .tile__name {
-    font-size: 1.5rem;
-    letter-spacing: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.75rem;
+    letter-spacing: -0.01em;
   }
 
   .tile__desc {
@@ -387,31 +378,34 @@ const more = [
   .more-in ul {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-2);
+    gap: var(--s-2) var(--s-5);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* (2 Dec 2026, an independent review: two bordered boxes looked like placeholders) plain links under a rule */
   .more-in a {
     display: grid;
     gap: 0.3rem;
     height: 100%;
-    padding: 1.1rem 1.25rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--paper);
+    padding: 1.1rem 0 0;
+    border-top: 1px solid var(--line);
     color: var(--ink);
     text-decoration: none;
-    transition: border-color 0.2s var(--ease);
-  }
-
-  .more-in a:hover {
-    border-color: var(--hair);
   }
 
   .more-in__name {
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 5px;
+  }
+
+  .more-in a:hover .more-in__name {
+    text-decoration-color: currentColor;
   }
 
   .more-in__text {

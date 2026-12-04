@@ -1,5 +1,4 @@
 ---
-import NextPages from '../NextPages.astro';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import lounge from '../../assets/photos/faq-lounge.jpg';
@@ -151,7 +150,7 @@ const schema = {
     </aside>
   </section>
 
-  <NextPages lang={lang} current="faq" tight />
+  <!-- (2 Dec 2026, an independent review: "Keep exploring" on seven pages read as a template) not on this page -->
 
   <section class="faq-final" aria-labelledby="faq-final-title">
     <SilverWave phase={0.4} move tone="dark" />
@@ -190,13 +189,12 @@ const schema = {
   /* Group headings: small caps in the grey of the site's other labels */
   .faq__group-title {
     margin-bottom: 0.85rem;
-    color: var(--steel);
+    color: var(--accent);
     font-family: var(--font);
-    font-size: 1.1875rem;
+    font-size: 1rem;
     font-weight: 600;
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.1em;
-    line-height: 1;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
   }
 
   /* Arabic has no capitals: small caps would only shrink the letters (Chrome draws them at about 70%), so the

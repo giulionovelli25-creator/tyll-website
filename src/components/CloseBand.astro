@@ -16,11 +16,12 @@ interface Props {
   from: string;
   /** the heading's id, unique on its page */
   id: string;
+  /** the page's own closing line (1 Dec 2026: no longer the same words on every page) */
+  title?: string;
 }
 
-const { lang, from, id } = Astro.props;
+const { lang, from, id, title } = Astro.props;
 const d = t(lang);
-const strip = d.howPage.strip.slice(0, 2);
 ---
 
 <section class="cb on-dark" data-dark aria-labelledby={id}>
@@ -28,20 +29,7 @@ const strip = d.howPage.strip.slice(0, 2);
   <div class="wrap cb__inner">
     <div class="cb__copy">
       <Logo mark anim="draw" label="" class="cb__mark" />
-      <h2 id={id} class="cb__title">{d.home.invite.title}</h2>
-      <p class="cb__offer">{d.home.tour.offer}</p>
-      <ul class="cb__ticks" role="list">
-        {
-          strip.map((item) => (
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" />
-              </svg>
-              {item}
-            </li>
-          ))
-        }
-      </ul>
+      <h2 id={id} class="cb__title">{title ?? d.home.invite.title}</h2>
     </div>
     <div class="cb__actions">
       <a class="btn btn--lg cb__book" href={href('book', lang)} data-track="book_demo_click" data-track-from={from}>{d.cta.book}</a>
@@ -62,13 +50,13 @@ const strip = d.howPage.strip.slice(0, 2);
     color: var(--on-dark);
   }
 
+  /* (2 Dec 2026) one column: the line, then its buttons right under it */
   .cb__inner {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: var(--s-5) var(--s-6);
-    align-items: end;
+    gap: var(--s-4);
+    justify-items: start;
   }
 
   .cb :global(.cb__mark) {
@@ -80,11 +68,11 @@ const strip = d.howPage.strip.slice(0, 2);
   }
 
   .cb__title {
-    max-width: 14ch;
+    max-width: 18ch;
     margin: 0;
     color: var(--on-dark);
     font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4.75rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.04;
   }
 
@@ -125,9 +113,10 @@ const strip = d.howPage.strip.slice(0, 2);
   }
 
   .cb__actions {
-    display: grid;
-    gap: var(--s-2);
-    justify-items: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-4);
+    align-items: center;
   }
 
   .cb__book,

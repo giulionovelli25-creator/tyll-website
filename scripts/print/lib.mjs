@@ -36,20 +36,19 @@ export const mix = (a, b, t) =>
   '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 
 // ---- Fonts, embedded so the SVG and PDF never fall back ----
-// Newsreader Light (300) is the brand's heading weight. `serif-r` is the same family at Regular (400), from the
-// website's own font file (it declares 300 to 400): for type that must carry across a hall, where Light thins out.
-const FONT_FILES = { serif: 'Newsreader-300.ttf', sans: 'SourceSans3-400.ttf', 'sans-b': 'SourceSans3-600.ttf' };
-const CSS_FONT = { serif: `300 1000px 'Newsreader'`, 'serif-r': `400 1000px 'Newsreader'`, sans: `400 1000px 'Source Sans 3'`, 'sans-b': `600 1000px 'Source Sans 3'` };
-const font = (file) => readFileSync(join(homedir(), 'Library', 'Fonts', file)).toString('base64');
+// Since 3 Dec 2026 (the owner's pick for the website, "D"): Newsreader Regular (400) for headings and Inter Tight for
+// everything else, from the website's own font files, so print and screen match. `serif` and `serif-r` are both
+// Regular now (Light is no longer the brand's heading weight); `sans` is Inter Tight Regular, `sans-b` Semibold.
+const CSS_FONT = { serif: `400 1000px 'Newsreader'`, 'serif-r': `400 1000px 'Newsreader'`, sans: `400 1000px 'Inter Tight'`, 'sans-b': `600 1000px 'Inter Tight'` };
+const site = (file) => readFileSync(join(ROOT, 'public', 'fonts', file)).toString('base64');
 export const fontsCss = () => `
-@font-face{font-family:'Newsreader';font-weight:300;src:url(data:font/ttf;base64,${font(FONT_FILES.serif)}) format('truetype')}
-@font-face{font-family:'Newsreader';font-weight:400;src:url(data:font/woff2;base64,${readFileSync(join(ROOT, 'public', 'fonts', 'newsreader-latin.woff2')).toString('base64')}) format('woff2')}
-@font-face{font-family:'Source Sans 3';font-weight:400;src:url(data:font/ttf;base64,${font(FONT_FILES.sans)}) format('truetype')}
-@font-face{font-family:'Source Sans 3';font-weight:600;src:url(data:font/ttf;base64,${font(FONT_FILES['sans-b'])}) format('truetype')}
-.serif{font-family:'Newsreader',serif;font-weight:300}
+@font-face{font-family:'Newsreader';font-weight:300 400;src:url(data:font/woff2;base64,${site('newsreader-latin.woff2')}) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(data:font/woff2;base64,${site('inter-tight-latin.woff2')}) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;src:url(data:font/woff2;base64,${site('inter-tight-latin-ext.woff2')}) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+.serif{font-family:'Newsreader',serif;font-weight:400}
 .serif-r{font-family:'Newsreader',serif;font-weight:400}
-.sans{font-family:'Source Sans 3',sans-serif;font-weight:400}
-.sans-b{font-family:'Source Sans 3',sans-serif;font-weight:600}`;
+.sans{font-family:'Inter Tight',sans-serif;font-weight:400}
+.sans-b{font-family:'Inter Tight',sans-serif;font-weight:600}`;
 
 // ---- The official logo (224 x 81 drawing), never redrawn ----
 export const logo = ({ x, y, w, fill, id = 'logo' }) =>

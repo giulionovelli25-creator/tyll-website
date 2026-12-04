@@ -37,11 +37,11 @@ const en = {
     comingSoon: 'Coming soon',
   },
   hero: {
-    title: 'Money leaves the kitchen before anyone sees it.',
+    title: 'Order exactly what you need. Use it before it expires.',
     // who Tyll is for, above the headline, and the line under it (29 Nov 2026, the owner's homepage brief); `how` is the
     // link down to the first chapter
-    for: 'Stock and purchasing for hotels and restaurants',
-    sub: 'Tyll checks what you bought, stocked and sold every night, and tells you what went missing.',
+    for: 'For hotels and restaurants',
+    sub: 'Tyll automates purchasing for hotels and restaurants: stock worked out every night, expiring food flagged, tomorrow’s order written.',
     how: 'See how it works',
     try: 'Try the demo →',
     watch: 'Watch it work →',
@@ -52,20 +52,20 @@ const en = {
     play: 'Play background video',
     // The flagged receipt lines' labels, and the example morning brief (the demo's fictional data, as the footer says)
     flags: ['Removed, no reason', 'Unbilled pour', 'Not on room folio', 'Billed twice', 'No delivery note'],
-    card: { title: 'Morning brief · Grand Hotel Lumière', lost: 'Lost yesterday', total: '€52', split: '€38 waste, €0 breakage, €14 drinks not billed', yesterday: ['Revenue €7,342 from 205 guests', '13 flagged bills still open, €1,237 at risk'], todo: 'Three things to do today', rows: <[string, string, string][]>[['Wagyu beef mince short before lunch tomorrow', 'Mercado, at risk', '€159'], ['Coca-Cola, 375 cans not accounted for', '30 day check, an estimate', '€506'], ['Check pouring at Bar Azulejo, Friday late shift', 'Bar Azulejo, not billed', '€333']], month: 'Last 30 days: €11,228 lost, €4,634 saved, 41.3% of the loss', cta: 'Open the morning brief →' },
+    card: { title: 'Morning brief · Grand Hotel Lumière', lost: 'Lost in the last 30 days', total: '€11,228', split: '€4,634 of it already saved (41%)', yesterday: ['€1,565 ordered at 06:00, within your limits', 'Today’s order is ready, €1,203 to approve'], todo: 'Three things to do today', rows: <[string, string, string][]>[['Wagyu mince runs out before lunch tomorrow', 'Mercado. It is on today’s order.', '€159'], ['Brioche buns expired before use', 'Order fewer. 5 more to use by tomorrow.', '€71'], ['Salmon fillet: 10 invoiced, 9 delivered', 'Credit requested from the supplier', '€35']], month: 'Yesterday: €52 lost, €38 of it waste and €14 drinks not billed.', cta: 'Open the morning brief →' },
   },
   home: {
     // Round 5 (25 Nov 2026): the pilot result's own section, the founder's story in short, investor enquiries
     pilot: { more: 'Why food waste matters →' },
     founder: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich, 45 to 60 minutes every night. What leaks never shows in a total. That became Tyll.', link: 'Read the whole story →' },
-    investors: { title: 'Investor enquiries', text: 'We are building Tyll in Berlin, where it is live in cafés, and we are talking with hotel groups. If you invest in hospitality or food-waste software, we would like to hear from you.', name: 'Name', email: 'Email', firm: 'Firm or fund', message: 'Message', required: 'required', send: 'Send enquiry', sending: 'Sending…', thanks: 'Thank you. We’ll reply within two working days.', errName: 'Please enter your name.', errEmail: 'Please enter your email address.', errEmailBad: 'Please enter a valid email address, for example name@fund.com.', failed: 'That did not send. Please try again, or email us at', subject: 'Investor enquiry' },
+    investors: { title: 'Investor enquiries', text: 'We are building Tyll in Berlin, where our pilots run, and we are talking with hotel groups. If you invest in hospitality or food-waste software, we would like to hear from you.', name: 'Name', email: 'Email', firm: 'Firm or fund', message: 'Message', required: 'required', send: 'Send enquiry', sending: 'Sending…', thanks: 'Thank you. We’ll reply within two working days.', errName: 'Please enter your name.', errEmail: 'Please enter your email address.', errEmailBad: 'Please enter a valid email address, for example name@fund.com.', failed: 'That did not send. Please try again, or email us at', subject: 'Investor enquiry' },
     reel: {
       // The homepage reel (28 Nov 2026): the hotel film as a video, one Tyll card per scene with the demo's own figures
       cards: [
         { title: 'Morning brief · 07:00', figure: '€11,228', unit: 'lost in the last 30 days', note: 'Yesterday: €52. Saved so far: €4,634.', next: 'Three things to do today' },
-        { title: 'Stock levels', figure: '€159', unit: 'at risk before lunch tomorrow', note: 'Wagyu beef mince runs short at Mercado', next: 'Order today' },
-        { title: 'Flagged transactions', figure: '€506', unit: 'not accounted for', note: 'Coca-Cola: 375 cans in 30 days, an estimate', next: 'Assign it to the bar manager' },
-        { title: 'Automatic ordering', figure: '06:00', unit: 'today’s order, placed by itself', note: '36 items, worked out from real use', next: 'Nothing to approve: it stayed within your limits' },
+        { title: 'Purchasing', figure: '06:00', unit: 'today’s order, placed by itself', note: '36 items, worked out from real use', next: 'Nothing to approve: it stayed within your limits' },
+        { title: 'Stock', figure: '€159', unit: 'at risk before lunch tomorrow', note: 'Wagyu beef mince runs short at Mercado', next: 'Order today' },
+        { title: 'Waste', figure: '€71', unit: 'expired before use', note: 'Brioche buns: 5 more to use by tomorrow', next: 'Order fewer' },
       ],
       nextLabel: 'Next step',
       example: 'Example figures from the demo hotel',
@@ -75,7 +75,7 @@ const en = {
     },
     tour: {
       title: 'Three places you lose money.',
-      text: 'Tyll checks all four every night and puts what it finds in one brief at 7 AM.',
+      text: 'One system, built around what you buy. By morning the order is written and the rest is checked.',
       scene: 'A grand hotel, at first only a drawing surrounded by loose invoices, a storeroom in disorder and too much stock outside. Tyll deals with each problem in turn, each part of the building is completed, and the finished hotel opens in the evening with guests coming and going.',
       play: 'Play',
       pause: 'Pause',
@@ -83,7 +83,7 @@ const en = {
       before: 'The problem',
       after: 'With Tyll',
       // The film's last screen: the free pilot, the strongest reason to book (28 Nov 2026)
-      offer: 'Free 30 day pilot on your own data. No savings found, nothing to pay.',
+      offer: 'Free 30-day pilot on your own data. No savings found, nothing to pay.',
       stepOf: 'Step {n} of {t}',
       links: { report: 'See how the free purchasing report works', integrations: 'See the integrations we support' },
       zones: { store: 'Storeroom', bar: 'Bar' },
@@ -170,24 +170,24 @@ const en = {
   },
   // The dark band under the hero (9 Nov 2026): one list every morning, in three steps
   // The homepage's short version of How it works (9 Nov 2026), in place of Getting set up
-  teaser: { steps: ['Book a call', 'Free purchasing report', 'We read your POS', 'Your morning brief'], link: 'See how it works →' },
+  teaser: { steps: ['Book a call', 'Free purchasing report', 'We read your sales and invoices', 'Your morning brief'], link: 'See how it works →' },
   // The How it works page (9 Nov 2026)
   howPage: {
-    story: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich: 45 to 60 minutes every night, comparing totals. What leaks never shows in a total. That became Tyll. Today Tyll is live in cafés in Berlin, and hotels are next.' },
+    story: { title: 'Where Tyll comes from', text: 'Our CEO closed the night by hand for six months at a luxury hotel in Zürich: 45 to 60 minutes every night, comparing totals. What leaks never shows in a total. That became Tyll. Today Tyll runs in pilots in Berlin, and hotels are next.' },
     eyebrow: 'How it works',
-    title: 'Four steps. Then every morning you see what you lost.',
+    title: 'Four steps. Then every morning your order is ready.',
     // The page's own heading (round 5); `title` stays the homepage teaser's heading
     h1: 'From one call to your first morning brief.',
-    sub: 'Read only. Nothing to install. Nothing to replace.',
+    sub: 'Nothing to install. Nothing to replace. Orders go out only within your limits.',
     // When each step happens, under its name at the top of How it works (28 Nov 2026)
     when: <[string, string, string, string]>['15 minutes', 'Within 48 hours', 'Read only, every night', 'Every morning at 7 AM'],
     // The phone at the top: the morning brief arriving by email at 07:00 (Tyll has no phone app; the brief is an email)
     phone: { day: 'Tuesday', app: 'Email', from: 'Tyll', things: '3 things to do today', example: 'Example from the demo hotel' },
-    steps: <[string, string][]>[['Book a 15 minute call', 'We look at your outlets together and check that Tyll fits.'], ['Free purchasing report', 'Send one month of POS sales, get a report within 48 hours.'], ['We read your POS', 'Tyll reads last night’s sales from the system you already use.'], ['Your morning brief', 'Every morning at 7 AM, by email to the managers who choose it. Free for 30 days.']],
+    steps: <[string, string][]>[['Book a 15-minute call', 'We look at your outlets together and check that Tyll fits.'], ['Free purchasing report', 'Send one month of POS sales, get a report within 48 hours.'], ['We read your sales and invoices', 'Tyll reads last night’s sales from the system you already use.'], ['Your morning brief', 'At 7 AM, by email, to each manager you pick. Free for 30 days.']],
     // the morning brief as three points under its one line (28 Nov 2026)
-    briefList: <[string, string, string]>['Yesterday’s loss, split into waste, breakage and drinks not billed', 'Revenue, guests and the flagged bills still open', 'The three things to do today, and the last 30 days, lost against saved'],
+    briefList: <[string, string, string]>['Today’s order, written overnight and ready to approve', 'What runs out and what expires first', 'The three things to do today, and the last 30 days, lost against saved'],
     // the words on the step pictures: the calendar, the report, the inbox (28 Nov 2026)
-    shot: { booked: 'Booked', video: 'Video call', period: 'One month of POS sales', order: 'What to order', missing: 'Where stock goes missing', water: 'Still water: 218 left, runs out in 2 days', inbox: 'Inbox' },
+    shot: { booked: 'Booked', video: 'Video call', period: 'One month of POS sales', order: 'What to order', missing: 'Expiring and short deliveries', water: 'Still water: 218 left, runs out in 2 days', inbox: 'Inbox' },
     call: { title: 'Tyll intro · 15 min', day: 'Tuesday', slots: ['09:30', '11:00', '14:30'] },
     readOnly: 'Read only',
     strip: ['Read only', 'Nothing to replace', 'No fee unless the pilot finds real money'],
@@ -202,10 +202,10 @@ const en = {
     sections: <[string, string][]>[
       ['Every role sees what it needs.', 'From owner to head chef, each role sees only its own hotels, outlets and figures. Finance sees the whole group.'],
       ['Approval limits per hotel.', 'Each hotel sets its own approval chain and limits. Nobody approves an order they raised.'],
-      ['Several hotels, several countries.', 'Each hotel in its own currency and VAT, never added together. The demo shows one hotel.'],
+      ['Several hotels, several countries.', 'Each hotel keeps its own currency and VAT, side by side in one group view.'],
       ['Fits your group’s systems.', '{systems} Orders, receipts and invoices export as CSV or JSON.'],
       ['Every change on record.', 'Every sign-in and every change is logged, for owners and finance to see.'],
-      ['Trust.', 'Read only: Tyll never changes your systems. Data hosted in Europe under the GDPR.'],
+      ['Read only, hosted in Europe.', 'Tyll never changes your systems. Data hosted in Europe under the GDPR.'],
     ],
   },
   solutionPage: {
@@ -246,7 +246,7 @@ const en = {
         ['Several hotels', 'A group view, each hotel in its own currency.'],
       ],
     },
-    indexTitle: 'Where are you losing money?',
+    indexTitle: 'From the order to the plate.',
     step: 'Step',
     pause: 'Pause the walkthrough',
     play: 'Play the walkthrough',
@@ -264,9 +264,9 @@ const en = {
   },
   book: {
     title: 'Book your demo.',
-    intro: 'A 15 minute video call about your kitchen, outlets and purchasing. We show you Tyll on the way you work today.',
+    intro: 'A 15-minute video call. Tell us how you order and count stock today, and we show you what Tyll would change.',
     // What happens next, under the booking card (30 Nov 2026): the site's own facts (How it works step 1, the FAQ's setup answer, the free pilot)
-    next: { title: 'What happens next', steps: <[string, string][]>[['The call', 'We look at your outlets together and check that Tyll fits.'], ['Within 48 hours', 'Your first morning brief, from read only access or a sales export.'], ['30 days free', 'The pilot runs on your own data. No savings found, nothing to pay.']] },
+    next: { title: 'What happens next', steps: <[string, string][]>[['The call', 'We look at your outlets together and check that Tyll fits.'], ['Within 48 hours', 'Your free purchasing report, from one month of sales.'], ['Then every morning', 'Your morning brief, free for the 30-day pilot. No savings found, nothing to pay.']] },
     consentTitle: 'Choose a time in our booking calendar',
     consentText:
       'The calendar is provided by Calendly. When you open it, your browser connects to Calendly, which may process your data in the USA and uses its own services, for example for statistics and spam protection. The details you enter go directly to Calendly to arrange the call.',
@@ -289,9 +289,9 @@ const en = {
     title: 'Frequently asked questions',
     intro: 'Short answers to the questions hospitality teams ask us most.',
     more: 'Have another question?',
-    moreText: 'A 15 minute call, no commitment. Or email us: we reply within 24 hours.',
+    moreText: 'A 15-minute call, no commitment. Or email us: we reply within 24 hours.',
     call: 'Book a call →',
-    final: 'Still deciding? See it on your own numbers.',
+    final: 'Still deciding? Ask us on a 15-minute call.',
     // Fifteen questions in three groups (10 Nov 2026; four added on 24 Nov 2026 for scanning, WhatsApp, credit requests and price rises).
     // Most answers end with one link: `book` (Book a demo) or `how` (See how it works).
     groups: <FaqGroup[]>[
@@ -299,7 +299,7 @@ const en = {
         id: 'start',
         title: 'Getting started',
         items: [
-          { id: 'test', q: 'Can we test Tyll at our hotel?', a: 'Yes. We start with a free 30 day pilot on your own data. If the pilot finds no real money, you pay nothing.', link: 'book' },
+          { id: 'test', q: 'Can we try Tyll first?', a: 'Yes. We start with a free 30-day pilot on your own data. If the pilot finds no real money, you pay nothing.', link: 'book' },
           { id: 'replace', q: 'Do we have to replace our POS or hotel software?', a: 'No. Tyll works next to the systems you already use. Nothing to install and nothing to replace.', link: 'how' },
           { id: 'systems', q: 'Which systems do you work with?', a: '{systems} Using something else? {book:Ask us} and we’ll check your system. For pilot partners, a custom connection to an in-house system is free.' },
           { id: 'setup', q: 'How long does setup take?', a: 'One short call. Your first morning brief follows within 48 hours. No visit and no IT project: read-only access or a sales export is enough.', link: 'how' },
@@ -317,7 +317,7 @@ const en = {
         id: 'data',
         title: 'Data and trust',
         items: [
-          { id: 'readonly', q: 'Can Tyll change anything in our systems?', a: 'No. Tyll is read only. It reads your sales and invoices and never changes, deletes or posts anything.', link: 'book' },
+          { id: 'readonly', q: 'Can Tyll change anything in our systems?', a: 'No. Tyll is read-only. It reads your sales and invoices and never changes, deletes or posts anything in them. It contacts your suppliers only if you switch that on.', link: 'book' },
           { id: 'storage', q: 'Where is our data stored, and who can see it?', a: 'Your data is hosted in Europe and handled under the GDPR. Each role sees only its own hotels, outlets and figures: owner, general manager, financial controller, F&B director, restaurant manager, purchasing, head chef and operational employee; the storekeeper confirms deliveries. Front office, housekeeping, concierge, bell captain and events manager come with the Rooms and Events modules, in development. A head chef sees their kitchen; a financial controller sees the whole group. Besides your team, only the Tyll staff supporting your pilot can see your data.', link: 'book' },
           { id: 'security', q: 'How is our data protected?', a: 'Tyll reads your systems read only and changes nothing in them. Your data is encrypted at rest and in transit and hosted in the EU, on AWS via Supabase. No card numbers or guest personal data are stored, and your data is never sold or shared.', link: 'book' },
           { id: 'cash', q: 'Does Tyll check cash?', a: 'Yes: the cash counted at the end of each shift against the cash sales on the till. Card payments are reconciled by your payment provider; matching the till against card company and bank statements runs as a separate Tyll product.', link: 'book' },
@@ -329,7 +329,7 @@ const en = {
         title: 'Pricing',
         items: [
           { id: 'cost', q: 'What does it cost after the pilot?', a: 'There is no setup fee. The price depends on your hotel and how many outlets you run, and we share it on the call.', link: 'book' },
-          { id: 'contract', q: 'Is there a long contract?', a: 'After the free 30 day pilot, Tyll runs on a three-month contract, long enough to see the results in your own numbers.', link: 'book' },
+          { id: 'contract', q: 'Is there a long contract?', a: 'After the free 30-day pilot, Tyll runs on a three-month contract, long enough to see the results in your own numbers.', link: 'book' },
           { id: 'outlets', q: 'Does it work across several outlets and currencies?', a: 'Yes. You see every bar, restaurant and room service outlet in one place. If you run several hotels, each one is shown in its own currency, and the group view brings them together.', link: 'book' },
         ],
       },
@@ -377,22 +377,22 @@ const en = {
   },
   meta: {
     howTitle: 'How it works | Tyll',
-    howDescription: 'How Tyll works in four steps: a short call, a free purchasing report, read-only access to your POS, then a morning brief at 7 AM of what you lost.',
+    howDescription: 'How Tyll works in four steps: a short call, a free purchasing report, read-only access to your POS, then at 7 AM a morning brief with your order ready.',
     groupsTitle: 'Stock and Loss Control for Hotel Groups | Tyll',
     groupsDescription: 'One view across every hotel: roles that see only their own figures, approval limits per hotel, each hotel in its own currency, exports and an audit trail.',
-    solutionsTitle: 'Hotel Stock, Purchasing and Reconciliation Software | Tyll',
-    solutionsDescription: 'Nine tools in three parts: stock levels, expiry and waste; predictions, automatic ordering and deliveries; stock takes, over pouring and flagged bills.',
+    solutionsTitle: 'Purchasing, Stock, Waste and Reconciliation Software | Tyll',
+    solutionsDescription: 'Four parts of one system: automatic purchasing and supplier checks, stock without counting, food used before it expires, and every bill checked overnight.',
     bookTitle: 'Book a Free Call With Our Team | Tyll',
     bookDescription: 'Book a short, free call with the Tyll team about your hotel: what you buy, what you lose and where Tyll could help. Pick a time that suits you, in minutes.',
     faqTitle: 'FAQ: How Tyll Works With Your POS and Systems | Tyll',
-    faqDescription: 'Short answers about Tyll: the free 30 day pilot, the systems it works with, how setup works, how your data is protected, and what Tyll costs after the pilot.',
+    faqDescription: 'Short answers about Tyll: the free 30-day pilot, the systems it works with, how setup works, how your data is protected, and what Tyll costs after the pilot.',
     legalTitle: 'Legal notice | Tyll',
     legalDescription: 'Legal notice for the Tyll website: who runs it, how to reach us, who is responsible for the content, and the legal details required for a German website.',
     privacyTitle: 'Privacy policy | Tyll',
     privacyDescription: 'How the Tyll website handles personal data: what is collected when you visit, book a call or send a form, which cookies are used, and your rights over it.',
-    homeTitle: 'Tyll | Find the money that leaves your kitchen',
+    homeTitle: 'Tyll | Purchasing automation for hotels and restaurants',
     homeDescription:
-      'Money leaves the kitchen before anyone sees it. Tyll checks orders, deliveries, stock and sales every night and shows what went missing and what to order next.',
+      'Tyll works out your stock every night, flags food about to expire and writes tomorrow’s order for hotels and restaurants. Approve it, or let it go at 06:00.',
   },
 };
 

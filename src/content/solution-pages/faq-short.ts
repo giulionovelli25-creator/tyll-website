@@ -22,7 +22,7 @@ export const faqShort: Record<string, { q: Text; a: Text }> = {
   },
   ai: {
     q: t('Does an AI decide what we order?', 'Entscheidet eine KI, was wir bestellen?', 'هل يقرر الذكاء الاصطناعي ما نطلبه؟', 'È un’IA a decidere cosa ordiniamo?'),
-    a: t('No. Tyll’s own model works out each quantity and shows how.', 'Nein. Tylls eigenes Modell berechnet jede Menge und zeigt, wie.', 'لا. يحسب نموذج Tyll الخاص كل كمية ويُظهر طريقة حسابها.', 'No. Il modello di Tyll calcola ogni quantità e mostra come.'),
+    a: t('No. Each quantity comes from your usage, bookings and stock on hand, and Tyll shows the working.', 'Nein. Jede Menge ergibt sich aus Verbrauch, Reservierungen und Bestand, und Tyll zeigt die Rechnung.', 'لا. كل كمية تأتي من استهلاكك وحجوزاتك ومخزونك الحالي، ويُظهر Tyll طريقة الحساب.', 'No. Ogni quantità nasce da consumi, prenotazioni e scorte, e Tyll mostra il calcolo.'),
   },
   auto: {
     q: t('Can Tyll order automatically?', 'Kann Tyll automatisch bestellen?', 'هل يستطيع Tyll الطلب تلقائيًا؟', 'Tyll può ordinare in automatico?'),

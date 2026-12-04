@@ -39,7 +39,7 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
       ],
       with: [
         t("Counted in Tyll, shelf by shelf.", "In Tyll gezählt, Regal für Regal.", "يُجرد في Tyll، رفًا رفًا.", "Contato in Tyll, scaffale per scaffale."),
-        t("Each gap, its value and possible causes.", "Jede Lücke mit Wert und möglichen Ursachen.", "كل فرق مع قيمته وأسبابه المحتملة.", "Ogni scarto con valore e possibili cause."),
+        t("Every gap shown with its value and likely cause.", "Jede Lücke mit ihrem Wert und der wahrscheinlichen Ursache.", "كل فرق يظهر بقيمته وسببه المرجّح.", "Ogni scarto mostrato con il suo valore e la causa probabile."),
         t("Approved counts flow into month end.", "Freigegebene Zählungen gehen in den Monatsabschluss.", "الجرد المعتمد يدخل تقرير نهاية الشهر.", "Gli inventari approvati entrano nel fine mese."),
       ],
     },
@@ -121,7 +121,7 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     pagePhoto: pagePour,
     pagePhotoFocus: '50% 50%',
     name: t('Over pouring', 'Überausschank', 'السكب الزائد', 'Mescita eccessiva'),
-    menu: t('Find drinks never billed.', 'Nie abgerechnete Getränke finden.', 'اعثر على المشروبات التي لم تُحتسب.', 'Trova le bevande mai battute.'),
+    menu: t('Drinks poured but never billed, by shift.', 'Ausgeschenkte, nie abgerechnete Getränke, nach Schicht.', 'مشروبات سُكبت ولم تُفوتر، حسب الوردية.', 'Bevande servite ma mai battute, per turno.'),
     headline: t('Where do drinks go unbilled?', 'Wo bleiben Getränke unberechnet?', 'أين تذهب المشروبات دون فاتورة؟', 'Dove finiscono le bevande non battute?'),
     intro: t('Photograph the empty bottles. Tyll sets them against glasses sold, by outlet and shift.', 'Leere Flaschen fotografieren. Tyll stellt sie den verkauften Gläsern gegenüber, pro Outlet und Schicht.', 'صوّر الزجاجات الفارغة. يقارنها Tyll بالكؤوس المبيعة، لكل منفذ ووردية.', 'Fotografa le bottiglie vuote. Tyll le confronta con i bicchieri venduti, per punto vendita e turno.'),
     detail: {
@@ -207,7 +207,7 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     intro: t('Tyll checks every bill overnight and shows you only the ones worth a look.', 'Tyll prüft jede Rechnung über Nacht und zeigt Ihnen nur die, die einen Blick wert sind.', 'يفحص Tyll كل فاتورة ليلًا ويعرض عليك فقط ما يستحق النظر.', 'Tyll controlla ogni conto durante la notte e ti mostra solo quelli che meritano uno sguardo.'),
     detail: {
       figure: t('€1,237', '1.237 €', '€1,237', '1.237 €'),
-      label: t('at risk, to check', 'gefährdet, zu prüfen', 'معرّضة للخطر، للتحقق', 'a rischio, da verificare'),
+      label: t('in bills to check', 'in zu prüfenden Rechnungen', 'في فواتير تحتاج إلى مراجعة', 'in conti da controllare'),
       rows: [
         { k: t('Open flags', 'Offene Markierungen', 'تنبيهات مفتوحة', 'Segnalazioni aperte'), v: t('13', '13', '13', '13') },
         { k: t('Confirmed losses', 'Bestätigte Verluste', 'خسائر مؤكدة', 'Perdite confermate'), v: t('€177', '177 €', '€177', '177 €') },
@@ -245,7 +245,7 @@ export const reconciliation: Record<'takes' | 'pour' | 'finance', Solution> = {
     tilePoints: [
       t('Bills and room charges against tickets.', 'Rechnungen und Zimmerbelastungen gegen Bons.', 'الفواتير وقيود الغرف مقابل التذاكر.', 'Conti e addebiti in camera contro le comande.'),
       t('Booked covers against billed covers.', 'Reservierte gegen abgerechnete Gedecke.', 'الضيوف المحجوزون مقابل المفوترين.', 'Coperti prenotati contro coperti fatturati.'),
-      t('Every flag becomes a case with an outcome.', 'Jede Markierung wird ein Fall mit Ergebnis.', 'كل تنبيه يصبح حالة لها نتيجة.', 'Ogni segnalazione diventa un caso con un esito.'),
+      t('Every flagged bill stays open until someone resolves it.', 'Jede markierte Rechnung bleibt offen, bis jemand sie klärt.', 'تبقى كل فاتورة مُعلَّمة مفتوحة حتى يحسمها أحد.', 'Ogni conto segnalato resta aperto finché qualcuno non lo risolve.'),
     ],
     rows: [
       {

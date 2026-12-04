@@ -341,16 +341,15 @@ const flowArt = [
     --dark-muted: rgb(var(--on-dark-rgb) / 0.74);
   }
 
-  /* Small labels: IBM Plex Mono in capitals (Arabic has no capitals and Plex has no Arabic, so plain body type there) */
+  /* Small labels in sentence case, as on every other page (4 Dec 2026; until then mono capitals) */
   .label {
     margin: 0;
     color: var(--steel);
-    font-family: var(--mono);
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     line-height: 1.4;
-    text-transform: uppercase;
   }
 
   .on-dark .label {
@@ -366,7 +365,7 @@ const flowArt = [
   .h2 {
     margin: 0;
     font-size: clamp(2rem, 3.6vw, 3rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.12;
   }
 
@@ -423,7 +422,7 @@ const flowArt = [
   .hero h1 {
     margin: 0;
     font-size: clamp(2.625rem, 5vw, 4.5rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.04;
   }
 
@@ -775,7 +774,7 @@ const flowArt = [
     color: var(--sage);
     font-family: var(--font-display);
     font-size: clamp(3rem, 2rem + 3.6vw, 4.75rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1;
   }
 
@@ -930,7 +929,7 @@ const flowArt = [
     color: var(--demo-teal);
     font-family: var(--font-display);
     font-size: clamp(4.5rem, 3rem + 6vw, 8.5rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 0.9;
   }
 
@@ -1361,6 +1360,7 @@ const flowArt = [
       transition: none;
     }
   }
+
 </style>
 
 <script>

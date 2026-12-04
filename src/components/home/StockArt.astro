@@ -1,0 +1,322 @@
+---
+/**
+ * The homepage's stock drawing (4 Dec 2026, the owner: the line chart beside "Tyll knows your stock without anyone
+ * counting it" looked "like a normal line"; make it a food item, after nory.ai's isometric drawings, professional).
+ * An isometric tray of twelve eggs on a shelf, in the site's ink, greys and lilac. When it comes into view (`is-on` on
+ * the parent `[data-sol]`, set by the homepage script) the eggs are used, front first, until three are left, and Tyll’s
+ * note arrives: three left, order sixty today. Finished at once without JavaScript or under reduced motion (the script only
+ * arms the page without reduced motion). Illustrative: counts only, nothing from the demo. Without `left` and `order`
+ * (the Stock page's card, SolArt) it is the drawing alone.
+ */
+import { SHORT, LONG } from '../../config/mark';
+
+interface Props {
+  left?: string;
+  order?: string;
+  lang?: string;
+}
+const { left, order } = Astro.props;
+
+const C = 0.866;
+const CX = 236;
+const CY = 120;
+const P = (x: number, y: number, z: number) => [CX + (x - y) * C, CY + (x + y) * 0.5 - z] as const;
+const pt = (x: number, y: number, z: number) => P(x, y, z).map((n) => n.toFixed(1)).join(',');
+const poly = (pts: [number, number, number][]) => pts.map((p) => pt(...p)).join(' ');
+
+const CELL = 66;
+const COLS = 4;
+const ROWS = 3;
+const W = COLS * CELL;
+const D = ROWS * CELL;
+const M = 26; // shelf margin
+const SH = 14; // shelf thickness
+const TT = 26; // tray thickness
+const TOP = SH + TT;
+
+// a slab's visible faces: top, the front (y = max) and the right (x = max)
+const slab = (x0: number, y0: number, x1: number, y1: number, z0: number, z1: number) => ({
+  top: poly([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]]),
+  front: poly([[x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]]),
+  right: poly([[x1, y0, z1], [x1, y1, z1], [x1, y1, z0], [x1, y0, z0]]),
+});
+const shelf = slab(-M, -M, W + M, D + M, 0, SH);
+const tray = slab(0, 0, W, D, SH, TOP);
+
+// the six left: the back corner
+const stays = (i: number, j: number) => (i === 0 && j < 2) || (i === 1 && j === 0);
+const cells: { i: number; j: number; x: number; y: number; stay: boolean }[] = [];
+for (let i = 0; i < COLS; i++)
+  for (let j = 0; j < ROWS; j++) {
+    const [x, y] = P(i * CELL + CELL / 2, j * CELL + CELL / 2, TOP);
+    cells.push({ i, j, x, y, stay: stays(i, j) });
+  }
+// drawn back to front; used front first
+cells.sort((a, b) => a.i + a.j - (b.i + b.j) || a.i - b.i);
+const goOrder = cells
+  .filter((c) => !c.stay)
+  .slice()
+  .sort((a, b) => b.i + b.j - (a.i + a.j) || b.i - a.i);
+const delay = new Map(goOrder.map((c, k) => [c, k * 70]));
+const R = 23; // cup radius
+const CRX = R * 1.2247;
+const CRY = R * 0.7071;
+// an egg standing in its cup: wider low, narrower at the top (x, y is the foot)
+const gid = `egg-${Math.random().toString(36).slice(2, 8)}`;
+const clip = (k: number) => `${gid}-${k}`;
+const egg = (x: number, y: number, k = 1) => {
+  const w = 21 * k;
+  const h = 50 * k;
+  return `M${x - w} ${y - 16 * k} C${x - w} ${y - h + 8 * k} ${x - 9 * k} ${y - h} ${x} ${y - h} C${x + 9 * k} ${y - h} ${x + w} ${y - h + 8 * k} ${x + w} ${y - 16 * k} C${x + w} ${y - 3 * k} ${x + 11 * k} ${y + 2 * k} ${x} ${y + 2 * k} C${x - 11 * k} ${y + 2 * k} ${x - w} ${y - 3 * k} ${x - w} ${y - 16 * k} Z`;
+};
+
+// Nory's manner (4 Dec 2026, the owner: "not cartoony, like the Nory ones"): thin ink outlines, flat fills,
+// darker side faces and fine hatching for shade, no gradients or highlights.
+const seg = (a: readonly [number, number], b: readonly [number, number]) =>
+  `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+const hatchFront = (x0: number, x1: number, y: number, z0: number, z1: number, step = 7) => {
+  let d = '';
+  for (let x = x0 + step; x < x1 - 1; x += step) d += seg(P(x, y, z1 - 3), P(x, y, z0 + 3));
+  return d;
+};
+const hatchRight = (y0: number, y1: number, x: number, z0: number, z1: number, step = 7) => {
+  let d = '';
+  for (let y = y0 + step; y < y1 - 1; y += step) d += seg(P(x, y, z1 - 3), P(x, y, z0 + 3));
+  return d;
+};
+const shelfHatch = hatchRight(-M, D + M, W + M, 0, SH, 9);
+const trayHatch = hatchRight(0, D, W, SH, TOP, 7);
+// the egg's shade: short strokes down its right side, clipped to the egg
+const eggHatch = (x: number, y: number) => {
+  let d = '';
+  for (let k = 0; k < 5; k++) {
+    const xo = x + 6 + k * 3.4;
+    d += `M${xo.toFixed(1)} ${y - 46}L${(xo - 3).toFixed(1)} ${y + 4}`;
+  }
+  return d;
+};
+---
+
+<div class="art">
+  <svg class="art__svg" viewBox="0 0 520 400" aria-hidden="true" focusable="false">
+    <defs>
+      {cells.map((c, k) => (
+        <clipPath id={clip(k)}>
+          <path d={egg(c.x, c.y + 2)} />
+        </clipPath>
+      ))}
+    </defs>
+    <!-- the shelf -->
+    <polygon class="sh-top" points={shelf.top} />
+    <polygon class="sh-front" points={shelf.front} />
+    <polygon class="sh-right" points={shelf.right} />
+    <path class="hatch hatch--light" d={shelfHatch} />
+    <!-- the tray -->
+    <polygon class="tr-top" points={tray.top} />
+    <polygon class="tr-front" points={tray.front} />
+    <polygon class="tr-right" points={tray.right} />
+    <path class="hatch" d={trayHatch} />
+    {
+      cells.map((c, k) => (
+        <g>
+          <ellipse class="cup" cx={c.x} cy={c.y} rx={CRX} ry={CRY} />
+          <ellipse class="cup__floor" cx={c.x + 3} cy={c.y + 2} rx={CRX - 4} ry={CRY - 3} />
+          <g class={c.stay ? 'egg' : 'egg egg--go'} style={c.stay ? undefined : `--d:${delay.get(c)}ms`}>
+            <path class="egg__body" d={egg(c.x, c.y + 2)} />
+            <path class="hatch hatch--egg" d={eggHatch(c.x, c.y + 2)} clip-path={`url(#${clip(k)})`} />
+            <path class="egg__line" d={egg(c.x, c.y + 2)} />
+          </g>
+        </g>
+      ))
+    }
+  </svg>
+
+  {left && order && (<p class="art__card">
+    <svg class="art__check" viewBox="-1 -1 77 72" aria-hidden="true" focusable="false">
+      <path d={SHORT} />
+      <path d={LONG} />
+    </svg>
+    <span class="art__words">
+      <span class="art__left">{left}</span>
+      <strong>{order}</strong>
+    </span>
+  </p>)}
+</div>
+
+<style>
+  .art {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .art__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  :global([dir='rtl']) .art__svg {
+    transform: scaleX(-1);
+  }
+
+  /* (4 Dec 2026, the owner: "not cartoony, like the Nory ones") thin ink outlines, flat fills in the
+     homepage's indigo and lilac, darker side faces and fine hatching; no gradients, highlights or sparkles */
+  .art__svg :is(polygon, .cup, .egg__line) {
+    stroke: var(--ink);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  .hatch {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  .hatch--light {
+    stroke: var(--paper);
+    opacity: 0.45;
+  }
+
+  .hatch--egg {
+    opacity: 0.4;
+  }
+
+  .sh-top {
+    fill: var(--home-accent-soft);
+  }
+
+  .sh-front {
+    fill: color-mix(in srgb, var(--home-accent) 82%, var(--lilac));
+  }
+
+  .sh-right {
+    fill: var(--home-accent);
+  }
+
+  .tr-top {
+    fill: var(--lilac);
+  }
+
+  .tr-front {
+    fill: color-mix(in srgb, var(--lilac) 72%, var(--home-accent));
+  }
+
+  .tr-right {
+    fill: color-mix(in srgb, var(--lilac) 52%, var(--home-accent));
+  }
+
+  .cup {
+    fill: color-mix(in srgb, var(--lilac) 45%, var(--home-accent));
+  }
+
+  /* the cup's floor, lighter, so its back wall reads as the shadow of a hollow */
+  .cup__floor {
+    fill: color-mix(in srgb, var(--lilac) 82%, var(--home-accent));
+  }
+
+  .egg__body {
+    fill: var(--paper);
+  }
+
+  .egg__line {
+    fill: none;
+  }
+
+  /* Tyll's note as one of Nory's panels: a thin ink outline, flat white, no shadow */
+  .art__card {
+    position: absolute;
+    inset-inline-end: 0;
+    top: 4%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 0;
+    padding: 14px 22px 14px 16px;
+    border: 1.2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  :global([dir='rtl']) .art__card {
+    padding: 12px 14px 12px 18px;
+  }
+
+  .art__check {
+    flex: none;
+    width: 30px;
+    height: auto;
+    fill: var(--home-accent);
+  }
+
+  .art__words {
+    display: grid;
+  }
+
+  .art__left {
+    color: var(--steel);
+    font-size: 13.5px;
+  }
+
+  .art__card strong {
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 600;
+  }
+
+  /* phones: the note sits above the tray, clear of the eggs */
+  @media (max-width: 600px) {
+    .art {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .art__card {
+      position: relative;
+      inset: auto;
+      order: -1;
+      margin-inline-end: 6px;
+      margin-bottom: -6px;
+      padding: 10px 16px 10px 12px;
+    }
+
+    .art__check {
+      width: 22px;
+    }
+  }
+
+  /* waiting: the tray full and no note (set at once); playing: the eggs are used, then the note lands */
+  :global(.is-armed [data-sol]:not(.is-on)) .egg--go {
+    opacity: 1;
+    transform: none;
+  }
+
+  .egg--go {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  :global(.is-armed [data-sol]:not(.is-on)) .art__card {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+
+  :global(.is-armed [data-sol].is-on) .egg--go {
+    transition:
+      opacity 0.32s ease var(--d),
+      transform 0.42s cubic-bezier(0.3, 0, 0.6, 1) var(--d);
+  }
+
+  :global(.is-armed [data-sol].is-on) .art__card {
+    transition:
+      opacity 0.4s ease 0.95s,
+      transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.95s;
+  }
+</style>

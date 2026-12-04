@@ -5,6 +5,8 @@ Checked 15–16 Oct 2026. Unsplash photos are under the free Unsplash License (h
 | File | Source | Licence |
 | --- | --- | --- |
 | public/media/hero/kitchen-*.webp (homepage hero, 29 Nov 2026) | https://www.pexels.com/photo/busy-new-york-restaurant-kitchen-at-night-32715528/ (Willian Justen de Vasconcellos; original 5413 x 3609) | Pexels License (free commercial use, no attribution required) |
+| home-stock.jpg | https://www.pexels.com/photo/kitchen-of-the-diner-2881888/ (Markus Winkler; homepage, card 02 Stock "What you have.", since 1 Dec 2026; 2000 x 1334) | Pexels License (free commercial use, no attribution required) |
+| home-waste.jpg | https://www.pexels.com/photo/plates-with-leftover-food-on-table-4997810/ (Rachel Claire; homepage, card 04 Waste "What you threw away.", since 1 Dec 2026; cropped so no glass is in frame; 1540 x 1173) | Pexels License (free commercial use, no attribution required) |
 | leak-stock.jpg | https://www.pexels.com/photo/chef-writing-notes-in-a-busy-restaurant-kitchen-35744593/ (jesus esteban; homepage, the four places, card 01 Stock, since 1 Dec 2026; cropped above the counter so a sign at its foot is out of frame; 2000 x 1010) | Pexels License (free commercial use, no attribution required) |
 | leak-purchasing.jpg | https://www.pexels.com/photo/vegetables-in-boxes-17452597/ (Annaëlle Quionquion; homepage, card 02 Purchasing, since 1 Dec 2026; 1600 x 2400) | Pexels License (free commercial use, no attribution required) |
 | leak-reconciliation.jpg | https://www.pexels.com/photo/hotel-reception-bell-and-receipt-spike-on-counter-40915806/ (Kuiyibo Campos; homepage, card 04 Reconciliation, since 1 Dec 2026; 1600 x 2400) | Pexels License (free commercial use, no attribution required) |
@@ -84,7 +86,7 @@ Removed on 2 Nov 2026: room service at a suite door, the kitchen pass and the co
 
 ## Fonts
 
-`public/fonts/source-sans-latin.woff2` and `source-sans-latin-ext.woff2`: Source Sans 3 by Adobe, SIL Open Font License 1.1. `public/fonts/newsreader-latin.woff2` and `newsreader-latin-ext.woff2`: Newsreader by Production Type, SIL Open Font License 1.1, reduced to weights 300 to 400 at a display optical size. `public/fonts/noto-naskh-arabic.woff2`: Noto Naskh Arabic by Google, SIL Open Font License 1.1. All from Google Fonts.
+`public/fonts/source-sans-latin.woff2` and `source-sans-latin-ext.woff2`: Source Sans 3 by Adobe, SIL Open Font License 1.1. `public/fonts/newsreader-latin.woff2` and `newsreader-latin-ext.woff2`: Newsreader by Production Type, SIL Open Font License 1.1, reduced to weights 300 to 400 at a display optical size. `public/fonts/noto-naskh-arabic.woff2`: Noto Naskh Arabic by Google, SIL Open Font License 1.1. All from Google Fonts. `public/fonts/inter-tight-latin.woff2` and `inter-tight-latin-ext.woff2` (3 Dec 2026, the site's text face since then): Inter Tight by The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1, licence in `public/fonts/inter-tight-OFL.txt`, variable 100 to 900, from the Fontsource package `@fontsource-variable/inter-tight` 5.1.1. Source Sans 3's files stay for the print and brand scripts.
 
 `public/fonts/noto-sans-arabic-var.woff2` and its nine-glyph subset `noto-sans-arabic-label.woff2` (the word العربية, for the language switch): Noto Sans Arabic (variable, Arabic subset) by Google, SIL Open Font License 1.1, from the Fontsource package @fontsource-variable/noto-sans-arabic 5.2.5.
 Removed on 18 Oct 2026 (no longer used): why-reception.jpg (receptionist at a front-desk computer; replaced by why-lobby.jpg at the owner's request).
@@ -99,3 +101,20 @@ On 11 Nov 2026 the solution pages and How it works first used three stills of th
 `src/assets/team/giulio.jpg`, `fynn.jpg`, `pawel.jpg` and `besher.jpg` (234 × 234, black and white): the founders' own portraits, cut from slide 15 of the owner's Tyll Partner Deck v5 (27 Nov 2026), for the About page.
 
 Homepage four places, 30 Nov 2026 to 1 Dec 2026 (replaced the next day as they did not show their problems): Pexels 4947388 (Maria Orlova, a restaurant kitchen), 12519455 (Mathias Reding, crates in a truck) and 34937962 (Eyüpcan Timur, a hotel lobby desk); not kept in the folder.
+
+## Homepage clips (public/media/places/, 2 Dec 2026)
+
+| File | Source | Licence |
+|---|---|---|
+| stock.mp4, stock.jpg | https://www.pexels.com/video/stacks-of-cheese-wheels-in-storage-room-39019814/ (histoires à croquer on Pexels; cropped to 4:5, slowed to 0.8x, graded darker and warmer, 8 s loop) | Pexels License (free commercial use, no attribution required) |
+| sales.mp4, sales.jpg | https://www.pexels.com/video/chefs-preparing-food-in-restaurant-9978267/ (Omar Zahid on Pexels; cropped to 4:5 around the bowl at the pass, graded, 8 s loop) | Pexels License (free commercial use, no attribution required) |
+
+## Homepage, rebuilt 2 Dec 2026 (`src/components/home2/`)
+
+| File | Source | Licence |
+|---|---|---|
+| home2-kitchen.jpg | The live hero photograph (Pexels 32715528, Willian Justen de Vasconcellos), cropped to its top 800 of 1080 px so the lit bottle at the pass never shows | Pexels License |
+| home2-purchasing.jpg | https://www.pexels.com/photo/vegetables-in-wooden-boxes-13631759/ (wr heustis) | Pexels License (free commercial use, no attribution required) |
+| home2-stock.jpg | https://www.pexels.com/photo/man-in-chef-uniform-looking-at-a-clipboard-he-is-holding-6050335/ (Gustavo Fring) | Pexels License |
+| home2-waste.jpg | https://www.pexels.com/photo/pile-of-organic-waste-14824327/ (Denise Nys) | Pexels License |
+| home2-service.jpg | https://www.pexels.com/photo/waiters-distributing-dinner-with-beef-25809279/ (Matheus Bertelli) | Pexels License |

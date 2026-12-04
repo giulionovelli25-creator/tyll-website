@@ -56,6 +56,36 @@
   src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
 }
 
+/* Inter Tight (3 Dec 2026, the owner's pick "D": Newsreader Regular for headings, Inter Tight for everything else;
+   SIL Open Font License, public/fonts/inter-tight-OFL.txt; variable, 100 to 900) */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-tight-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-tight-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Arial shaped to Inter Tight's size, so the swap barely moves the page */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 98%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 @font-face {
   font-family: 'Sans Fallback';
   src: local('Arial');
@@ -126,10 +156,12 @@
   --cloud: #fafbfc;
   /* The site's one accent for About us and the deep chapters. Indigo (#3b3f9c, with lilac and a deep indigo band) from
      27 Nov 2026; on 29 Nov 2026 (the owner: "the blue color is not my favorite") the product's own teal, with sage on
-     dark and the deep teal band (--teal-night) */
-  --accent: #0f5e58;
-  --accent-soft: #e1eeec;
-  --accent-hover: #0a403c;
+     dark and the deep teal band (--teal-night). Since 1 Dec 2026 (an independent review: five accent systems, page by
+     page) the homepage's indigo again, so the homepage, the solution pages, About us and Security share one accent; the
+     Sustainability page keeps its own greens */
+  --accent: #3b3f9c;
+  --accent-soft: #ececf8;
+  --accent-hover: #2a2d7a;
   --on-dark: #f4f5f7;
   --on-dark-muted: rgb(var(--on-dark-rgb) / 0.74);
   --black: #000000;
@@ -311,7 +343,7 @@
   --gold-soft: rgb(var(--amber-rgb) / 0.12);
 
   /* Type */
-  --font: 'Source Sans 3', 'Sans Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Inter Tight', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: Newsreader, 'Serif Fallback', 'Times New Roman', serif;
   --fs-hero: clamp(2.625rem, 1.2rem + 3.4vw, 4.5rem); /* 56 to 72 px on desktop */
   --fs-display: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
@@ -462,7 +494,7 @@ h2,
 h3,
 .display {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0.002em;
   line-height: 1.16;
   text-wrap: balance;
@@ -640,7 +672,7 @@ a {
 
 /* Arabic: Arabic script has no tracking and needs taller lines than Latin display type */
 html[lang='ar'] {
-  --font: 'Tyll Arabic', 'Source Sans 3', 'Sans Fallback', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font: 'Tyll Arabic', 'Inter Tight', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --font-display: 'Tyll Arabic Serif', Newsreader, 'Serif Fallback', serif;
 }
 

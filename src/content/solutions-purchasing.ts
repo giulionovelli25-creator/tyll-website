@@ -58,7 +58,7 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     photo: tilePredictions,
     photoFocus: '50% 50%',
     tilePoints: [
-      t('Quantities from bookings, events, occupancy and real use. No AI picks a number.', 'Mengen aus Reservierungen, Events, Belegung und echtem Verbrauch. Keine KI wählt eine Zahl.', 'كميات من الحجوزات والفعاليات والإشغال والاستهلاك الفعلي. لا يختار الذكاء الاصطناعي أي رقم.', 'Quantità da prenotazioni, eventi, occupazione e consumi reali. Nessuna IA sceglie un numero.'),
+      t('Quantities from bookings, events, occupancy and real use, with the working shown on every line.', 'Mengen aus Reservierungen, Events, Belegung und echtem Verbrauch, mit der Rechnung in jeder Zeile.', 'كميات من الحجوزات والفعاليات والإشغال والاستهلاك الفعلي، مع طريقة الحساب في كل سطر.', 'Quantità da prenotazioni, eventi, occupazione e consumi reali, con il calcolo mostrato su ogni riga.'),
       t('Par levels and top-ups for every outlet.', 'Meldebestände und Auffüllungen für jedes Outlet.', 'مستويات المخزون وتزويد كل منفذ.', 'Livelli di riordino e rifornimenti per ogni punto vendita.'),
       t('Deliveries at risk, before they run you short.', 'Lieferungen mit Risiko, bevor etwas fehlt.', 'التوصيلات المعرضة للتأخير، قبل أن ينقصك شيء.', 'Consegne a rischio, prima che ti manchi qualcosa.'),
     ],
@@ -122,7 +122,7 @@ export const purchasing: Record<'forecasting' | 'auto' | 'deliveries', Solution>
     intro: t('Tyll places the routine orders for you, within the limits you set.', 'Tyll gibt die Routinebestellungen für Sie auf, innerhalb der Grenzen, die Sie setzen.', 'يرسل Tyll الطلبات الروتينية نيابةً عنك، ضمن الحدود التي تضعها.', 'Tyll invia gli ordini di routine per te, entro i limiti che fissi.'),
     detail: {
       figure: t('€1,565', '1.565 €', '€1,565', '1.565 €'),
-      label: t('ordered at 06:00, with no one having to approve', 'um 06:00 bestellt, ohne dass jemand freigeben musste', 'طُلبت الساعة 06:00 دون حاجة إلى موافقة أحد', 'ordinati alle 06:00, senza che nessuno dovesse approvare'),
+      label: t('ordered at 06:00, within the limits you set', 'um 06:00 bestellt, innerhalb Ihrer Limits', 'طُلبت الساعة 06:00 ضمن الحدود التي وضعتها', 'ordinati alle 06:00, entro i limiti che hai fissato'),
       rows: [
         { k: t('Orders sent to suppliers', 'An Lieferanten gesendet', 'طلبات أُرسلت إلى المورّدين', 'Ordini inviati ai fornitori'), v: t('2', '2', '2', '2') },
         { k: t('Waiting for approval', 'Wartet auf Freigabe', 'بانتظار الموافقة', 'In attesa di approvazione'), v: t('€1,203', '1.203 €', '€1,203', '1.203 €') },

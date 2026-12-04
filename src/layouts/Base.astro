@@ -57,7 +57,7 @@ const locales = langsOf(page);
     <!-- The browser bar's colour: a meta tag cannot read the CSS tokens, so these repeat --night-0 and --page (#ffffff) -->
     <meta name="theme-color" content={overHero ? '#090c12' : '#ffffff'} />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/source-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
     {lang === 'ar' && <link rel="preload" href="/fonts/noto-naskh-arabic.woff2" as="font" type="font/woff2" crossorigin />}
     <slot name="head" />
     <!-- Arriving at #section: jump there at once rather than with the site's smooth scrolling, which photographs still

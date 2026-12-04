@@ -6,9 +6,10 @@ import { t, type PageSource } from './types';
 
 export const page: PageSource = {
   key: 'stock',
+  // (1 Dec 2026) the film's strongest figure, the wagyu at risk, in place of "1 item to order today"
   callout: {
-    figure: t('1', '1', '1', '1'),
-    label: t('item to order today', 'Artikel heute bestellen', 'صنف يجب طلبه اليوم', 'articolo da ordinare oggi'),
+    figure: t('€159', '159 €', '€159', '159 €'),
+    label: t('at risk before lunch tomorrow', 'gefährdet bis morgen Mittag', 'معرّضة للخطر قبل غداء الغد', 'a rischio prima del pranzo di domani'),
   },
   howSteps: [
     t('Reads your till, deliveries and waste', 'Liest Kasse, Lieferungen und Abfall', 'يقرأ نقطة البيع والتوريدات والهدر', 'Legge cassa, consegne e sprechi'),
@@ -24,7 +25,7 @@ export const page: PageSource = {
     {
       label: t('Service', 'Service', 'الخدمة', 'Servizio'),
       without: t("Items run out without warning.", "Artikel gehen ohne Vorwarnung aus.", "تنفد الأصناف دون إنذار.", "Gli articoli finiscono senza preavviso."),
-      with: t('What runs out first, shows first.', 'Was zuerst ausgeht, steht zuerst da.', 'ما ينفد أولًا يظهر أولًا.', 'Ciò che finisce per primo, compare per primo.'),
+      with: t('Items about to run out are at the top of the list.', 'Was bald ausgeht, steht oben auf der Liste.', 'ما يوشك أن ينفد يظهر في أعلى القائمة.', 'Ciò che sta per finire è in cima alla lista.'),
     },
     // 30 Nov 2026: Stock takes is part of this page, so its gap takes the third row
     { label: t('Missing stock', 'Fehlbestand', 'المخزون المفقود', 'Merce mancante'), from: 'takes', pair: [1, 1] },
@@ -56,7 +57,7 @@ export const page: PageSource = {
     },
     {
       q: t('How accurate are the numbers?', 'Wie genau sind die Zahlen?', 'ما مدى دقة الأرقام؟', 'Quanto sono precisi i numeri?'),
-      a: t("Estimates, worked out nightly from sales, deliveries and waste.", "Schätzungen, jede Nacht aus Verkäufen, Lieferungen und Abfall berechnet.", "تقديرات تُحسب كل ليلة من المبيعات والتوريدات والهدر.", "Stime, calcolate ogni notte da vendite, consegne e sprechi."),
+      a: t("They are estimates from sales, deliveries and logged waste, updated every night. A spot check on a few items keeps them close.", "Es sind Schätzungen aus Verkäufen, Lieferungen und erfasstem Abfall, jede Nacht aktualisiert. Stichproben bei wenigen Artikeln halten sie genau.", "هي تقديرات من المبيعات والتوريدات والهدر المسجّل، تُحدَّث كل ليلة. والفحص السريع لبعض الأصناف يبقيها دقيقة.", "Sono stime da vendite, consegne e sprechi registrati, aggiornate ogni notte. Un controllo a campione su pochi articoli le mantiene precise."),
     },
     {
       q: t('Does it replace our stock system?', 'Ersetzt es unser Warenwirtschaftssystem?', 'هل يحل محل نظام المخزون لدينا؟', 'Sostituisce il nostro sistema di magazzino?'),

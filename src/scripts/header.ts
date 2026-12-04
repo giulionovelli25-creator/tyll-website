@@ -117,4 +117,4 @@ addEventListener('keydown', (e) => {
     burger.focus();
   }
 });
-matchMedia('(min-width: 1100px)').addEventListener('change', (e) => e.matches && setMenu(false));
+matchMedia('(min-width: 1240px)').addEventListener('change', (e) => e.matches && setMenu(false));

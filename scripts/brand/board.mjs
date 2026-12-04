@@ -45,7 +45,7 @@ const html = `<!doctype html><meta charset="utf-8"><style>${fontsCss()}
 @page{size:1920px 1240px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:${tok('sand-400')}}
-body{width:1920px;padding:44px 48px 48px;font:16px/1.45 'Source Sans 3',sans-serif;color:${INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:1920px;padding:44px 48px 48px;font:16px/1.45 'Inter Tight',sans-serif;color:${INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .top{display:flex;justify-content:space-between;align-items:center;height:40px;margin-bottom:20px;font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:${STEEL}}
 .top .l{display:flex;align-items:center;gap:18px}.top .l svg{height:22px}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:420px 340px 340px;gap:16px}
@@ -68,8 +68,8 @@ body{width:1920px;padding:44px 48px 48px;font:16px/1.45 'Source Sans 3',sans-ser
 .type-t{grid-column:7/10;grid-row:2;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:26px 30px 28px}
 .type-t .row{display:flex;align-items:flex-end;gap:26px;width:100%}
 .aa{font-size:118px;line-height:.86}
-.aa.serif{font-family:'Newsreader';font-weight:300}
-.aa.sans{font-family:'Source Sans 3';font-weight:600;font-size:96px}
+.aa.serif{font-family:'Newsreader';font-weight:400}
+.aa.sans{font-family:'Inter Tight';font-weight:600;font-size:96px}
 .fn{font-size:13px;color:${STEEL};margin-top:14px;display:flex;justify-content:space-between;width:100%}
 .fn b{color:${INK};font-weight:600;display:block;font-size:14px}
 /* 5 icon */
@@ -84,7 +84,7 @@ body{width:1920px;padding:44px 48px 48px;font:16px/1.45 'Source Sans 3',sans-ser
 .ph svg{width:62%;position:relative;z-index:2}
 /* 7 headline */
 .head-t{grid-column:4/7;grid-row:3;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:58px 32px 30px}
-.head-t h2{font:300 34px/1.12 'Newsreader',serif;letter-spacing:-.005em}
+.head-t h2{font:400 34px/1.12 'Newsreader',serif;letter-spacing:-.005em}
 .ticks{list-style:none;font-size:14.5px;color:#3d424a;margin:16px 0 0}
 .ticks li{padding-left:24px;position:relative;margin-bottom:4px}
 .ticks li::before{content:'';position:absolute;left:2px;top:6px;width:11px;height:6px;border-left:1.7px solid ${INK};border-bottom:1.7px solid ${INK};transform:rotate(-45deg)}
@@ -116,7 +116,7 @@ body{width:1920px;padding:44px 48px 48px;font:16px/1.45 'Source Sans 3',sans-ser
   <div class="t col-t">${swatches.map(([n, h, fg]) => `<div class="sw" style="background:${h};color:${fg}"><b>${n}</b><span>${h}</span></div>`).join('')}</div>
   <div class="t type-t"><span class="cap">Typography</span>
     <div class="row"><span class="aa serif">Aa</span><span class="aa sans">Aa</span></div>
-    <div class="fn"><div><b>Newsreader Light</b>Headlines</div><div><b>Source Sans 3</b>Text and buttons</div></div></div>
+    <div class="fn"><div><b>Newsreader Regular</b>Headlines</div><div><b>Inter Tight</b>Text and buttons</div></div></div>
   <div class="t icon-t"><span class="cap">Icon</span><div class="app">${check('#fff')}</div><div class="av">${check(INK)}</div></div>
   <div class="t ph"><span class="cap">On photography</span>${logo('#fff')}</div>
   <div class="t head-t"><span class="cap">Voice</span><div><h2>Know what your hotel lost last night.</h2>

@@ -19,7 +19,6 @@
 //    with its kind, and the buttons and search are hidden.
 // Copy: src/content/security.ts (see its header for why it says "no card numbers or guest data" and "the systems
 // below", not "nothing" and "everything"). The version before this one is in review/backup-2026-11-29-security/.
-import NextPages from '../NextPages.astro';
 import Base from '../../layouts/Base.astro';
 import SilverWave from '../SilverWave.astro';
 import SolutionIcon from '../SolutionIcon.astro';
@@ -189,7 +188,7 @@ const kinds = [
     </div>
   </section>
 
-  <NextPages lang={lang} current="security" tight />
+  <!-- (2 Dec 2026, an independent review: "Keep exploring" on seven pages read as a template) not on this page -->
 
   <section class="close on-dark" data-dark aria-labelledby="sec-final">
     <SilverWave phase={0.4} move tone="dark" />
@@ -228,12 +227,11 @@ const kinds = [
 
   .sec-top__label {
     margin: 0;
-    color: var(--sage-light);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    color: var(--lilac);
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   /* Arabic has no mono face: the label in the text face, a step larger */
@@ -249,7 +247,7 @@ const kinds = [
     color: rgb(var(--on-dark-rgb));
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.04;
     text-wrap: balance;
   }
@@ -331,7 +329,7 @@ const kinds = [
     margin: 0;
     font-family: var(--font-display);
     font-size: var(--fs-h2);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.1;
     text-wrap: balance;
   }
@@ -408,11 +406,10 @@ const kinds = [
     grid-column: 2;
     margin: 0.2rem 0 0;
     color: var(--accent);
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
   /* Arabic has no mono face: the label in the text face, a step larger */
@@ -503,7 +500,7 @@ const kinds = [
     margin: 0;
     font-family: var(--font-display);
     font-size: var(--fs-h2);
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.1;
     text-wrap: balance;
   }

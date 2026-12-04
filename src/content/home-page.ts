@@ -144,12 +144,28 @@ export const band = {
       lost: t('Lost in the last 30 days', 'In den letzten 30 Tagen verloren', 'خسارة آخر 30 يومًا', 'Perso negli ultimi 30 giorni'),
       total: t('€11,228', '11.228 €', '€11,228', '11.228 €'),
       split: t(
-        'Yesterday: €52 lost. Saved so far: €4,634.',
-        'Gestern: 52 € verloren. Bisher gespart: 4.634 €.',
-        'أمس: خسارة €52. التوفير حتى الآن: €4,634.',
-        'Ieri: 52 € persi. Risparmiati finora: 4.634 €.',
+        'Saved so far: €4,634. Still open: 13 flagged bills, €1,237 at risk.',
+        'Bisher gespart: 4.634 €. Noch offen: 13 markierte Rechnungen, 1.237 € gefährdet.',
+        'التوفير حتى الآن: €4,634. ما زالت مفتوحة: 13 فاتورة مُعلَّمة، €1,237 معرّضة للخطر.',
+        'Risparmiati finora: 4.634 €. Ancora aperti: 13 conti segnalati, 1.237 € a rischio.',
       ),
     },
+  },
+  // (2 Dec 2026, the owner: "there is enough demo talk and examples in the solution pages") what the 7 AM email holds,
+  // in plain words, with no demo hotel or figures; every point is one the site already makes
+  email: {
+    // (2 Dec 2026, the owner: the large 07:00 alone and "before service, to each manager you pick" were confusing) the
+    // time reads as a sentence, "Every morning at 07:00", and the line says who gets the email and when
+    when: t('Every morning at', 'Jeden Morgen um', 'كل صباح في الساعة', 'Ogni mattina alle'),
+    time: '07:00',
+    // (2 Dec 2026, the owner: the three columns were "not nice", start from scratch) what the email holds and who gets
+    // it, in one line under the heading; no figures
+    line: t(
+      'What you lost, where it went and what to fix first. Sent to the managers you choose, before the day starts.',
+      'Was Sie verloren haben, wohin es ging und was zuerst zu tun ist. An die Führungskräfte, die Sie auswählen, bevor der Tag beginnt.',
+      'ما خسرته، وأين ذهب، وما تصلحه أولًا. تصل إلى المديرين الذين تختارهم، قبل أن يبدأ اليوم.',
+      'Cosa hai perso, dove è finito e cosa sistemare per primo. Ai responsabili che scegli, prima che inizi la giornata.',
+    ),
   },
   // 30 Nov 2026: "Works with the systems you already run" is now the caption over the logos (`home.works.title`)
   small: t('Read only. Nothing to install.', 'Nur lesend. Nichts zu installieren.', 'للقراءة فقط. لا شيء للتثبيت.', 'Sola lettura. Niente da installare.'),
@@ -164,59 +180,89 @@ export const band = {
     name, what it knows, and where it sits and what it cannot tell you. Then one line on what Tyll does with all four. No
     links to the solution pages. */
 export const sources = {
+  // (1 Dec 2026, after an independent review: the first headline read as a riddle) plain and concrete
+  // (2 Dec 2026, the owner: "less awkward") where the numbers live, then that nobody compares them; the line says Tyll does
   title: t(
-    'The answers are already in your kitchen. Just not in one place.',
-    'Die Antworten liegen schon in Ihrer Küche. Nur nicht an einem Ort.',
-    'الإجابات موجودة بالفعل في مطبخك، لكنها ليست في مكان واحد.',
-    'Le risposte sono già nella tua cucina. Solo non in un unico posto.',
+    'Your kitchen keeps its numbers in four places. Nobody puts them side by side.',
+    'Ihre Küche führt ihre Zahlen an vier Orten. Niemand legt sie nebeneinander.',
+    'يحتفظ مطبخك بأرقامه في أربعة أماكن. ولا أحد يضعها جنبًا إلى جنب.',
+    'La tua cucina tiene i numeri in quattro posti. Nessuno li mette uno accanto all’altro.',
   ),
   line: t(
-    'Tyll puts all four side by side every night, so what goes missing between them shows up the next morning.',
-    'Tyll legt alle vier jede Nacht nebeneinander. So zeigt sich am nächsten Morgen, was dazwischen verloren geht.',
-    'يضع Tyll الأربعة جنبًا إلى جنب كل ليلة، فيظهر في الصباح التالي ما يضيع بينها.',
-    'Tyll li mette tutti e quattro uno accanto all’altro ogni notte, così ciò che si perde nel mezzo emerge la mattina dopo.',
+    'Every night Tyll compares your deliveries, stock, sales and waste. By 7 AM you know what does not add up.',
+    'Jede Nacht vergleicht Tyll Ihre Lieferungen, Ihren Bestand, Ihre Verkäufe und Ihren Abfall. Um 7 Uhr wissen Sie, was nicht aufgeht.',
+    'كل ليلة يقارن Tyll توريداتك ومخزونك ومبيعاتك وهدرك. وفي السابعة صباحًا تعرف ما الذي لا يتطابق.',
+    'Ogni notte Tyll confronta consegne, scorte, vendite e sprechi. Alle 7 sai cosa non torna.',
   ),
   // the lead-in to the 18% under the cards (it follows the last card, the bin)
   close: t('And what ends up in the bin adds up.', 'Und was im Müll landet, summiert sich.', 'وما ينتهي في سلة المهملات يتراكم.', 'E ciò che finisce nel bidone si accumula.'),
+  // (2 Dec 2026, the scroll story) the name of the four steps' progress line, and the cue under the intro
+  steps: t('The four places', 'Die vier Orte', 'الأماكن الأربعة', 'I quattro posti'),
+  cue: t('Scroll to see each one', 'Scrollen Sie, um jeden zu sehen', 'مرّر لترى كلًّا منها', 'Scorri per vederli uno per uno'),
+  // (2 Dec 2026, after the rating) one quiet way on after the fourth place: the Solutions page (no demo)
+  more: t('See how Tyll handles all four', 'So geht Tyll alle vier an', 'اكتشف كيف يتعامل Tyll مع الأربعة', 'Scopri come Tyll gestisce tutti e quattro'),
+  // (2 Dec 2026, the owner: "not super professional"; rewritten from scratch) each place: `title`, the problem stated as a
+  // fact in the serif; `with`, one plain line on what Tyll does (each one the site already says elsewhere); `label`, the
+  // place's name for the progress line and for phones
   items: [
     {
-      label: t('01 · Deliveries', '01 · Lieferungen', '01 · التوريدات', '01 · Consegne'),
-      title: t('What you bought.', 'Was Sie gekauft haben.', 'ما اشتريته.', 'Cosa hai comprato.'),
-      text: t(
-        'On supplier invoices, with every price. They don’t say what was used.',
-        'Auf den Lieferantenrechnungen, mit jedem Preis. Was verbraucht wurde, steht dort nicht.',
-        'في فواتير الموردين، بكل سعر. لكنها لا تقول ما الذي استُخدم.',
-        'Sulle fatture dei fornitori, con ogni prezzo. Non dicono cosa è stato usato.',
+      label: t('Deliveries', 'Lieferungen', 'التوريدات', 'Consegne'),
+      title: t(
+        'You pay for what arrives, not for what you use.',
+        'Sie bezahlen, was geliefert wird, nicht was Sie verbrauchen.',
+        'تدفع ثمن ما يصل، لا ما تستخدمه.',
+        'Paghi ciò che arriva, non ciò che usi.',
+      ),
+      with: t(
+        'Tyll checks every delivery and invoice against what you ordered.',
+        'Tyll prüft jede Lieferung und Rechnung gegen Ihre Bestellung.',
+        'يطابق Tyll كل توريد وفاتورة مع ما طلبته.',
+        'Tyll confronta ogni consegna e fattura con ciò che hai ordinato.',
       ),
     },
     {
-      label: t('02 · Stock', '02 · Bestand', '02 · المخزون', '02 · Scorte'),
-      title: t('What you have.', 'Was Sie haben.', 'ما لديك.', 'Cosa hai.'),
-      text: t(
-        'On a clipboard, counted when someone has time. Out of date by the next delivery.',
-        'Auf dem Klemmbrett, gezählt, wenn jemand Zeit hat. Mit der nächsten Lieferung schon veraltet.',
-        'على لوح الجرد، يُعدّ حين يتوفر الوقت. ويصبح قديمًا مع التوريد التالي.',
-        'Su un foglio di inventario, contato quando qualcuno ha tempo. Già superato alla consegna successiva.',
+      label: t('Stock', 'Bestand', 'المخزون', 'Scorte'),
+      title: t(
+        'Your stock count is out of date the day after you do it.',
+        'Ihre Inventur ist am Tag danach schon veraltet.',
+        'جردك للمخزون يصبح قديمًا في اليوم التالي.',
+        'Il tuo inventario è già vecchio il giorno dopo.',
+      ),
+      with: t(
+        'Tyll works out what is on the shelf every night, from sales, deliveries and logged waste.',
+        'Tyll berechnet jede Nacht, was im Regal steht, aus Verkäufen, Lieferungen und erfasstem Abfall.',
+        'يحسب Tyll كل ليلة ما على الرف، من المبيعات والتوريدات والهدر المسجَّل.',
+        'Tyll calcola ogni notte cosa c’è sullo scaffale, da vendite, consegne e sprechi registrati.',
       ),
     },
     {
-      label: t('03 · Sales', '03 · Verkäufe', '03 · المبيعات', '03 · Vendite'),
-      title: t('What you sold.', 'Was Sie verkauft haben.', 'ما بعته.', 'Cosa hai venduto.'),
-      text: t(
-        'In the till, bill by bill. It doesn’t know what the kitchen sent out.',
-        'In der Kasse, Rechnung für Rechnung. Was die Küche herausgegeben hat, weiß sie nicht.',
-        'في الكاشير، فاتورة بفاتورة. لكنه لا يعرف ما الذي أخرجه المطبخ.',
-        'Nella cassa, conto per conto. Non sa cosa è uscito dalla cucina.',
+      label: t('Sales', 'Verkäufe', 'المبيعات', 'Vendite'),
+      title: t(
+        'The till knows what was billed, not what left the kitchen.',
+        'Die Kasse kennt, was berechnet wurde, nicht was die Küche verlassen hat.',
+        'يعرف الكاشير ما فُوتر، لا ما خرج من المطبخ.',
+        'La cassa sa cosa è stato battuto, non cosa è uscito dalla cucina.',
+      ),
+      with: t(
+        'Tyll checks every bill overnight against what the kitchen and bar sent.',
+        'Tyll prüft jede Rechnung über Nacht gegen das, was Küche und Bar herausgegeben haben.',
+        'يطابق Tyll كل فاتورة ليلًا مع ما أخرجه المطبخ والبار.',
+        'Tyll confronta ogni conto di notte con ciò che cucina e bar hanno servito.',
       ),
     },
     {
-      label: t('04 · Waste', '04 · Abfall', '04 · الهدر', '04 · Sprechi'),
-      title: t('What you threw away.', 'Was Sie weggeworfen haben.', 'ما رميته.', 'Cosa hai buttato.'),
-      text: t(
-        'In the bin, rarely written down. So it shows up nowhere else.',
-        'Im Mülleimer, selten notiert. Deshalb taucht es nirgends sonst auf.',
-        'في سلة المهملات، ونادرًا ما يُسجَّل. لذلك لا يظهر في أي مكان آخر.',
-        'Nel bidone, raramente annotato. Per questo non compare da nessun’altra parte.',
+      label: t('Waste', 'Abfall', 'الهدر', 'Sprechi'),
+      title: t(
+        'Most waste never gets written down.',
+        'Der meiste Abfall wird nie notiert.',
+        'معظم الهدر لا يُسجَّل أبدًا.',
+        'La maggior parte degli sprechi non viene mai annotata.',
+      ),
+      with: t(
+        'Your team logs it in two taps, and it shows up in the next morning’s brief.',
+        'Ihr Team erfasst ihn mit zwei Fingertipps, und er steht im Morgenbericht des nächsten Tages.',
+        'يسجّله فريقك بلمستين، فيظهر في الموجز الصباحي في اليوم التالي.',
+        'Il team lo registra in due tocchi, e compare nel brief del mattino dopo.',
       ),
     },
   ],
@@ -328,14 +374,14 @@ export const systems = {
 export const finale = {
   title: t('Book a personalised demo.', 'Buchen Sie eine persönliche Demo.', 'احجز عرضًا توضيحيًا مخصصًا لك.', 'Prenota una demo personalizzata.'),
   line: t(
-    '15 minutes about your kitchen, outlets and purchasing. Then a free 30 day pilot on your own data.',
+    '15 minutes about your kitchen, outlets and purchasing. Then a free 30-day pilot on your own data.',
     '15 Minuten über Ihre Küche, Ihre Outlets und Ihren Einkauf. Danach ein kostenloser Pilot über 30 Tage mit Ihren eigenen Daten.',
     '15 دقيقة عن مطبخك ومنافذك ومشترياتك، ثم تجربة مجانية لمدة 30 يومًا على بياناتك أنت.',
     '15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Poi un pilota gratuito di 30 giorni sui tuoi dati.',
   ),
   ticks: [
-    t('Free 30 day pilot', 'Kostenloser Pilot über 30 Tage', 'تجربة مجانية لمدة 30 يومًا', 'Pilota gratuito di 30 giorni'),
-    t('First brief within 48 hours', 'Erster Morgenbericht in 48 Stunden', 'أول موجز صباحي خلال 48 ساعة', 'Primo brief del mattino entro 48 ore'),
+    t('Free 30-day pilot', 'Kostenloser Pilot über 30 Tage', 'تجربة مجانية لمدة 30 يومًا', 'Pilota gratuito di 30 giorni'),
+    t('Free purchasing report within 48 hours', 'Kostenloser Einkaufsbericht in 48 Stunden', 'تقرير مشتريات مجاني خلال 48 ساعة', 'Report acquisti gratuito entro 48 ore'),
     t('No savings found, nothing to pay', 'Keine Einsparung, nichts zu zahlen', 'إن لم نجد توفيرًا، فلا تدفع شيئًا', 'Nessun risparmio trovato, niente da pagare'),
   ],
   report: t(
@@ -348,12 +394,19 @@ export const finale = {
 };
 
 /** The closing call to action, on the night with the wave */
+/** The Solutions page's and the hotel groups page's closing lines (1 Dec 2026) */
+export const closeLines = {
+  solutions: t('Find out which of the four costs you most.', 'Finden Sie heraus, welcher der vier Bereiche Sie am meisten kostet.', 'اكتشف أيّ المواضع الأربعة يكلّفك أكثر.', 'Scopri quale dei quattro ti costa di più.'),
+  groups: t('See how Tyll would run across your group.', 'Sehen Sie, wie Tyll in Ihrer ganzen Gruppe laufen würde.', 'شاهد كيف سيعمل Tyll في مجموعتك كلها.', 'Guarda come funzionerebbe Tyll in tutto il tuo gruppo.'),
+};
+
 export const close = {
   title: t('See it on your own numbers.', 'Sehen Sie es an Ihren eigenen Zahlen.', 'شاهده على أرقامك أنت.', 'Guardalo sui tuoi numeri.'),
   text: t(
-    'A 15 minute call about your kitchen, outlets and purchasing. Then a free 30 day pilot on your own data.',
+    'A 15-minute call about your kitchen, outlets and purchasing. Then a free 30-day pilot on your own data.',
     'Ein Gespräch von 15 Minuten über Ihre Küche, Ihre Outlets und Ihren Einkauf. Danach ein kostenloser Pilot über 30 Tage mit Ihren eigenen Daten.',
     'مكالمة مدتها 15 دقيقة عن مطبخك ومنافذك ومشترياتك، ثم تجربة مجانية لمدة 30 يومًا على بياناتك أنت.',
     'Una chiamata di 15 minuti sulla tua cucina, i tuoi punti vendita e i tuoi acquisti. Poi un pilota gratuito di 30 giorni sui tuoi dati.',
   ),
 };
+

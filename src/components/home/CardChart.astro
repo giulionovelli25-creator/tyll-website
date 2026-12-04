@@ -1,0 +1,446 @@
+---
+// The scrolling cards' charts (3 Dec 2026). Each plays the loss and then Tyll's catch lands on the spot where it
+// happened, as a small note with the Tyll check: 0 the shelf falling day by day under a count sheet that stays at 18,
+// caught in the gap it leaves; 1 six deliveries, one short of its invoice, caught on that bar; 2 use-by days left for six
+// items in the cold room, the cream nearly out, caught before it goes; 3 sixty bills checked one after another, one
+// caught. Illustrative; the card says so. The chart is decorative for screen readers; the note is read with the card.
+// The state classes (`is-armed`, `is-on`, `was-on`) come from Home2.astro's script; without them it stands, finished.
+import { SHORT, LONG } from '../../config/mark';
+
+interface Props {
+  kind: number;
+  note: string;
+  /** the chart's own words: the line's start and end, the bars' key, what the rows or the grid are */
+  labels: string[];
+}
+const { kind, note, labels } = Astro.props;
+const pts = [18, 12, 9, 6, 4, 3].map((kg, i) => [12 + i * 47, 136 - kg * 6.2]);
+const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' ');
+const area = `M12 ${pts[0][1]} L${pts.map(([x, y]) => `${x} ${y}`).join(' L')} L${pts[5][0]} ${pts[0][1]} Z`;
+const bars = [54, 70, 44, 63, 50, 58];
+const days = [92, 8, 64, 48, 78, 36];
+---
+
+<div class={`cg cg--${kind}`}>
+  <div class="cg__in">
+  <div class="cg__box">
+    {
+      kind === 0 && (
+        <svg class="cg__line" viewBox="0 0 260 140" aria-hidden="true">
+          <path class="base" d={`M4 139 H${pts[5][0] + 8}`} />
+          <path class="gap" d={area} />
+          <path class="sheet" d={`M12 ${pts[0][1]} H${pts[5][0]}`} />
+          <path class="real" d={line} pathLength="100" />
+          {pts.map(([x, y], i) => <circle class:list={['pt', i === 5 && 'pt--end']} cx={x} cy={y} r={i === 5 ? 6 : 3} style={`--k:${i}`} />)}
+        </svg>
+      )
+    }
+    {
+      kind === 1 && (
+        <div class="cg__bars" aria-hidden="true">
+          {bars.map((h, k) => (
+            <span style={`--h:${h}%;--f:${k === 3 ? 5 / 6 : 1};--k:${k}`} class:list={[k === 3 && 'is-it']}>
+              <i />
+            </span>
+          ))}
+        </div>
+      )
+    }
+    {
+      kind === 2 && (
+        <div class="cg__days" aria-hidden="true">
+          {days.map((d, k) => (
+            <span style={`--d:${d}%;--k:${k}`} class:list={[k === 1 && 'is-it']}>
+              <i />
+            </span>
+          ))}
+        </div>
+      )
+    }
+    {
+      kind === 3 && (
+        <div class="cg__bills" aria-hidden="true">
+          {Array.from({ length: 60 }, (_, k) => <i class:list={[k === 37 && 'is-it']} style={`--k:${k}`} />)}
+        </div>
+      )
+    }
+    <p class="cg__note">
+      <svg viewBox="-1 -1 77 72" aria-hidden="true"><path d={SHORT} /><path d={LONG} /></svg>
+      <span>{note}</span>
+    </p>
+  </div>
+  <p class:list={['cg__axis', kind === 1 && 'cg__axis--key']}>
+    {kind === 1 ? (
+      <>
+        <span class="key key--inv">{labels[0]}</span>
+        <span class="key key--del">{labels[1]}</span>
+      </>
+    ) : (
+      labels.map((x) => <span>{x}</span>)
+    )}
+  </p>
+  </div>
+</div>
+
+<style>
+  .cg {
+    display: grid;
+    justify-items: end;
+    align-items: end;
+  }
+
+  .cg__in {
+    display: grid;
+    gap: 12px;
+  }
+
+  .cg--1 .cg__in,
+  .cg--2 .cg__in,
+  .cg--3 .cg__in {
+    width: min(100%, 300px);
+  }
+
+  /* the chart's own words, as wide as the chart and never wider */
+  .cg__axis {
+    contain: inline-size;
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    max-width: none;
+    margin: 0;
+    color: var(--steel);
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .cg--2 .cg__axis,
+  .cg--3 .cg__axis {
+    justify-content: flex-start;
+  }
+
+  .cg__axis--key {
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .key {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .key::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .key--inv::before {
+    border: 1.5px dashed var(--home-accent);
+  }
+
+  .key--del::before {
+    background: var(--home-accent);
+  }
+
+  .cg__box {
+    position: relative;
+    height: var(--cg-h, 190px);
+  }
+
+  .cg--1 .cg__box,
+  .cg--2 .cg__box,
+  .cg--3 .cg__box {
+    width: 100%;
+  }
+
+  .cg__line {
+    display: block;
+    height: 100%;
+    width: auto;
+    overflow: visible;
+    fill: none;
+  }
+
+  :global([dir='rtl']) .cg__line,
+  :global([dir='rtl']) .cg__bars {
+    transform: scaleX(-1);
+  }
+
+  .gap {
+    fill: rgb(var(--home-accent-rgb) / 0.1);
+  }
+
+  .base {
+    stroke: rgb(var(--ink-rgb) / 0.14);
+    stroke-width: 1;
+  }
+
+  .sheet {
+    stroke: var(--steel);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 5;
+  }
+
+  .real {
+    stroke: var(--home-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pt {
+    fill: var(--home-accent);
+  }
+
+  .pt--end {
+    stroke: var(--paper);
+    stroke-width: 3;
+  }
+
+  .cg__bars {
+    display: flex;
+    gap: 5%;
+    align-items: flex-end;
+    height: 100%;
+    border-bottom: 1px solid rgb(var(--ink-rgb) / 0.14);
+  }
+
+  .cg__bars span {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    height: var(--h);
+    border-radius: 5px;
+  }
+
+  .cg__bars i {
+    width: 100%;
+    height: calc(var(--f) * 100%);
+    border-radius: 4px;
+    background: rgb(var(--home-accent-rgb) / 0.26);
+    transform-origin: bottom;
+  }
+
+  .cg__bars .is-it {
+    outline: 1.5px dashed var(--home-accent);
+    outline-offset: -1.5px;
+  }
+
+  .cg__bars .is-it i {
+    background: var(--home-accent);
+  }
+
+  .cg__days {
+    display: grid;
+    grid-template-rows: repeat(6, 1fr);
+    gap: 9px;
+    height: 100%;
+    padding-inline-start: 1px;
+    border-inline-start: 1px solid rgb(var(--ink-rgb) / 0.14);
+  }
+
+  .cg__days span {
+    display: flex;
+    align-items: center;
+  }
+
+  .cg__days i {
+    width: var(--d);
+    height: 100%;
+    max-height: 18px;
+    border-radius: 999px;
+    background: rgb(var(--home-accent-rgb) / 0.26);
+  }
+
+  .cg__days .is-it i {
+    min-width: 18px;
+    background: var(--home-accent);
+  }
+
+  .cg__bills {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 7px;
+    align-content: end;
+    height: 100%;
+  }
+
+  .cg__bills i {
+    aspect-ratio: 3 / 4;
+    border-radius: 2px;
+    background: rgb(var(--home-accent-rgb) / 0.26);
+  }
+
+  .cg__bills .is-it {
+    background: var(--home-accent);
+    box-shadow: 0 0 0 4px rgb(var(--home-accent-rgb) / 0.2);
+    scale: 1.3;
+  }
+
+  /* Tyll's catch: a note pinned where the loss happened */
+  .cg__note {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    max-width: none;
+    margin: 0;
+    padding: 7px 13px 7px 10px;
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow:
+      0 1px 2px rgb(var(--ink-rgb) / 0.08),
+      0 10px 26px rgb(var(--home-accent-rgb) / 0.2);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* where the panel is narrow, a long note wraps instead of leaving it */
+  .cg--3 .cg__note {
+    width: max-content;
+    max-width: calc(87.5% - 22px);
+    white-space: normal;
+    border-radius: 14px;
+  }
+
+  .cg__note svg {
+    flex: none;
+    width: 14px;
+    fill: var(--home-accent);
+  }
+
+  /* inside the shaded gap between the sheet and the shelf: the stock that is no longer there */
+  .cg--0 .cg__note {
+    inset-inline-end: 2px;
+    top: 19%;
+  }
+
+  .cg--1 .cg__note {
+    inset-inline-start: 58.75%;
+    bottom: calc(63% + 12px);
+    translate: -50% 0;
+  }
+
+  .cg--2 .cg__note {
+    inset-inline-start: calc(8% + 30px);
+    top: 25%;
+    translate: 0 -50%;
+  }
+
+  /* beside the bill that stood out, on its row */
+  .cg--3 .cg__box {
+    height: auto;
+  }
+
+  .cg--3 .cg__bills {
+    height: auto;
+  }
+
+  .cg--3 .cg__note {
+    inset-inline-start: calc(12.5% + 22px);
+    top: 70%;
+    translate: 0 -50%;
+  }
+
+  :global([dir='rtl']) .cg--1 .cg__note {
+    translate: 50% 0;
+  }
+
+  @media (max-width: 560px) {
+    .cg {
+      justify-items: start;
+    }
+
+    .cg--1 .cg__in,
+    .cg--2 .cg__in,
+    .cg--3 .cg__in {
+      width: 100%;
+    }
+
+    .cg--0 .cg__box {
+      max-width: 100%;
+    }
+  }
+
+  /* the loss plays first, then Tyll's note lands on it */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.is-armed .pc:not(.is-on, .was-on)) .real {
+      stroke-dasharray: 100 100;
+      stroke-dashoffset: 100;
+    }
+
+    :global(.is-armed .pc:not(.is-on, .was-on)) :is(.gap, .pt) {
+      opacity: 0;
+    }
+
+    :global(.is-armed .pc:not(.is-on, .was-on)) .cg__bars i {
+      transform: scaleY(0);
+    }
+
+    :global(.is-armed .pc:not(.is-on, .was-on)) .cg__days i {
+      width: 100%;
+    }
+
+    :global(.is-armed .pc:not(.is-on, .was-on)) .cg__bills i {
+      background: rgb(var(--home-accent-rgb) / 0.08);
+      box-shadow: none;
+      scale: 1;
+    }
+
+    :global(.is-armed .pc:not(.is-on, .was-on)) .cg__note {
+      opacity: 0;
+      scale: 0.85;
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .real {
+      animation: cg-draw 1.4s cubic-bezier(0.5, 0, 0.2, 1) 0.4s backwards;
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .pt {
+      transition: opacity 0.25s ease calc(0.5s + var(--k) * 0.23s);
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .gap {
+      transition: opacity 0.7s ease 1.5s;
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .cg__bars i {
+      transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.3s + var(--k) * 0.12s);
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .cg__days i {
+      transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1) calc(0.3s + var(--k) * 0.08s);
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .cg__bills i {
+      transition:
+        background-color 0.25s ease calc(0.3s + var(--k) * 0.02s),
+        scale 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 1.6s,
+        box-shadow 0.45s ease 1.6s;
+    }
+
+    :global(.is-armed .pc:is(.is-on, .was-on)) .cg__note {
+      transition:
+        opacity 0.4s ease 2s,
+        scale 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 2s;
+    }
+
+    @keyframes cg-draw {
+      from {
+        stroke-dasharray: 100 100;
+        stroke-dashoffset: 100;
+      }
+
+      to {
+        stroke-dasharray: 100 100;
+        stroke-dashoffset: 0;
+      }
+    }
+  }
+</style>
