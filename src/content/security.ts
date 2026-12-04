@@ -31,7 +31,7 @@ export type SecurityCopy = {
 
 export const security: Record<Locale, SecurityCopy> = {
   en: {
-    metaTitle: 'Security and Data Protection: Read Only, Hosted in the EU | Tyll',
+    metaTitle: 'Security: Read Only, Encrypted and Hosted in the EU | Tyll',
     metaDescription: 'Tyll is read only: it never changes anything in your systems. Encrypted, hosted in the EU under the GDPR, no card numbers or guest data, never sold.',
     title: 'Read only. Your systems stay exactly as they are.',
     text: 'Tyll reads your sales, deliveries and invoices and never changes anything in your systems. It contacts your suppliers only if you switch that on, and it needs no visit and no IT project.',

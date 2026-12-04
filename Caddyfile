@@ -1,5 +1,5 @@
 # How Railway serves the built site. Railpack (Railway's builder) uses this file instead of its default, filling in
-# {{.DIST_DIR}} and {{.IndexFallback}} as it does for its own. Everything below is Railpack's default Caddyfile for Node
+# {{.DIST_DIR}} as it does for its own (2 Dec 2026: no longer {{.IndexFallback}}, see try_files below). Everything below is Railpack's default Caddyfile for Node
 # sites (core/providers/node/Caddyfile.template), unchanged, plus the permanent redirects at the top of the site block.
 
 # global options
@@ -30,6 +30,115 @@
 	redir /downloads/tyll-stocktake-template-en* /en/ permanent
 	redir /downloads/tyll-inventurliste-gastronomie* /de/ permanent
 
+	# Every other old address (2 Dec 2026, SEO): a real 301 to where its content lives now, in place of the small
+	# instant-refresh page Astro writes for it. Generated, see the script named on the next line.
+	# BEGIN generated redirects (scripts/seo/caddy-redirects.mjs)
+	redir /ar/solutions/automatic-ordering/ /ar/solutions/purchasing/#automatic-ordering permanent
+	redir /ar/solutions/cash/ /ar/solutions/reconciliation/#cash permanent
+	redir /ar/solutions/deliveries-invoices/ /ar/solutions/purchasing/#deliveries-invoices permanent
+	redir /ar/solutions/events-staffing/ /ar/solutions/ permanent
+	redir /ar/solutions/expiring-soon/ /ar/solutions/waste/ permanent
+	redir /ar/solutions/finance-money/ /ar/solutions/reconciliation/ permanent
+	redir /ar/solutions/forecasting-purchasing/ /ar/solutions/purchasing/ permanent
+	redir /ar/solutions/log-waste/ /ar/solutions/waste/#log-waste permanent
+	redir /ar/solutions/money-back-list/ /ar/solutions/reconciliation/#cases permanent
+	redir /ar/solutions/orders-approvals/ /ar/solutions/purchasing/#approvals permanent
+	redir /ar/solutions/pour-control/ /ar/solutions/reconciliation/#pour-control permanent
+	redir /ar/solutions/reports/ /ar/solutions/reconciliation/#reports permanent
+	redir /ar/solutions/revenue/ /ar/solutions/reconciliation/#revenue permanent
+	redir /ar/solutions/rooms-guest-experience/ /ar/solutions/ permanent
+	redir /ar/solutions/sales-performance/ /ar/solutions/ permanent
+	redir /ar/solutions/stock-takes/ /ar/solutions/stock/#stock-takes permanent
+	redir /ar/solutions/stock-waste/ /ar/solutions/stock/ permanent
+	redir /ar/solutions/suppliers/ /ar/solutions/purchasing/#suppliers permanent
+	redir /de/loesungen/abfall-erfassen/ /de/loesungen/abfall/#log-waste permanent
+	redir /de/loesungen/automatische-bestellung/ /de/loesungen/einkauf/#automatic-ordering permanent
+	redir /de/loesungen/bargeld/ /de/loesungen/abgleich/#cash permanent
+	redir /de/loesungen/berichte/ /de/loesungen/abgleich/#reports permanent
+	redir /de/loesungen/bestellungen-freigaben/ /de/loesungen/einkauf/#approvals permanent
+	redir /de/loesungen/events-personal/ /de/loesungen/ permanent
+	redir /de/loesungen/finanzen/ /de/loesungen/abgleich/ permanent
+	redir /de/loesungen/inventuren/ /de/loesungen/bestand/#stock-takes permanent
+	redir /de/loesungen/laeuft-bald-ab/ /de/loesungen/abfall/ permanent
+	redir /de/loesungen/lager-abfall/ /de/loesungen/bestand/ permanent
+	redir /de/loesungen/lieferanten/ /de/loesungen/einkauf/#suppliers permanent
+	redir /de/loesungen/lieferungen-rechnungen/ /de/loesungen/einkauf/#deliveries-invoices permanent
+	redir /de/loesungen/pour-control/ /de/loesungen/abgleich/#pour-control permanent
+	redir /de/loesungen/prognose-einkauf/ /de/loesungen/einkauf/ permanent
+	redir /de/loesungen/rueckholliste/ /de/loesungen/abgleich/#cases permanent
+	redir /de/loesungen/umsatz/ /de/loesungen/abgleich/#revenue permanent
+	redir /de/loesungen/vertrieb-performance/ /de/loesungen/ permanent
+	redir /de/loesungen/zimmer-gaeste/ /de/loesungen/ permanent
+	redir /en/solutions/automatic-ordering/ /en/solutions/purchasing/#automatic-ordering permanent
+	redir /en/solutions/cash/ /en/solutions/reconciliation/#cash permanent
+	redir /en/solutions/deliveries-invoices/ /en/solutions/purchasing/#deliveries-invoices permanent
+	redir /en/solutions/events-staffing/ /en/solutions/ permanent
+	redir /en/solutions/expiring-soon/ /en/solutions/waste/ permanent
+	redir /en/solutions/finance-money/ /en/solutions/reconciliation/ permanent
+	redir /en/solutions/forecasting-purchasing/ /en/solutions/purchasing/ permanent
+	redir /en/solutions/log-waste/ /en/solutions/waste/#log-waste permanent
+	redir /en/solutions/money-back-list/ /en/solutions/reconciliation/#cases permanent
+	redir /en/solutions/orders-approvals/ /en/solutions/purchasing/#approvals permanent
+	redir /en/solutions/pour-control/ /en/solutions/reconciliation/#pour-control permanent
+	redir /en/solutions/reports/ /en/solutions/reconciliation/#reports permanent
+	redir /en/solutions/revenue/ /en/solutions/reconciliation/#revenue permanent
+	redir /en/solutions/rooms-guest-experience/ /en/solutions/ permanent
+	redir /en/solutions/sales-performance/ /en/solutions/ permanent
+	redir /en/solutions/stock-takes/ /en/solutions/stock/#stock-takes permanent
+	redir /en/solutions/stock-waste/ /en/solutions/stock/ permanent
+	redir /en/solutions/suppliers/ /en/solutions/purchasing/#suppliers permanent
+	redir /it/soluzioni/camere-ospiti/ /it/soluzioni/ permanent
+	redir /it/soluzioni/consegne-fatture/ /it/soluzioni/acquisti/#deliveries-invoices permanent
+	redir /it/soluzioni/contanti/ /it/soluzioni/riconciliazione/#cash permanent
+	redir /it/soluzioni/eventi-personale/ /it/soluzioni/ permanent
+	redir /it/soluzioni/finanza/ /it/soluzioni/riconciliazione/ permanent
+	redir /it/soluzioni/fornitori/ /it/soluzioni/acquisti/#suppliers permanent
+	redir /it/soluzioni/in-scadenza/ /it/soluzioni/sprechi/ permanent
+	redir /it/soluzioni/inventari/ /it/soluzioni/scorte/#stock-takes permanent
+	redir /it/soluzioni/lista-recuperi/ /it/soluzioni/riconciliazione/#cases permanent
+	redir /it/soluzioni/magazzino-sprechi/ /it/soluzioni/scorte/ permanent
+	redir /it/soluzioni/ordini-approvazioni/ /it/soluzioni/acquisti/#approvals permanent
+	redir /it/soluzioni/ordini-automatici/ /it/soluzioni/acquisti/#automatic-ordering permanent
+	redir /it/soluzioni/pour-control/ /it/soluzioni/riconciliazione/#pour-control permanent
+	redir /it/soluzioni/previsioni-acquisti/ /it/soluzioni/acquisti/ permanent
+	redir /it/soluzioni/registra-sprechi/ /it/soluzioni/sprechi/#log-waste permanent
+	redir /it/soluzioni/report/ /it/soluzioni/riconciliazione/#reports permanent
+	redir /it/soluzioni/ricavi/ /it/soluzioni/riconciliazione/#revenue permanent
+	redir /it/soluzioni/vendite-performance/ /it/soluzioni/ permanent
+	# END generated redirects
+
+	# The bare domain (2 Dec 2026): a real redirect instead of the instant-refresh page. German, Italian and Arabic
+	# browsers go to their own homepage (302, as it depends on the visitor); everyone else, search engines included,
+	# to /en/ with a 301.
+	@root_de {
+		path /
+		header_regexp Accept-Language ^\s*de
+	}
+	@root_it {
+		path /
+		header_regexp Accept-Language ^\s*it
+	}
+	@root_ar {
+		path /
+		header_regexp Accept-Language ^\s*ar
+	}
+	@root_en {
+		path /
+		not header_regexp Accept-Language ^\s*(de|it|ar)
+	}
+	redir @root_de /de/ 302
+	redir @root_it /it/ 302
+	redir @root_ar /ar/ 302
+	redir @root_en /en/ permanent
+
+	# A page address without its closing slash, such as /en/faq (2 Dec 2026): a 301 to /en/faq/, so every page has one
+	# address. Only when that folder exists, so files keep their own addresses.
+	@noslash {
+		not path */
+		file {path}/index.html
+	}
+	redir @noslash {path}/ permanent
+
 	respond /health 200
 
 	# Security headers
@@ -56,5 +165,18 @@
 	}
 
 	# match against direct against HTML file matches, folder-level index.html, and optionally fallback to root index.html
-	try_files {path} {path}.html {path}/index.html{{if .IndexFallback}} /index.html{{end}}
+	# 2 Dec 2026: no fallback to /index.html. An address that does not exist (a typo, /EN/faq/, an old link without a
+	# redirect) used to load the bare-domain page with "200 OK", which search engines count as a soft 404. Now it gets
+	# the site's own "Page not found" page with a real 404.
+	try_files {path} {path}.html {path}/index.html
+
+	handle_errors {
+		@notfound expression {err.status_code} == 404
+		handle @notfound {
+			rewrite * /404.html
+			file_server {
+				status 404
+			}
+		}
+	}
 }

@@ -19,5 +19,5 @@ export const page: PageSource = {
     { label: t("Invoices", "Rechnungen", "الفواتير", "Fatture"), from: 'suppliers', pair: [1, 1] },
   ],
   features: [{ id: 'top-ups', chip: t("In-Room Dining: 12 L milk, 60 eggs", "In-Room Dining: 12 l Milch, 60 Eier", "In-Room Dining: 12 لترًا من الحليب، 60 بيضة", "In-Room Dining: 12 l di latte, 60 uova") }, { id: 'prep', chip: t("Conference dinner: 72 lamb chops", "Konferenzdinner: 72 Lammkoteletts", "عشاء المؤتمر: 72 قطعة ضلع ضأن", "Cena della conferenza: 72 costolette d’agnello") }, { id: 'next-7-days', chip: t("In 2 days: conference dinner, 180 guests", "In 2 Tagen: Konferenzdinner, 180 Gäste", "بعد يومين: عشاء مؤتمر، 180 ضيفًا", "Tra 2 giorni: cena della conferenza, 180 ospiti") }, { id: 'to-order', line: t("A minimum and maximum per item.", "Ein Minimum und Maximum pro Artikel.", "حد أدنى وأقصى لكل صنف.", "Un minimo e un massimo per articolo.") }],
-  faq: [{ faqId: 'ai' }, { faqId: 'auto' }, { faqId: 'credits' }],
+  faq: [{ faqId: 'purchasing' }, { faqId: 'ai' }, { faqId: 'auto' }, { faqId: 'credits' }],
 };

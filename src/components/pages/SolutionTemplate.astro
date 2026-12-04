@@ -45,9 +45,27 @@ const everything = tpl.everything[lang].replace('{name}', page.name);
 /** a compound word (use-by) does not break at its hyphen in the large serif lines: it is kept whole in a span */
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nb = (x: string) => esc(x).replace(/(?<!\S)(\S*\p{L}-\p{L}\S*)/gu, (w) => (w.length <= 10 ? `<span class="nowrap">${w}</span>` : w));
+// Structured data for search engines and AI assistants (2 Dec 2026): where the page sits (Home > Solutions > page).
+// (4 Dec 2026) The FAQPage part was left out when merging: the solution pages no longer show their questions, and
+// structured data must match what the page shows.
+const abs = (path: string) => new URL(path, Astro.site ?? 'https://tyll.ai').href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tyll', item: abs(href('home', lang)) },
+        { '@type': 'ListItem', position: 2, name: d.nav.solutions, item: abs(href('solutions', lang)) },
+        { '@type': 'ListItem', position: 3, name: page.name, item: abs(href(page.key, lang)) },
+      ],
+    },
+  ],
+};
 ---
 
 <Base lang={lang} page={page.key} title={page.meta.title} description={page.meta.description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
   <!-- 1. Hero -->
   <section class="sh" aria-labelledby="sol-title">
     <div class="wrap sh__in">

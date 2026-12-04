@@ -4,6 +4,23 @@
 import { t, type Text } from './types';
 
 export const faqShort: Record<string, { q: Text; a: Text }> = {
+  // The "What Tyll is" questions (2 Dec 2026), one first on each solution page so the page answers its search.
+  inventory: {
+    q: t('Is Tyll an inventory tracker?', 'Ist Tyll eine Lagerverwaltung?', 'هل Tyll أداة لتتبّع المخزون؟', 'Tyll tiene traccia del magazzino?'),
+    a: t('Yes. Stock is worked out every night from sales, deliveries and waste.', 'Ja. Der Bestand wird jede Nacht aus Verkäufen, Lieferungen und Abfall berechnet.', 'نعم. يُحسب المخزون كل ليلة من المبيعات والتوريدات والهدر.', 'Sì. Le scorte si calcolano ogni notte da vendite, consegne e sprechi.'),
+  },
+  purchasing: {
+    q: t('Is Tyll purchasing software?', 'Ist Tyll eine Einkaufssoftware?', 'هل Tyll برنامج مشتريات؟', 'Tyll è un software per gli acquisti?'),
+    a: t('Yes. It works out the order, can send it at 06:00 and checks each delivery.', 'Ja. Tyll berechnet die Bestellung, kann sie um 06:00 senden und prüft jede Lieferung.', 'نعم. يحسب الطلب، ويمكنه إرساله الساعة 06:00، ويطابق كل توريد.', 'Sì. Calcola l’ordine, può inviarlo alle 06:00 e controlla ogni consegna.'),
+  },
+  expiry: {
+    q: t('Does Tyll manage expiry dates?', 'Verwaltet Tyll Verbrauchsdaten?', 'هل يدير Tyll تواريخ الصلاحية؟', 'Tyll gestisce le scadenze?'),
+    a: t('Yes. Every batch with its use-by date, and what to use first.', 'Ja. Jede Charge mit ihrem Verbrauchsdatum, und was zuerst weg muss.', 'نعم. كل دفعة مع تاريخ صلاحيتها، وما يجب استخدامه أولًا.', 'Sì. Ogni lotto con la sua scadenza, e cosa usare prima.'),
+  },
+  who: {
+    q: t('Who is Tyll for?', 'Für wen ist Tyll?', 'لمن صُمّم Tyll؟', 'Per chi è Tyll?'),
+    a: t('Hotels, restaurants and groups, from one outlet to many.', 'Hotels, Restaurants und Gruppen, vom einzelnen Outlet bis zu vielen.', 'الفنادق والمطاعم والمجموعات، من منفذ واحد إلى عدة منافذ.', 'Hotel, ristoranti e gruppi, da un punto vendita a molti.'),
+  },
   scan: {
     q: t('Can Tyll read paper slips and delivery notes?', 'Kann Tyll Papierzettel und Lieferscheine lesen?', 'هل يقرأ Tyll الأوراق وإشعارات التسليم؟', 'Tyll sa leggere fogli e bolle di consegna?'),
     a: t('Yes, from a photo. A person checks every field before it is saved.', 'Ja, per Foto. Eine Person prüft jedes Feld vor dem Speichern.', 'نعم، من صورة. يراجع شخص كل حقل قبل الحفظ.', 'Sì, da una foto. Una persona controlla ogni campo prima del salvataggio.'),

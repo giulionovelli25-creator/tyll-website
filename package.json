@@ -12,6 +12,7 @@
     "preview": "astro preview --port 4321",
     "check": "astro check",
     "launch-check": "node scripts/launch-check.mjs",
+    "seo:redirects": "node scripts/seo/caddy-redirects.mjs",
     "test:e2e": "node tests/e2e.mjs"
   },
   "dependencies": {

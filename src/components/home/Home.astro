@@ -34,6 +34,17 @@ const schema = {
             operatingSystem: 'Web',
             url: site.url,
             description: d.meta.homeDescription,
+            // what kind of software it is and what it does, in search words (2 Dec 2026)
+            applicationSubCategory:
+              lang === 'de' ? 'Einkauf und Warenwirtschaft für Hotels und Restaurants' : 'Purchasing and inventory software for hotels and restaurants',
+            audience: {
+              '@type': 'BusinessAudience',
+              audienceType: lang === 'de' ? 'Hotels, Restaurants und Gruppen' : 'Hotels, restaurants and groups',
+            },
+            featureList:
+              lang === 'de'
+                ? ['Lagerverwaltung ohne Komplettzählung', 'Inventur und Schwund', 'Einkaufsprognose und Bestellvorschläge', 'Automatische Bestellungen um 06:00', 'Lieferschein- und Rechnungsprüfung', 'Lieferantenzuverlässigkeit', 'MHD-Kontrolle', 'Abfall und Bruch erfassen', 'Kassenabgleich', 'Schankverlust', 'Morgenbericht um 7 Uhr']
+                : ['Inventory tracking without full counts', 'Stock takes and variance', 'Purchasing forecasts and order suggestions', 'Automatic orders at 06:00', 'Delivery note and invoice checks', 'Supplier reliability', 'Expiry date management', 'Waste and breakage logging', 'POS and bill reconciliation', 'Bar variance (over pouring)', 'Morning brief at 7 AM'],
             publisher: { '@id': `${site.url}/#organization` },
           },
         ]

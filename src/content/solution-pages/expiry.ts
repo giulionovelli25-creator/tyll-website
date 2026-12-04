@@ -18,5 +18,5 @@ export const page: PageSource = {
     { label: t("Logging", "Erfassung", "التسجيل", "Registrazione"), from: 'waste', pair: [0, 0] },
   ],
   features: [{ id: 'batches', chip: t("Sea bass fillet, 14 kg: use by tomorrow", "Wolfsbarschfilet, 14 kg: bis morgen verbrauchen", "فيليه القاروص، 14 كغ: يُستخدم قبل الغد", "Filetto di branzino, 14 kg: da usare entro domani") }, { id: 'use-by', chip: t("Salmon fillet label: use by in 2 days", "Etikett Lachsfilet: in 2 Tagen verbrauchen", "ملصق فيليه السلمون: يُستخدم خلال يومين", "Etichetta del filetto di salmone: entro 2 giorni") }],
-  faq: [{ faqId: 'scan' }, { faqId: 'staff' }, { faqId: 'replace' }],
+  faq: [{ faqId: 'expiry' }, { faqId: 'scan' }, { faqId: 'staff' }, { faqId: 'replace' }],
 };
