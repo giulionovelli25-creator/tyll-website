@@ -397,7 +397,7 @@ const de: Dict = {
     legalDescription: 'Impressum der Tyll-Website: wer sie betreibt, wie Sie uns erreichen, wer für den Inhalt verantwortlich ist, und die gesetzlichen Pflichtangaben.',
     privacyTitle: 'Datenschutzerklärung | Tyll',
     privacyDescription: 'Wie die Tyll-Website personenbezogene Daten behandelt: was beim Besuch, bei einer Buchung oder einem Formular erfasst wird, welche Cookies es gibt, Ihre Rechte.',
-    homeTitle: 'Tyll | Einkaufsautomatisierung für Hotels und Restaurants',
+    homeTitle: 'Einkauf & Warenwirtschaft für Hotels und Restaurants | Tyll',
     homeDescription:
       'Tyll berechnet jede Nacht Ihren Bestand, zeigt, was bald abläuft, und schreibt die Bestellung für morgen. Für Hotels und Restaurants, um 06:00 versandbereit.',
   },
