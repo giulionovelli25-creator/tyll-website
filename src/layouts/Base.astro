@@ -35,6 +35,8 @@ const locales = langsOf(page);
     <meta name="description" content={description} />
     {(noindex || !site.indexable) && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
+    <meta name="google-site-verification" content="J3RPVOoGVWJ7HTA4DOft66wBHi5dvpTduy8aXMASTxA" />
+    <meta name="msvalidate.01" content="5C5C01E48F45E011FD6DB300F6AA5178" />
     {locales.map((l) => <link rel="alternate" hreflang={l} href={abs(pages[page][l])} />)}
     <link rel="alternate" hreflang="x-default" href={abs(pages[page].en)} />
 

@@ -20,7 +20,7 @@ const schema = {
       url: site.url,
       logo: new URL('/media/tyll-icon-512.png', site.url).href,
       email: site.email,
-      sameAs: [site.social.linkedin, site.social.instagram, site.social.tiktok].filter(Boolean),
+      sameAs: [site.social.linkedin, site.social.instagram, site.social.tiktok, 'https://www.g2.com/products/tyll/reviews'].filter(Boolean),
     },
     { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: 'Tyll', inLanguage: ['en', 'de', 'ar', 'it'], publisher: { '@id': `${site.url}/#organization` } },
     // English and German only for now; Arabic and Italian keep their graph as it was

@@ -404,7 +404,7 @@ const en = {
     legalDescription: 'Legal notice for the Tyll website: who runs it, how to reach us, who is responsible for the content, and the legal details required for a German website.',
     privacyTitle: 'Privacy policy | Tyll',
     privacyDescription: 'How the Tyll website handles personal data: what is collected when you visit, book a call or send a form, which cookies are used, and your rights over it.',
-    homeTitle: 'Tyll | Purchasing automation for hotels and restaurants',
+    homeTitle: 'Purchasing & Inventory Software for Hotels and Restaurants | Tyll',
     homeDescription:
       'Tyll works out your stock every night, flags food about to expire and writes tomorrow’s order for hotels and restaurants. Approve it, or let it go at 06:00.',
   },
