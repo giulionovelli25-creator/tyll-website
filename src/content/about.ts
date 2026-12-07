@@ -1,15 +1,15 @@
 // The About page (rebuilt 27 Nov 2026 to the owner's brief): hero, the story, the team, the milestones, where we are,
 // how we work, and a dark close. Everything here is the owner's own account of the company: the founder's night shift
-// at the Mandarin Oriental Savoy, Zürich; the four founders, their roles and their LinkedIn; the pilots (since 29 Nov 2026
+// at the Mandarin Oriental Savoy, Zürich; the founders, their roles and their LinkedIn; the pilots (since 29 Nov 2026
 // only what the owner states: live in cafés in Berlin, hotels next, so no pilot is said to run in Zürich) and
-// Zürich; the talks with a hotel group, unnamed; Singapore and Dubai; all four now study at CODE University, Berlin.
+// Zürich; the talks with a hotel group, unnamed; Singapore and Dubai; the team studies at CODE University, Berlin.
 // The founder studied two years at EHL and moved to CODE University without graduating there (the owner, 27 Nov 2026),
 // so nothing may call him an EHL graduate or alumnus. No customers are named, nothing is said to be "live in hotels",
 // and the page carries no food waste statistics (those are on the Sustainability page). Copy rules: no dashes as
 // punctuation; placeholders in square brackets stay visible until the owner gives the fact.
 import type { Locale } from '../i18n/routes';
 
-export type PersonId = 'giulio' | 'fynn' | 'pawel' | 'besher';
+export type PersonId = 'giulio' | 'fynn' | 'besher';
 export type PlaceId = 'zurich' | 'berlin' | 'singapore' | 'dubai';
 type Icon = 'eye' | 'plug' | 'sliders-horizontal' | 'shield-check';
 
@@ -34,12 +34,11 @@ export type AboutCopy = {
   close: { title: string; investors: string; investorsLink: string };
 };
 
-const names = { giulio: 'Giulio Novelli', fynn: 'Fynn Kopitz', pawel: 'Pawel Gruca', besher: 'Besher Asfari' } as const;
+const names = { giulio: 'Giulio Novelli', fynn: 'Fynn Kopitz', besher: 'Besher Asfari' } as const;
 /** Each founder's own LinkedIn (27 Nov 2026, the owner) */
 export const linkedin: Record<PersonId, string> = {
   giulio: 'https://www.linkedin.com/in/giulio-novelli-5bb658261/',
   fynn: 'https://www.linkedin.com/in/fynnkopitz/',
-  pawel: 'https://www.linkedin.com/in/pawel-gruca-544674324/',
   besher: 'https://www.linkedin.com/in/besher-asfari-40920a398/',
 };
 
@@ -53,7 +52,7 @@ export const about: Record<Locale, AboutCopy> = {
       text: 'Tyll began with six months of closing a Zürich hotel’s night by hand. Now it checks every line, every night, so nobody has to.',
       team: 'Meet the team',
       creds: [
-        { label: 'Studied at', value: 'EHL, TU Delft and CODE University' },
+        { label: 'Studied at', value: 'EHL and CODE University' },
         { label: 'Experience at', value: 'Mandarin Oriental Savoy, Zürich' },
         { label: 'On the ground in', value: 'Zürich and Singapore' },
       ],
@@ -71,11 +70,10 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'The team',
       title: 'Hotel people who build software.',
-      text: 'We have run the operations Tyll fixes: nights at the Mandarin Oriental, stock for consumer brands and software for stealth startups. Shaped by EHL and TU Delft, and now all four at CODE University, Berlin.',
+      text: 'We have run the operations Tyll fixes: nights at the Mandarin Oriental, stock for consumer brands and sales to hotels. Shaped by EHL, and now all at CODE University, Berlin.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Founder & CEO', bio: 'Closed the night at the Mandarin Oriental Savoy, Zürich, where Tyll was born. Two years at EHL, a world-leading hospitality school, then CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Entrepreneurial roots in Bangkok’s startup scene. Ran inventory and stock for direct-to-consumer brands.' },
-        { id: 'pawel', name: names.pawel, role: 'Co-founder & CTO', bio: 'Software engineer and TU Delft alumnus. Shipped working software for stealth startups in electrical engineering.' },
         { id: 'besher', name: names.besher, role: 'CSO', bio: 'Leads sales and hotel partnerships at Tyll, from the first call to the pilot.' },
       ],
       linkedin: '{name} on LinkedIn',
@@ -120,7 +118,7 @@ export const about: Record<Locale, AboutCopy> = {
       text: 'Tyll begann mit sechs Monaten, in denen die Nacht eines Zürcher Hotels von Hand abgeschlossen wurde. Heute prüft es jede Zeile, jede Nacht, damit es niemand mehr tun muss.',
       team: 'Das Team kennenlernen',
       creds: [
-        { label: 'Studiert an', value: 'EHL, TU Delft und CODE University' },
+        { label: 'Studiert an', value: 'EHL und CODE University' },
         { label: 'Erfahrung bei', value: 'Mandarin Oriental Savoy, Zürich' },
         { label: 'Vor Ort in', value: 'Zürich und Singapur' },
       ],
@@ -138,11 +136,10 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'Das Team',
       title: 'Hotelleute, die Software bauen.',
-      text: 'Wir kennen den Alltag, den Tyll in Ordnung bringt, aus eigener Arbeit: Nächte im Mandarin Oriental, Bestände für Konsumgütermarken und Software für Stealth-Startups. Geprägt von EHL und TU Delft, heute alle vier an der CODE University, Berlin.',
+      text: 'Wir kennen den Alltag, den Tyll in Ordnung bringt, aus eigener Arbeit: Nächte im Mandarin Oriental, Bestände für Konsumgütermarken und den Verkauf an Hotels. Geprägt von der EHL, heute alle an der CODE University, Berlin.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Gründer & CEO', bio: 'Nachtabschluss im Mandarin Oriental Savoy, Zürich, wo Tyll entstand. Zwei Jahre an der EHL, einer weltweit führenden Hotelhochschule, dann CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Unternehmerische Wurzeln in der Startup-Szene von Bangkok. Hat Lager und Bestände für Direct-to-Consumer-Marken verantwortet.' },
-        { id: 'pawel', name: names.pawel, role: 'Mitgründer & CTO', bio: 'Softwareingenieur und Absolvent der TU Delft. Hat Software für Stealth-Startups in der Elektrotechnik gebaut und ausgeliefert.' },
         { id: 'besher', name: names.besher, role: 'CSO', bio: 'Verantwortet bei Tyll Vertrieb und Hotelpartnerschaften, vom ersten Gespräch bis zum Pilot.' },
       ],
       linkedin: '{name} auf LinkedIn',
@@ -187,7 +184,7 @@ export const about: Record<Locale, AboutCopy> = {
       text: 'Tyll è nato da sei mesi passati a chiudere a mano la notte di un hotel di Zurigo. Oggi controlla ogni riga, ogni notte, così nessuno deve più farlo.',
       team: 'Conosci il team',
       creds: [
-        { label: 'Formazione', value: 'EHL, TU Delft e CODE University' },
+        { label: 'Formazione', value: 'EHL e CODE University' },
         { label: 'Esperienza al', value: 'Mandarin Oriental Savoy, Zurigo' },
         { label: 'Presenti a', value: 'Zurigo e Singapore' },
       ],
@@ -205,11 +202,10 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'Il team',
       title: 'Persone d’albergo che costruiscono software.',
-      text: 'Abbiamo gestito in prima persona ciò che Tyll sistema: notti al Mandarin Oriental, scorte per marchi di consumo e software per startup in stealth. Formati tra EHL e TU Delft, oggi tutti e quattro alla CODE University di Berlino.',
+      text: 'Abbiamo gestito in prima persona ciò che Tyll sistema: notti al Mandarin Oriental, scorte per marchi di consumo e vendite agli hotel. Formati all’EHL, oggi tutti alla CODE University di Berlino.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'Fondatore & CEO', bio: 'Ha chiuso le notti al Mandarin Oriental Savoy di Zurigo, dove è nato Tyll. Due anni all’EHL, scuola di ospitalità di livello mondiale, poi la CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'Radici imprenditoriali nella scena startup di Bangkok. Ha guidato inventario e scorte per marchi direct-to-consumer.' },
-        { id: 'pawel', name: names.pawel, role: 'Cofondatore & CTO', bio: 'Ingegnere del software e alumnus della TU Delft. Ha rilasciato software funzionante per startup in stealth nell’ingegneria elettrica.' },
         { id: 'besher', name: names.besher, role: 'CSO', bio: 'Guida vendite e partnership con gli hotel per Tyll, dalla prima chiamata al pilota.' },
       ],
       linkedin: '{name} su LinkedIn',
@@ -254,7 +250,7 @@ export const about: Record<Locale, AboutCopy> = {
       text: 'بدأ Tyll بستة أشهر من إغلاق ليلة فندق في زيورخ يدويًا. اليوم يدقق في كل بند، كل ليلة، كي لا يضطر أحد إلى ذلك.',
       team: 'تعرّف على الفريق',
       creds: [
-        { label: 'الدراسة في', value: 'EHL وTU Delft وCODE University' },
+        { label: 'الدراسة في', value: 'EHL وCODE University' },
         { label: 'خبرة في', value: 'ماندارين أورينتال سافوي، زيورخ' },
         { label: 'على الأرض في', value: 'زيورخ وسنغافورة' },
       ],
@@ -272,11 +268,10 @@ export const about: Record<Locale, AboutCopy> = {
     team: {
       label: 'الفريق',
       title: 'أهل فنادق يبنون البرمجيات.',
-      text: 'أدرنا بأنفسنا ما يصلحه Tyll: ليالٍ في ماندارين أورينتال، ومخزون لعلامات استهلاكية، وبرمجيات لشركات ناشئة غير معلنة. تكوّنّا بين EHL وTU Delft، ونحن الأربعة اليوم في CODE University في برلين.',
+      text: 'أدرنا بأنفسنا ما يصلحه Tyll: ليالٍ في ماندارين أورينتال، ومخزون لعلامات استهلاكية، والمبيعات للفنادق. تكوّنّا في EHL، ونحن جميعًا اليوم في CODE University في برلين.',
       people: [
         { id: 'giulio', name: names.giulio, role: 'المؤسس وCEO', bio: 'أغلق الليالي في ماندارين أورينتال سافوي، زيورخ، حيث وُلد Tyll. عامان في EHL، إحدى أبرز مدارس الضيافة عالميًا، ثم CODE University.' },
         { id: 'fynn', name: names.fynn, role: 'CGO', bio: 'جذور ريادية في مشهد الشركات الناشئة في بانكوك. أدار المخزون والبضائع لعلامات تجارية تبيع مباشرة للمستهلك.' },
-        { id: 'pawel', name: names.pawel, role: 'شريك مؤسس وCTO', bio: 'مهندس برمجيات وخريج TU Delft. أطلق برمجيات عاملة لشركات ناشئة غير معلنة في مجال الهندسة الكهربائية.' },
         { id: 'besher', name: names.besher, role: 'CSO', bio: 'يقود مبيعات Tyll وشراكاته مع الفنادق، من أول مكالمة حتى التجربة.' },
       ],
       linkedin: '{name} على LinkedIn',

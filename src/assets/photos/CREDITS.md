@@ -98,7 +98,7 @@ On 11 Nov 2026 the solution pages and How it works first used three stills of th
 
 ## Team photos
 
-`src/assets/team/giulio.jpg`, `fynn.jpg`, `pawel.jpg` and `besher.jpg` (234 × 234, black and white): the founders' own portraits, cut from slide 15 of the owner's Tyll Partner Deck v5 (27 Nov 2026), for the About page.
+`src/assets/team/giulio.jpg`, `fynn.jpg` and `besher.jpg` (234 × 234, black and white): the founders' own portraits, cut from slide 15 of the owner's Tyll Partner Deck v5 (27 Nov 2026), for the About page.
 
 Homepage four places, 30 Nov 2026 to 1 Dec 2026 (replaced the next day as they did not show their problems): Pexels 4947388 (Maria Orlova, a restaurant kitchen), 12519455 (Mathias Reding, crates in a truck) and 34937962 (Eyüpcan Timur, a hotel lobby desk); not kept in the folder.
 

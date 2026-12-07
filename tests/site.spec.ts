@@ -340,7 +340,7 @@ for (const lang of locales)
       // the closing section: Book a demo, the faces in the corner, the free report behind its link
       const fin = page.locator('.fin');
       await expect(fin.locator('.fin__book')).toHaveAttribute('href', pages.book[lang]);
-      await expect(fin.locator('.fin__faces img')).toHaveCount(4);
+      await expect(fin.locator('.fin__faces img')).toHaveCount(3);
       await fin.locator('[data-fin-report]').click();
       await expect(fin.locator('input[name="name"]')).toBeFocused();
       // no demo content, no money in the examples, no bottles or jars

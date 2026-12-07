@@ -336,7 +336,7 @@ for (const lang of locales)
       await expect(page.locator('.hero .actions a').nth(1)).toHaveAttribute('href', '#team');
       await expect(page.locator('.cred')).toHaveCount(3);
       await expect(page.locator('.story__num')).toHaveText(`${c.story.from} ${c.story.to} ${c.story.until}`);
-      await expect(page.locator('#team .person')).toHaveCount(4);
+      await expect(page.locator('#team .person')).toHaveCount(3);
       for (const p of c.team.people) await expect(page.locator('#team .person', { hasText: p.name })).toContainText(p.role);
       // only the four founders, each with a photo named for them
       await expect(page.locator('.also')).toHaveCount(0);

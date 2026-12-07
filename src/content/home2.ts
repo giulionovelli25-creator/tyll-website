@@ -565,7 +565,7 @@ export const voice = {
     'كنت أُغلق حسابات الليل يدويًا في فندق في زيورخ، من 45 إلى 60 دقيقة كل ليلة، أقارن المجاميع. ما يتسرّب لا يظهر أبدًا في المجموع. ومن هنا وُلد Tyll.',
     'Chiudevo la notte a mano in un hotel di Zurigo, dai 45 ai 60 minuti ogni notte, confrontando i totali. Ciò che si perde non compare mai in un totale. Così è nato Tyll.',
   ),
-  team: t('Built by a team of four in Berlin.', 'Gebaut von einem Team aus vier Leuten in Berlin.', 'بناه فريق من أربعة أشخاص في برلين.', 'Costruito da un team di quattro persone a Berlino.'),
+  team: t('Built by a team in Berlin.', 'Gebaut von einem Team in Berlin.', 'بناه فريق في برلين.', 'Costruito da un team a Berlino.'),
   meet: t('Meet the team', 'Das Team', 'تعرّف إلى الفريق', 'Conosci il team'),
 };
 
