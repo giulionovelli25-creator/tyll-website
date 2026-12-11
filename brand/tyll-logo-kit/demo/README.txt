@@ -1,10 +1,15 @@
-Tyll logo for the demo (Demo-Tyll), 11 Nov 2026.
+Tyll logo and app icon for the demo (Demo-Tyll)
 
-tyll-lockup-ink-tyll.png replaces public/brand/tyll-lockup-ink-tyll.png in the demo: same name, same 556 x 195 size,
-so src/components/brand.tsx needs no change. The @2x file is the same at double size, for sharper screens.
-The check (tyll-mark-ink.png) is unchanged: only the letters of "Tyll" are new.
+Copy each file over the demo's file of the same name. Same names and sizes, so no code needs to change.
 
-App icon (11 Dec 2026): the black check on frosted glass. tyll-icon-512.png replaces the demo's public/brand/tyll-icon-512.png
-(same name and size). apple-icon.png (180 x 180), favicon.ico and favicon.svg are its home-screen and browser-tab icons;
-tyll-icon-1024.png is the full-size master. The files are full squares: phones and browsers round the corners themselves.
-Vector versions are in ../svg/.
+  This folder                  Goes to, in the demo
+  tyll-lockup-ink-tyll.png     public/brand/tyll-lockup-ink-tyll.png   (the logo, 556 x 195; @2x is double size)
+  tyll-icon-512.png            public/brand/tyll-icon-512.png          (the app icon inside the app)
+  tyll-icon.webp               public/brand/tyll-icon.webp             (the same, as WebP)
+  icon.png                     src/app/icon.png                        (the browser tab)
+  apple-icon.png               src/app/apple-icon.png                  (the iPhone home screen, 180 x 180)
+  favicon.ico, favicon.svg     only if the demo has its own favicon files
+
+App icon (11 Dec 2026): the untouched Tyll check in black on frosted glass, the same as the website (tyll.ai).
+The app icons are full squares: phones round the corners themselves. tyll-icon-1024.png is the full-size master.
+The check (tyll-mark-ink.png) is unchanged. Vector versions of the logo are in ../svg/.
