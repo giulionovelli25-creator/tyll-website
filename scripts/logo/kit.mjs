@@ -7,7 +7,7 @@
 //   demo/  tyll-lockup-ink-tyll.png, a drop-in for the demo's public/brand/ (same name and 556 x 195 crop; @2x too)
 //   tyll-logo-sheet.pdf and .png   one page: the logo, how the letters are built, clear space, sizes, colours
 // Run: PATH="$HOME/.local/share/node-lts/bin:$PATH" node scripts/logo/kit.mjs
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import puppeteer from 'puppeteer-core';
 import { SHORT, LONG, WORDMARK } from '../../src/config/mark.ts';
@@ -47,11 +47,19 @@ for (const [n, fill] of [['black', INK], ['white', WHITE]]) {
 const DEMO = [-0.3, 0.6, 224, 78.6]; // 556:195
 await shot(svg(DEMO, [SHORT, LONG, ...WORDMARK], INK), 556, 195, `${KIT}demo/tyll-lockup-ink-tyll.png`);
 await shot(svg(DEMO, [SHORT, LONG, ...WORDMARK], INK), 1112, 390, `${KIT}demo/tyll-lockup-ink-tyll@2x.png`);
+// The app icon (frosted glass, 11 Dec 2026), built by scripts/logo/appicon.mjs: the demo's tyll-icon-512.png and its tab icons
+for (const [from, to] of [['icon-512.png', 'tyll-icon-512.png'], ['app-icon-1024.png', 'tyll-icon-1024.png'], ['apple-touch-icon-180.png', 'apple-icon.png'], ['favicon.ico', 'favicon.ico'], ['favicon.svg', 'favicon.svg']]) {
+  copyFileSync(`${root}assets/logo/appicon/s-frost/${from}`, `${KIT}demo/${to}`);
+}
 writeFileSync(`${KIT}demo/README.txt`, `Tyll logo for the demo (Demo-Tyll), 11 Nov 2026.
 
 tyll-lockup-ink-tyll.png replaces public/brand/tyll-lockup-ink-tyll.png in the demo: same name, same 556 x 195 size,
 so src/components/brand.tsx needs no change. The @2x file is the same at double size, for sharper screens.
-The check (tyll-mark-ink.png, tyll-icon-512.png) is unchanged: only the letters of "Tyll" are new.
+The check (tyll-mark-ink.png) is unchanged: only the letters of "Tyll" are new.
+
+App icon (11 Dec 2026): the black check on frosted glass. tyll-icon-512.png replaces the demo's public/brand/tyll-icon-512.png
+(same name and size). apple-icon.png (180 x 180), favicon.ico and favicon.svg are its home-screen and browser-tab icons;
+tyll-icon-1024.png is the full-size master. The files are full squares: phones and browsers round the corners themselves.
 Vector versions are in ../svg/.
 `);
 
